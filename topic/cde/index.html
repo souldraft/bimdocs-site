@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The common data environment (CDE): where to start and what to read next · bimdocs</title>
+<meta name="description" content="A guided route through bimdocs on the common data environment: what a CDE is, its four states, the ISO 19650 steps, worked examples and codes.">
+<link rel="canonical" href="https://bimdocs.in/topic/cde/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The common data environment (CDE): where to start and what to read next">
+<meta property="og:description" content="A guided route through bimdocs on the common data environment: what a CDE is, its four states, the ISO 19650 steps, worked examples and codes.">
+<meta property="og:url" content="https://bimdocs.in/topic/cde/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/img/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="bimdocs">
+<link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=276f2ebe">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-lib')==='off')d.classList.add('lib-off');var w=+localStorage.getItem('bd-sbw');if(w>=200&&w<=480)d.style.setProperty('--sbw',w+'px');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off'))d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+<link rel="stylesheet" href="../../assets/css/sketch.css?v=sk1">
+<style>
+.lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.lab .asof{color:var(--mut);font-weight:400}
+.lab section{margin:0 0 34px}
+.lab h2 .no{font-family:var(--mono);font-weight:500;color:var(--mut);margin-right:6px}
+.lab h3{font-size:17px;margin:22px 0 8px}
+.lab .pt{border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;margin:0 0 12px}
+.lab .pt>b{display:block;margin-bottom:4px}
+.lab .pt .t{color:var(--mut);font-size:14.5px;margin-top:6px}
+.lab .pt .tl{font-weight:600;color:var(--fg)}
+.lab .rf a{font:500 11px/1 var(--mono);text-decoration:none;margin-left:2px}
+.lab .code{position:relative;margin:8px 0 14px}
+.lab .code pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);overflow-x:auto;font:13px/1.5 var(--mono);white-space:pre}
+.lab .code .cpy{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:12px}
+.lab .code.has-cpy pre{padding-right:74px}
+.lab ol.lab-steps{margin:6px 0 14px;padding:0 0 0 2.2em;list-style:decimal outside;line-height:1.6;overflow:visible}
+.lab ol.lab-steps>li{margin:0 0 12px;padding-left:4px;min-width:0}
+.lab ol.lab-steps>li::marker{font-family:var(--mono);color:var(--mut)}
+.lab :not(pre)>code{overflow-wrap:anywhere}
+.lab .tbl td code{white-space:nowrap;overflow-wrap:normal}
+.lab .pt,.lab .see,.lab .note-box,.lab .formula{overflow-wrap:anywhere}
+.lab .pt,.lab .note-box{scroll-margin-top:96px}
+.lab .see{border-left:3px solid var(--fg);background:var(--soft);padding:10px 14px;margin:8px 0 16px;border-radius:0 8px 8px 0;font-size:15px}
+.lab .see>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
+.lab .note-box .lbl{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box p{margin:0}
+.lab .tbl{overflow-x:auto;margin:6px 0 16px}
+.lab .tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lab .tbl th,.lab .tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.lab .tbl th,.lab .tbl td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.lab .tbl th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.lab .mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+.lab .fn{word-break:normal;white-space:nowrap}
+.lab .lic{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.lab .lic.nd{border-color:var(--fg)}
+.lab .lab-fig{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 24px;color:var(--fg)}
+.lab .lab-fig svg{display:block;width:100%;height:auto}
+.lab .lab-fig figcaption{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+.lab .formula{border:1.5px solid var(--fg);border-radius:8px;padding:12px 14px;margin:8px 0 14px}
+.lab .formula .eq{font-family:var(--serif);font-size:24px;margin:0 0 8px}
+.lab .formula dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px;font-size:14px}
+.lab .formula dt{font-weight:600}.lab .formula dd{margin:0;color:var(--mut)}
+.lab .qa{list-style:none;margin:0;padding:0}
+.lab .qa>li{border-top:1px solid var(--line)}.lab .qa>li:last-child{border-bottom:1px solid var(--line)}
+.lab .qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px 1fr 22px;gap:8px;padding:12px 0;font-weight:600;line-height:1.4}
+.lab .qa summary::-webkit-details-marker{display:none}
+.lab .qa .qn{font:500 13px/1.6 var(--mono);color:var(--mut)}.lab .qa .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.lab .qa details[open] .pm{transform:rotate(45deg)}
+.lab .qa .qb{padding:0 0 14px 42px;font-size:15px;line-height:1.6}
+.lab .refs{padding-left:22px;font-size:14px;line-height:1.55}.lab .refs li{margin:0 0 7px;scroll-margin-top:90px}
+.lab .refs a{word-break:break-all}
+.lab .credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.lab .labnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.lab .labnav a{text-decoration:none}.lab .labnav small{display:block;color:var(--mut);font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lab .labs{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.lab .labs a{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.lab .labs a:hover{border-color:var(--fg)}
+.lab .labs .ln{grid-row:span 3;font:500 13px/1.5 var(--mono);color:var(--mut)}
+.lab .labs b{font-size:18px;line-height:1.35}.lab .labs span{color:var(--mut);font-size:14.5px}
+.lab .labs i{font-style:normal;font:500 12px/1.5 var(--mono);color:var(--mut)}
+.lab-series{counter-reset:none}
+.lab-series li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:4px 0}
+.lab-series .n{font:500 11.5px/1.6 var(--mono);color:var(--mut)}
+.lab-series li.cur span{font-weight:600}.lab-series li.soon{color:var(--mut)}.lab-series i{font-style:normal;font-size:11.5px;font-family:var(--mono)}
+.lab .labs .soon{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mut)}
+.lab .labs .soon .ln{grid-row:span 2}
+.lab .why{border:1.5px solid var(--fg);border-radius:var(--r,10px);padding:14px 16px;margin:4px 0 18px}
+.lab .why>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.lab .why p{margin:0 0 8px}.lab .why p:last-child{margin:0}
+.lab .anno{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:14px 14px 10px;margin:8px 0 6px;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.lab .anno .sg{display:inline;border-bottom:2px solid var(--line);padding:0 1px}
+.lab .anno .sg sup{font:600 10px/1 var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:1px 5px;margin:0 3px 0 1px;vertical-align:4px}
+.lab .anno .sg.hi{border-bottom-color:rgb(var(--glow))}
+.lab .anno .pu{color:var(--mut)}
+.lab .num{display:inline-block;min-width:18px;text-align:center;font:600 10px/16px var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:0 4px}
+.lab .lab-fig.house{background:var(--soft)}
+.lab .lab-fig .ed{stroke:#1a1a1a}
+.lab .tree text{fill:currentColor}.lab .tree .bx{fill:var(--bg);stroke:currentColor;stroke-width:1.2}.lab .tree .bx.hi{stroke:rgb(var(--glow));stroke-width:2.2}
+.lab .tree .ln{stroke:currentColor;stroke-width:1.2;fill:none}.lab .tree .rel{font:500 10.5px ui-monospace,Menlo,monospace;opacity:.7}
+.lab .tree .t1{font:600 13px Inter,system-ui,sans-serif}.lab .tree .t2{font:400 11.5px ui-monospace,Menlo,monospace;opacity:.75}
+/* reading layout: 1 column on phones, contents + reading column from 960px, 3 columns from 1200px */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "rail" "body"}
+.lab-head{grid-area:head;min-width:0}.lab-body{grid-area:body;min-width:0}
+.lab-rail{grid-area:rail;min-width:0}
+.lab-box{border:1px solid var(--line);border-radius:var(--r,10px);margin:0 0 14px;font-size:14px;line-height:1.45}
+.lab-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.lab-box>summary::-webkit-details-marker{display:none}
+.lab-box>summary::after{content:'+';font:400 18px/1 var(--mono)}.lab-box[open]>summary::after{content:'\2212'}
+.lab-box .in{padding:0 14px 12px}
+.lab-box h4{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.lab-box ul,.lab-box ol{list-style:none;margin:0;padding:0}
+.lab-toc ol li{display:flex;align-items:flex-start;gap:6px}
+.lab-toc a{flex:1;display:grid;grid-template-columns:24px 1fr;gap:4px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--mut);border-left:2px solid transparent}
+.lab-toc a:hover{color:var(--fg)}
+.lab-toc a.on{color:var(--fg);border-left-color:var(--fg);background:var(--soft);font-weight:600}
+.lab-toc .n{font:500 11.5px/1.6 var(--mono)}
+.lab-toc .tick{flex:none;display:flex;align-items:center;padding:6px 0 0 2px}
+.lab-toc .tick input{width:16px;height:16px;margin:0;accent-color:var(--fg);cursor:pointer}
+.lab-toc li.done a{color:var(--fg)}.lab-toc li.done a .n::after{content:' \2713'}
+.lab-toc .gap{width:18px;flex:none}
+.lab-prog{margin:0 0 8px;color:var(--mut);font-size:13px}
+.lab-prog b{color:var(--fg)}
+.lab-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 4px}.lab-meta b{font-weight:600}
+.lab-files li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
+.lab-files li:first-child{border-top:0}
+.lab-files a{font:500 13px/1.4 var(--mono);word-break:normal;white-space:nowrap}
+.lab-files .lic{font-size:10.5px}
+.lab-side .small{margin:8px 0 0}
+.lab-tools li,.lab-terms li{padding:3px 0}
+.lab-terms{display:flex;flex-wrap:wrap;gap:6px}.lab-terms li{padding:0}
+.lab-terms a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none;color:var(--fg);font-size:13px}
+.lab-terms a:hover{border-color:var(--fg)}
+/* one right panel, as on card and BIM book pages: this page's sections first, then the series, sample file and key terms */
+@media (min-width:1000px){
+  .lab-grid{grid-template-columns:minmax(0,var(--read,720px)) 280px;justify-content:space-between;column-gap:48px;grid-template-areas:"head rail" "body rail"}
+  .lab-rail{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px;background:var(--bg)}
+  .lab-rail .lab-box{border:0;border-radius:0;margin:0}
+  .lab-rail .lab-side{border-top:1px solid var(--line)}
+  .lab-rail .lab-box>summary{cursor:default;padding:12px 0 6px}
+  .lab-rail .lab-box>summary::after,.lab-rail .lab-box[open]>summary::after{content:none}
+  .lab-rail .in{padding:0 0 8px}
+  .lab-rail .lab-side .in{display:block}
+}
+@media (max-width:640px){.lab .qa .qb{padding-left:0}.lab .code pre{font-size:12px}.lab .labs a{grid-template-columns:1fr}.lab .labs .ln{grid-row:auto}}
+/* openBIM series index: same margins and cards as the course pages */
+.wrap.lab.lab-ix{max-width:var(--w)}
+.lab-ix>.crumbs{margin-top:44px}
+.lab-ix .ob-h h1{line-height:1.1;margin:8px 0 14px}
+.lab-ix .ob-h h1 .lr{padding-bottom:.22em;margin-bottom:-.22em}
+.lab-ix .ob-h .lede{margin:16px 0 0;max-width:none;font-size:18px;line-height:1.6}
+.lab-ix .ob-meta{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.lab-ix .ob-tot{font-size:13px;color:var(--mut)}
+.lab-ix .ob-flow{margin:0 0 40px}
+.lab-ix .ob-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.lab-ix .ob-flow li{position:relative;border:1px solid var(--line);border-radius:var(--r,10px);padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.lab-ix .ob-flow li+li::before{content:'\2192';position:absolute;left:-27px;top:50%;transform:translateY(-50%);font:400 20px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-flow .ob-k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut)}
+.lab-ix .ob-flow b{font-size:17px;line-height:1.3}
+.lab-ix .ob-flow li span:last-child{font-size:14px;color:var(--mut)}
+.lab-ix .ob-flow figcaption{display:flex;gap:8px;align-items:baseline;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.lab-ix .ob-flow figcaption::before{content:'\21BA';font:400 16px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lab-ix .ob-rd{margin-top:auto;padding-top:8px}
+.lab-ix .ob-tile.read .ob-st{color:var(--fg);font-weight:600}
+.lab-ix .ob-tile.read .bar i{width:100%}
+.lab-ix #how{margin-top:10px}
+@media (max-width:760px){
+  .lab-ix .ob-flow ol{grid-template-columns:minmax(0,1fr);gap:30px}
+  .lab-ix .ob-flow li+li::before{content:'\2193';left:50%;top:-25px;transform:translateX(-50%)}
+  .lab-ix>.crumbs{margin-top:34px}
+}
+</style>
+<style>
+/* worked examples: a filled-in document, part by part, with notes */
+.wx .wx-ill{border:1.5px dashed var(--fg);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.55}
+.wx .wx-ill>b{display:block;font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.wx .wx-ill p{margin:0}
+.wx .wx-tog{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 26px}
+.wx .wx-tog .small{color:var(--mut)}
+.wx .wx-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 22px;padding:0;list-style:none}
+.wx .wx-cast li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.wx .wx-cast li b{display:block;font:600 13px/1.4 var(--mono)}
+.wx .wx-cast li span{color:var(--mut)}
+.wx .wx-part{margin:0 0 34px;scroll-margin-top:96px}
+.wx .wx-part>h3{margin:0 0 10px;font-size:18px;line-height:1.35}
+.wx .wx-n{display:block;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:2px}
+.wx .wx-doc{border:1px solid var(--line2);border-radius:10px;background:var(--paper);overflow:hidden;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}
+.wx .wx-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:7px 14px;background:var(--soft);border-bottom:1px solid var(--line);font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.wx .wx-strip span:last-child{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.wx .wx-sheet{padding:14px 16px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.wx .wx-sheet>:first-child{margin-top:0}.wx .wx-sheet>:last-child{margin-bottom:0}
+.wx .wx-sheet h4{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;color:var(--fg)}
+.wx .wx-sheet p{margin:0 0 8px}
+.wx .wx-sheet ul,.wx .wx-sheet ol{margin:0 0 8px;padding-left:20px}
+.wx .wx-sheet li{margin:0 0 4px}
+.wx .wx-kv{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:4px 14px;margin:0 0 8px;font-size:14px}
+.wx .wx-kv dt{font:500 12px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-kv dd{margin:0}
+.wx .wx-code{font:600 14px/1.4 var(--mono);letter-spacing:.02em;overflow-wrap:anywhere}
+.wx .wx-name{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;font:600 14px/1 var(--mono)}
+.wx .wx-name span{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:6px;padding:7px 8px 6px;min-width:44px}
+.wx .wx-name span small{font:500 9.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-name i{font-style:normal;align-self:flex-start;padding-top:7px;color:var(--mut)}
+.wx .wx-note{border-left:3px solid var(--fg);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.55}
+.wx .wx-note dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+.wx .wx-note dt{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-note dd{margin:0}
+.wx .wx-cl{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+.wx .wx-cl b{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-right:8px}
+.wx.wx-off .wx-note{display:none}
+.wx.wx-off .wx-doc{margin-bottom:0}
+.wx.wx-off .wx-part{margin-bottom:14px}
+.wx .wx-t table{font-size:13.5px}
+.wx .wx-t th[scope=row]{font:600 13px/1.45 var(--sans);text-transform:none;letter-spacing:0;color:var(--fg)}
+.wx .wx-t td{overflow-wrap:anywhere}
+.wx .wx-t caption{caption-side:top;text-align:left;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:0 0 6px}
+.wx .wx-t .mono,.wx .wx-t code{font:12.5px/1.45 var(--mono);word-break:normal;overflow-wrap:anywhere}
+.wx .wx-pill{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.wx .wx-pill.on{border-color:var(--fg);font-weight:700}
+.wx .wx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 12px}
+.wx .wx-stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wx .wx-stats b{display:block;font:600 24px/1.1 var(--sans)}
+.wx .wx-stats span{font-size:13px;color:var(--mut)}
+.wx .wx-fig{margin:6px 0 10px;color:var(--fg)}
+.wx .wx-fig svg{display:block;width:100%;height:auto}
+.wx .wx-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+.wx .wx-eq{font-family:var(--serif);font-size:22px;margin:4px 0 8px;overflow-wrap:anywhere}
+.wx .wx-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 28px}
+.wx .wx-tiles a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.wx .wx-tiles a:hover{border-color:var(--fg)}
+.wx .wx-tiles .k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.wx .wx-tiles b{font-size:18px;line-height:1.3}
+.wx .wx-tiles span:last-child{font-size:14px;color:var(--mut)}
+.wx .wx-chain{list-style:none;margin:8px 0 22px;padding:0;display:grid;gap:8px;counter-reset:wc}
+.wx .wx-chain li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:14.5px}
+.wx .wx-chain li::before{counter-increment:wc;content:counter(wc);grid-row:span 2;font:500 13px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-chain b{font-size:15.5px}.wx .wx-chain span{color:var(--mut)}
+@media (max-width:640px){
+.wx .wx-note dl,.wx .wx-kv{grid-template-columns:1fr}
+.wx .wx-note dd{margin-bottom:6px}
+.wx .wx-kv dd{margin-bottom:6px}
+.wx .wx-t{overflow:visible}
+.wx .wx-t thead{display:none}
+.wx .wx-t table,.wx .wx-t tbody,.wx .wx-t tr,.wx .wx-t th,.wx .wx-t td,.wx .wx-t caption{display:block;width:auto}
+.wx .wx-t tr{border-bottom:1px solid var(--line);padding:10px 0}
+.wx .wx-t th[scope=row]{border:0;padding:0 0 4px}
+.wx .wx-t td{border:0;padding:3px 0}
+.wx .wx-t td::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-sheet{padding:12px 13px}
+.wx .wx-strip{padding:7px 13px}
+}
+</style>
+<style>
+.tp .tp-l{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.tp .tp-l li{border:1px solid var(--line);border-radius:var(--r,10px);padding:10px 14px}
+.tp .tp-l li a{display:block;text-decoration:none;color:inherit}
+.tp .tp-l li a:hover b,.tp .tp-l li a:focus-visible b{text-decoration:underline}
+.tp .tp-l .k{display:block;font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:2px}
+.tp .tp-l b{display:block;font-weight:600;line-height:1.35}
+.tp .tp-l .w{display:block;color:var(--mut);font-size:14px;margin-top:3px;line-height:1.45}
+.tp ol.tp-l{counter-reset:tps}
+.tp ol.tp-l>li{counter-increment:tps;position:relative;padding-left:44px}
+.tp ol.tp-l>li::before{content:counter(tps);position:absolute;left:14px;top:10px;font-family:var(--mono);font-size:13px;color:var(--mut)}
+.tp .tp-sub{font-size:15px;margin:22px 0 4px}
+.tp .tp-none{color:var(--mut)}
+.tp .tp-hub{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:12px 0}
+.tp .tp-hub a{display:block;border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;text-decoration:none;color:inherit}
+.tp .tp-hub a:hover b,.tp .tp-hub a:focus-visible b{text-decoration:underline}
+.tp .tp-hub .k{display:block;font-family:var(--mono);font-size:12px;color:var(--mut)}
+.tp .tp-hub b{display:block;margin:4px 0}
+.tp .tp-hub span:last-child{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.tp sup.rf{line-height:0}
+.tp .rfs{white-space:nowrap}
+.tp .refs a{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:520px){.tp ol.tp-l>li{padding-left:36px}.tp ol.tp-l>li::before{left:11px}}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../../learn/" data-g="learn" aria-current="true">Learn</a><a href="../../map/" data-g="maps">Maps</a><a href="../../roles/" data-g="roles">Roles</a><a href="../../tools/" data-g="tools">Tools</a><a href="../../about/" data-g="more">More</a></nav>
+<div class="tools">
+<a class="ibtn soc-i" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn soc-i" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a>
+<button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
+<button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
+<a class="acct" href="../../signin/" data-acct aria-label="Sign in" title="Sign in">Sign in</a>
+<button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap lab tp"><div class="lab-grid"><div class="lab-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../learn/bim/">BIM</a><span class="sep">/</span><a href="../">BIM topics</a><span class="sep">/</span><span>Common data environment (CDE)</span></nav><span class="eyebrow">BIM topic 2 of 5 · Common data environment</span><h1>The common data environment (CDE): where to start and what to read next</h1><div class="kit-h"><span class="asof">Last checked 30 Dec 2026</span><span class="mut small">About 4 min to read this page · 39 pages to follow</span></div><p class="lede">A common data environment is the one agreed place where a project&#x27;s information lives, together with the rules for how each file moves from draft to approved. This page puts the bimdocs pages on the CDE in reading order, so you know where to start and what to read next.</p></div><aside class="lab-rail" aria-label="On this page"><details class="lab-box lab-toc" open data-lab="topic-cde"><summary>On this page</summary><div class="in"><ol><li><span class="gap"></span><a href="#understand"><span class="n">01</span><span>Understand it</span></a></li><li><span class="gap"></span><a href="#process"><span class="n">02</span><span>See the process</span></a></li><li><span class="gap"></span><a href="#example"><span class="n">03</span><span>See an example</span></a></li><li><span class="gap"></span><a href="#deeper"><span class="n">04</span><span>Go deeper</span></a></li><li><span class="gap"></span><a href="#calculate"><span class="n">05</span><span>Calculate and check</span></a></li><li><span class="gap"></span><a href="#references"><span class="n">06</span><span>References</span></a></li></ol></div></details><details class="lab-box lab-side" open><summary>BIM topics</summary><div class="in"><div><h4>One main page each</h4><ol class="lab-series"><li><span class="n">0</span><a href="../">All BIM topics</a></li><li><span class="n">1</span><a href="../bep/">BIM execution plan (BEP)</a></li><li class="cur"><span class="n">2</span><span aria-current="page">Common data environment (CDE)</span></li><li><span class="n">3</span><a href="../coordinates/">Coordinates</a></li><li><span class="n">4</span><a href="../clash/">Clash coordination</a></li><li><span class="n">5</span><a href="../handover/">Handover (PIM to AIM)</a></li></ol><h4>Use alongside</h4><ul class="lab-tools"><li><a href="../../delivery-map/">ISO 19650 delivery map</a></li><li><a href="../../roles/bim-coordinator/">BIM coordinator role map</a></li><li><a href="../../start/#path-bim">BIM modeller or coordinator path</a></li></ul></div></div></details></aside><div class="lab-body"><section id="understand"><h2><span class="no">01</span> Understand it</h2><div class="pt"><b>In simple terms</b><div>Every team on a project makes files: models, drawings, reports. If each team keeps them in its own folders and emails copies around, nobody knows which version is the right one. A CDE is one shared home for those files, plus simple rules: draft work stays private, checked work is shared, approved work is issued, and old work is kept as a record. Each file also carries labels that say which version it is and what it may be used for.</div><div class="t"><span class="tl">Technical.</span> In ISO 19650 the CDE is the project's agreed source of information and the managed process around it, not a software <span class="rfs">product<sup class="rf"><a href="#ref-1">[1]</a></sup></span>. Information containers move through four states (work in progress, shared, published, archived), and metadata on each container records its status (suitability), revision and <span class="rfs">classification<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-4">[4]</a></sup></span>. ISO 19650-2 has the appointing party establish the CDE before any appointment (5.1.7) and the lead appointed party mobilize and test the technology <span class="rfs">(5.5.2)<sup class="rf"><a href="#ref-2">[2]</a></sup></span>. UK guidance describes it as "a combination of technical solutions and process <span class="rfs">workflows"<sup class="rf"><a href="#ref-4">[4]</a></sup></span>; ISO 19650-5 adds access control for sensitive <span class="rfs">information<sup class="rf"><a href="#ref-3">[3]</a></sup></span>.</div></div><h3 class="tp-sub">Read these first, in this order</h3><ol class="tp-l"><li><a href="../../delivery/06-the-common-data-environment-cde/#plain"><span class="k">Delivery ch. 6</span><b>The Common Data Environment (CDE)</b><span class="w">The main chapter: states, codes, naming and roles in one place. Start with the simple terms, then read on.</span></a></li><li><a href="../../learn/bimmodel/08/8-1/"><span class="k">BIM 8.1</span><b>A CDE is a process; a platform is a tool</b><span class="w">Separates the ISO 19650 workflow from the software that runs it, the most common confusion about CDEs.</span></a></li><li><a href="../../learn/architecture/80/80-4/"><span class="k">ARCH 80.4</span><b>Common data environment (CDE)</b><span class="w">A one-card summary of what a CDE is and why one controlled source matters, to come back to when you revise.</span></a></li></ol></section><section id="process"><h2><span class="no">02</span> See the process</h2><p>The CDE is set up before anyone is appointed, used at every exchange during design and construction, and closed out when the project information model is archived. These steps follow the ISO 19650-2 delivery process on the delivery map, with the BIM coordinator's own set-up step in its place.</p><h3 class="tp-sub">The steps, in the order they happen</h3><ol class="tp-l"><li><a href="../../delivery-map/#step-5-1-7"><span class="k">Delivery map 5.1.7</span><b>Establish the project’s common data environment</b><span class="w">Where the CDE starts: the appointing party sets it up once, before tender, so every team joins the same system.</span></a></li><li><a href="../../delivery-map/#step-5-5-2"><span class="k">Delivery map 5.5.2</span><b>Mobilize information technology</b><span class="w">The lead appointed party sets up and tests access and software, so the CDE works before the first deadline.</span></a></li><li><a href="../../roles/bim-coordinator/#step-bc-04"><span class="k">Coordinator role step 4</span><b>Set up the CDE, naming and permissions</b><span class="w">The same set-up seen from the BIM coordinator&#x27;s desk: folders, naming and who may see or change what.</span></a></li><li><a href="../../delivery-map/#step-5-6-3"><span class="k">Delivery map 5.6.3</span><b>Undertake quality assurance check</b><span class="w">The first gate out of work in progress: check name, metadata and form before anyone else sees the file.</span></a></li><li><a href="../../delivery-map/#step-5-6-4"><span class="k">Delivery map 5.6.4</span><b>Review information and approve for sharing</b><span class="w">The decision that moves a container from work in progress to shared, so other teams can coordinate with it.</span></a></li><li><a href="../../delivery-map/#step-5-7-4"><span class="k">Delivery map 5.7.4</span><b>Review and accept the information model</b><span class="w">The client&#x27;s acceptance, the gate from shared to published: the point where information becomes a deliverable.</span></a></li><li><a href="../../delivery-map/#step-5-8-1"><span class="k">Delivery map 5.8.1</span><b>Archive the project information model</b><span class="w">Close-out: the archived state keeps the record of what was designed, built and decided for later use.</span></a></li></ol><h3 class="tp-sub">Follow it on a map</h3><ul class="tp-l"><li><a href="../../delivery/06-the-common-data-environment-cde/#pass"><span class="k">Delivery ch. 6</span><b>The four states and the gates between them</b><span class="w">One table that joins the steps above: each state, who sees it, what it may be used for and the gate out.</span></a></li><li><a href="../../roles/bim-coordinator/#step-bc-91"><span class="k">Coordinator role step 91</span><b>Keep the CDE clean and controlled</b><span class="w">The weekly upkeep the process needs between the gates: names, states, codes and access kept current.</span></a></li><li><a href="../../roles/bim-modeller/#step-bm-91"><span class="k">Modeller role step 91</span><b>Work within the CDE and worksharing rules</b><span class="w">The modeller&#x27;s side of the same rules, on the BIM Modeller role map: how daily work stays inside the CDE.</span></a></li><li><a href="../../map/#f=i-cde"><span class="k">AEC map</span><b>AEC map: architecture, structure, MEP, BIM and project delivery</b><span class="w">Find the box &quot;CDE and status codes&quot; to see where the CDE sits among the other ISO 19650 topics.</span></a></li></ul></section><section id="example"><h2><span class="no">03</span> See an example</h2><p>The worked examples use the invented Lotus Lane Library project. Read them to see CDE rules written into real-looking documents, then the delivery chapter's weekly cycle to see them in use.</p><ul class="tp-l"><li><a href="../../examples/bep/#p6"><span class="k">Worked example</span><b>The project information standard</b><span class="w">A filled-in naming pattern, status list and revision rules, with what a reviewer checks in each.</span></a></li><li><a href="../../examples/bep/#p7"><span class="k">Worked example</span><b>Information production methods and procedures</b><span class="w">How a container is checked, approved for sharing and federated each week, step by step in a BEP.</span></a></li><li><a href="../../examples/midp/#p7"><span class="k">Worked example</span><b>Status and revision by milestone</b><span class="w">One drawing followed through every exchange, showing how its status and revision change in the CDE.</span></a></li><li><a href="../../delivery/06-the-common-data-environment-cde/#pass"><span class="k">Delivery ch. 6</span><b>Project example: Weekly upload cycle on Autodesk Forma</b><span class="w">A week of CDE work on one platform, from work in progress to a published package.</span></a></li></ul></section><section id="deeper"><h2><span class="no">04</span> Go deeper</h2><p>Once the states and gates are clear, these pages cover codes, platforms, governance and security in more depth.</p><h3 class="tp-sub">In the BIM book</h3><ul class="tp-l"><li><a href="../../bim/10-data-governance-the-common-data/#pass"><span class="k">BIM book 10.1</span><b>The CDE workflow</b><span class="w">The CDE states set inside wider data governance, the BIM book&#x27;s angle on the same workflow.</span></a></li><li><a href="../../bim/10-data-governance-the-common-data/#pass"><span class="k">BIM book 10.2</span><b>Governance building blocks</b><span class="w">Who owns, looks after and checks data: the governance a CDE depends on to stay trustworthy.</span></a></li><li><a href="../../bim/10-data-governance-the-common-data/#pass"><span class="k">BIM book 10.3</span><b>Security-minded BIM</b><span class="w">Why some information must stay restricted, and what ISO 19650-5 asks for when an asset is sensitive.</span></a></li></ul><h3 class="tp-sub">In How the project is run</h3><ul class="tp-l"><li><a href="../../delivery/06-the-common-data-environment-cde/#pass"><span class="k">Delivery ch. 6</span><b>Status and revision codes (UK National Annex convention)</b><span class="w">The full code list behind every container label, mapped to the CDE state each code belongs to.</span></a></li><li><a href="../../delivery/06-the-common-data-environment-cde/#pass"><span class="k">Delivery ch. 6</span><b>Container naming (UK National Annex fields)</b><span class="w">The field-by-field naming pattern, and why status and revision sit in metadata, not in the file name.</span></a></li><li><a href="../../delivery/21-legal-risk-and-information-security/#pass"><span class="k">Delivery ch. 21</span><b>Security-minded practice on site and in the CDE</b><span class="w">Practical security controls inside a CDE: permissions by need-to-know, access logs and sensitive containers.</span></a></li></ul><h3 class="tp-sub">Cards in other courses</h3><ul class="tp-l"><li><a href="../../learn/bimmodel/08/8-2/"><span class="k">BIM 8.2</span><b>States, status and metadata on a platform</b><span class="w">How a platform shows a file&#x27;s state and permitted use through folders, metadata and workflows.</span></a></li><li><a href="../../learn/bimmodel/08/8-3/"><span class="k">BIM 8.3</span><b>Permissions and the delivery team</b><span class="w">How access rights turn the project&#x27;s roles into who can see, upload, edit and approve.</span></a></li><li><a href="../../learn/bimmodel/08/8-4/"><span class="k">BIM 8.4</span><b>Reviews, approvals and transmittals</b><span class="w">The audit trail: who checked, approved and issued each item, and to whom.</span></a></li><li><a href="../../learn/bimmodel/08/8-5/"><span class="k">BIM 8.5</span><b>Design collaboration: packages and consuming</b><span class="w">How shared packages let teams choose when to take in others&#x27; models, so work never shifts unannounced.</span></a></li><li><a href="../../learn/bimmodel/08/8-6/"><span class="k">BIM 8.6</span><b>Platform data, integrations and security</b><span class="w">The CDE as a data source other systems read, and the security duty that comes with it.</span></a></li><li><a href="../../learn/operations/01/1-5/"><span class="k">FM 1.5</span><b>BEP, TIDP and CDE asset data standards</b><span class="w">The owner&#x27;s view: how asset data travels through the CDE so it arrives complete at handover.</span></a></li><li><a href="../../learn/operations/06/6-8/"><span class="k">FM 6.8</span><b>Security-minded information management</b><span class="w">Deciding who sees sensitive building data once the asset is in operation.</span></a></li></ul><h3 class="tp-sub">Glossary</h3><ul class="tp-l"><li><a href="../../glossary/#common-data-environment-cde"><span class="k">Glossary</span><b>Common data environment (CDE)</b><span class="w">The one-line definition, for quick recall.</span></a></li><li><a href="../../glossary/#wip"><span class="k">Glossary</span><b>WIP</b><span class="w">The private draft state and why unchecked work stays in it.</span></a></li><li><a href="../../glossary/#information-container"><span class="k">Glossary</span><b>Information container</b><span class="w">The unit a CDE manages: any named file or data set.</span></a></li><li><a href="../../glossary/#suitability-code"><span class="k">Glossary</span><b>Suitability code</b><span class="w">The label that limits what a shared file may be used for.</span></a></li><li><a href="../../glossary/#information-protocol"><span class="k">Glossary</span><b>Information protocol</b><span class="w">The contract appendix that makes CDE duties binding on each appointment.</span></a></li><li><a href="../../glossary/#security-minded-approach"><span class="k">Glossary</span><b>Security-minded approach</b><span class="w">Protecting information about sensitive assets, in one line.</span></a></li></ul></section><section id="calculate"><h2><span class="no">05</span> Calculate and check</h2><p>A CDE has no calculation. What you check instead is that every container carries the right name, status and revision, and that it passed its check before it was shared; these two pages cover that.</p><ul class="tp-l"><li><a href="../../learn/units/09/9-3/"><span class="k">UNIT 9.3</span><b>Revision and status</b><span class="w">How to read revision and status codes: which version a file is, and what it may be used for.</span></a></li><li><a href="../../learn/bimmodel/03/3-6/"><span class="k">BIM 3.6</span><b>Checking a model before it is shared</b><span class="w">What the pre-sharing check covers, the work that earns a container its move from work in progress to shared.</span></a></li></ul></section><section id="references"><h2><span class="no">06</span> References</h2><p class="small mut">Last checked 30 Dec 2026. Every source links to its own page: a free copy where one exists, otherwise the official catalogue page of a paid standard. Use the current edition of every standard.</p><ol class="refs"><li id="ref-1">ISO 19650-1:2018, Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM), Information management using building information modelling, Part 1: Concepts and principles. Paid standard. <a href="https://www.iso.org/standard/68078.html" target="_blank" rel="noopener">ISO catalogue</a></li><li id="ref-2">ISO 19650-2:2018, Information management using building information modelling, Part 2: Delivery phase of the assets. Paid standard. <a href="https://www.iso.org/standard/68080.html" target="_blank" rel="noopener">ISO catalogue</a></li><li id="ref-3">ISO 19650-5:2020, Information management using building information modelling, Part 5: Security-minded approach to information management. Paid standard. <a href="https://www.iso.org/standard/74206.html" target="_blank" rel="noopener">ISO catalogue</a></li><li id="ref-4">UK BIM Framework, Information management according to BS EN ISO 19650, Guidance Part C: Facilitating the common data environment (workflow and technical solutions), Edition 1, September 2020. Free PDF. <a href="https://www.ukbimframework.org/wp-content/uploads/2021/02/Guidance-Part-C_Facilitating-the-common-data-environment-workflow-and-technical-solutions_Edition-1.pdf" target="_blank" rel="noopener">UK BIM Framework (PDF)</a></li></ol></section><nav class="labnav" aria-label="BIM topics"><a href="../bep/"><small>Previous topic</small>BIM execution plan (BEP)</a><a href="../coordinates/" style="text-align:right"><small>Next topic</small>Coordinates</a></nav></div></div></main>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script>
+
+<footer class="foot"><div class="wrap foot-in">
+<div class="fb"><a class="wm" href="../../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
+<nav class="fl" aria-label="Footer"><a href="../../start/">Start here</a><a href="../../about/">About</a><a href="../../pricing/">Pricing</a><a href="../../contact/">Contact</a><a href="../../terms/">Terms</a><a href="../../privacy/">Privacy</a><a href="../../refunds/">Refunds</a><a href="../../about/#mistakes">Report a mistake</a></nav>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div>
+</div><div class="wrap"><p class="note">Study notes. Values marked <span class="chk">Check</span> change with code edition, city and project, so confirm them before real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Find a page or search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Simple terms or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the courses</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../assets/js/site.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/motion.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/adjust.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/nav.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/calc.js?v=83d278de" defer></script>
+<script src="../../assets/js/acct.js?v=276f2ebe" defer></script>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script>
+</body>
+</html>

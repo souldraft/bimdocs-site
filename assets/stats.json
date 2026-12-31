@@ -1,0 +1,44 @@
+{
+ "about": "Counts the site shows, built from docs/ by scripts/build-index. Do not edit by hand.",
+ "cards": 1320,
+ "course_cards": {
+  "architecture": 799,
+  "structure": 187,
+  "mep": 214,
+  "bim": 120,
+  "fm": 62,
+  "construction": 183
+ },
+ "course_series": {
+  "architecture": 92,
+  "structure": 20,
+  "mep": 28,
+  "bim": 18,
+  "fm": 7,
+  "construction": 26
+ },
+ "glossary": 466,
+ "chapters": 19,
+ "delivery_chapters": 25,
+ "references": 647,
+ "formulas": 295,
+ "calculators": 30,
+ "map_boxes": 182,
+ "diagrams": 1258,
+ "tracks": {
+  "architecture": 763,
+  "units": 112,
+  "calculations": 149,
+  "operations": 56,
+  "bimmodel": 66,
+  "practice": 174
+ },
+ "track_names": {
+  "architecture": "Architecture",
+  "units": "Units and drawings",
+  "calculations": "Calculations",
+  "operations": "FM",
+  "bimmodel": "BIM model",
+  "practice": "Practice"
+ }
+}

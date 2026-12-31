@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIM: where to start · bimdocs</title>
+<meta name="description" content="When to use each BIM resource on bimdocs: the BIM course, the BIM book, BIM model and coordination, the BIM topic pages, openBIM, the project delivery book, the ISO 19650 delivery map, the BIM modeller or coordinator path and the role maps.">
+<link rel="canonical" href="https://bimdocs.in/bim-guide/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BIM: where to start">
+<meta property="og:description" content="When to use each BIM resource on bimdocs: the BIM course, the BIM book, BIM model and coordination, the BIM topic pages, openBIM, the project delivery book, the ISO 19650 delivery map, the BIM modeller or coordinator path and the role maps.">
+<meta property="og:url" content="https://bimdocs.in/bim-guide/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="bimdocs">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=276f2ebe">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-lib')==='off')d.classList.add('lib-off');var w=+localStorage.getItem('bd-sbw');if(w>=200&&w<=480)d.style.setProperty('--sbw',w+'px');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off'))d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+
+<style>
+.lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.lab .asof{color:var(--mut);font-weight:400}
+.lab section{margin:0 0 34px}
+.lab h2 .no{font-family:var(--mono);font-weight:500;color:var(--mut);margin-right:6px}
+.lab h3{font-size:17px;margin:22px 0 8px}
+.lab .pt{border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;margin:0 0 12px}
+.lab .pt>b{display:block;margin-bottom:4px}
+.lab .pt .t{color:var(--mut);font-size:14.5px;margin-top:6px}
+.lab .pt .tl{font-weight:600;color:var(--fg)}
+.lab .rf a{font:500 11px/1 var(--mono);text-decoration:none;margin-left:2px}
+.lab .code{position:relative;margin:8px 0 14px}
+.lab .code pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);overflow-x:auto;font:13px/1.5 var(--mono);white-space:pre}
+.lab .code .cpy{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:12px}
+.lab .code.has-cpy pre{padding-right:74px}
+.lab ol.lab-steps{margin:6px 0 14px;padding:0 0 0 2.2em;list-style:decimal outside;line-height:1.6;overflow:visible}
+.lab ol.lab-steps>li{margin:0 0 12px;padding-left:4px;min-width:0}
+.lab ol.lab-steps>li::marker{font-family:var(--mono);color:var(--mut)}
+.lab :not(pre)>code{overflow-wrap:anywhere}
+.lab .tbl td code{white-space:nowrap;overflow-wrap:normal}
+.lab .pt,.lab .see,.lab .note-box,.lab .formula{overflow-wrap:anywhere}
+.lab .pt,.lab .note-box{scroll-margin-top:96px}
+.lab .see{border-left:3px solid var(--fg);background:var(--soft);padding:10px 14px;margin:8px 0 16px;border-radius:0 8px 8px 0;font-size:15px}
+.lab .see>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
+.lab .note-box .lbl{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box p{margin:0}
+.lab .tbl{overflow-x:auto;margin:6px 0 16px}
+.lab .tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lab .tbl th,.lab .tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.lab .tbl th,.lab .tbl td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.lab .tbl th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.lab .mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+.lab .fn{word-break:normal;white-space:nowrap}
+.lab .lic{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.lab .lic.nd{border-color:var(--fg)}
+.lab .lab-fig{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 24px;color:var(--fg)}
+.lab .lab-fig svg{display:block;width:100%;height:auto}
+.lab .lab-fig figcaption{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+.lab .formula{border:1.5px solid var(--fg);border-radius:8px;padding:12px 14px;margin:8px 0 14px}
+.lab .formula .eq{font-family:var(--serif);font-size:24px;margin:0 0 8px}
+.lab .formula dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px;font-size:14px}
+.lab .formula dt{font-weight:600}.lab .formula dd{margin:0;color:var(--mut)}
+.lab .qa{list-style:none;margin:0;padding:0}
+.lab .qa>li{border-top:1px solid var(--line)}.lab .qa>li:last-child{border-bottom:1px solid var(--line)}
+.lab .qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px 1fr 22px;gap:8px;padding:12px 0;font-weight:600;line-height:1.4}
+.lab .qa summary::-webkit-details-marker{display:none}
+.lab .qa .qn{font:500 13px/1.6 var(--mono);color:var(--mut)}.lab .qa .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.lab .qa details[open] .pm{transform:rotate(45deg)}
+.lab .qa .qb{padding:0 0 14px 42px;font-size:15px;line-height:1.6}
+.lab .refs{padding-left:22px;font-size:14px;line-height:1.55}.lab .refs li{margin:0 0 7px;scroll-margin-top:90px}
+.lab .refs a{word-break:break-all}
+.lab .credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.lab .labnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.lab .labnav a{text-decoration:none}.lab .labnav small{display:block;color:var(--mut);font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lab .labs{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.lab .labs a{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.lab .labs a:hover{border-color:var(--fg)}
+.lab .labs .ln{grid-row:span 3;font:500 13px/1.5 var(--mono);color:var(--mut)}
+.lab .labs b{font-size:18px;line-height:1.35}.lab .labs span{color:var(--mut);font-size:14.5px}
+.lab .labs i{font-style:normal;font:500 12px/1.5 var(--mono);color:var(--mut)}
+.lab-series{counter-reset:none}
+.lab-series li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:4px 0}
+.lab-series .n{font:500 11.5px/1.6 var(--mono);color:var(--mut)}
+.lab-series li.cur span{font-weight:600}.lab-series li.soon{color:var(--mut)}.lab-series i{font-style:normal;font-size:11.5px;font-family:var(--mono)}
+.lab .labs .soon{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mut)}
+.lab .labs .soon .ln{grid-row:span 2}
+.lab .why{border:1.5px solid var(--fg);border-radius:var(--r,10px);padding:14px 16px;margin:4px 0 18px}
+.lab .why>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.lab .why p{margin:0 0 8px}.lab .why p:last-child{margin:0}
+.lab .anno{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:14px 14px 10px;margin:8px 0 6px;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.lab .anno .sg{display:inline;border-bottom:2px solid var(--line);padding:0 1px}
+.lab .anno .sg sup{font:600 10px/1 var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:1px 5px;margin:0 3px 0 1px;vertical-align:4px}
+.lab .anno .sg.hi{border-bottom-color:rgb(var(--glow))}
+.lab .anno .pu{color:var(--mut)}
+.lab .num{display:inline-block;min-width:18px;text-align:center;font:600 10px/16px var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:0 4px}
+.lab .lab-fig.house{background:var(--soft)}
+.lab .lab-fig .ed{stroke:#1a1a1a}
+.lab .tree text{fill:currentColor}.lab .tree .bx{fill:var(--bg);stroke:currentColor;stroke-width:1.2}.lab .tree .bx.hi{stroke:rgb(var(--glow));stroke-width:2.2}
+.lab .tree .ln{stroke:currentColor;stroke-width:1.2;fill:none}.lab .tree .rel{font:500 10.5px ui-monospace,Menlo,monospace;opacity:.7}
+.lab .tree .t1{font:600 13px Inter,system-ui,sans-serif}.lab .tree .t2{font:400 11.5px ui-monospace,Menlo,monospace;opacity:.75}
+/* reading layout: 1 column on phones, contents + reading column from 960px, 3 columns from 1200px */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "rail" "body"}
+.lab-head{grid-area:head;min-width:0}.lab-body{grid-area:body;min-width:0}
+.lab-rail{grid-area:rail;min-width:0}
+.lab-box{border:1px solid var(--line);border-radius:var(--r,10px);margin:0 0 14px;font-size:14px;line-height:1.45}
+.lab-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.lab-box>summary::-webkit-details-marker{display:none}
+.lab-box>summary::after{content:'+';font:400 18px/1 var(--mono)}.lab-box[open]>summary::after{content:'\2212'}
+.lab-box .in{padding:0 14px 12px}
+.lab-box h4{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.lab-box ul,.lab-box ol{list-style:none;margin:0;padding:0}
+.lab-toc ol li{display:flex;align-items:flex-start;gap:6px}
+.lab-toc a{flex:1;display:grid;grid-template-columns:24px 1fr;gap:4px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--mut);border-left:2px solid transparent}
+.lab-toc a:hover{color:var(--fg)}
+.lab-toc a.on{color:var(--fg);border-left-color:var(--fg);background:var(--soft);font-weight:600}
+.lab-toc .n{font:500 11.5px/1.6 var(--mono)}
+.lab-toc .tick{flex:none;display:flex;align-items:center;padding:6px 0 0 2px}
+.lab-toc .tick input{width:16px;height:16px;margin:0;accent-color:var(--fg);cursor:pointer}
+.lab-toc li.done a{color:var(--fg)}.lab-toc li.done a .n::after{content:' \2713'}
+.lab-toc .gap{width:18px;flex:none}
+.lab-prog{margin:0 0 8px;color:var(--mut);font-size:13px}
+.lab-prog b{color:var(--fg)}
+.lab-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 4px}.lab-meta b{font-weight:600}
+.lab-files li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
+.lab-files li:first-child{border-top:0}
+.lab-files a{font:500 13px/1.4 var(--mono);word-break:normal;white-space:nowrap}
+.lab-files .lic{font-size:10.5px}
+.lab-side .small{margin:8px 0 0}
+.lab-tools li,.lab-terms li{padding:3px 0}
+.lab-terms{display:flex;flex-wrap:wrap;gap:6px}.lab-terms li{padding:0}
+.lab-terms a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none;color:var(--fg);font-size:13px}
+.lab-terms a:hover{border-color:var(--fg)}
+/* one right panel, as on card and BIM book pages: this page's sections first, then the series, sample file and key terms */
+@media (min-width:1000px){
+  .lab-grid{grid-template-columns:minmax(0,var(--read,720px)) 280px;justify-content:space-between;column-gap:48px;grid-template-areas:"head rail" "body rail"}
+  .lab-rail{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px;background:var(--bg)}
+  .lab-rail .lab-box{border:0;border-radius:0;margin:0}
+  .lab-rail .lab-side{border-top:1px solid var(--line)}
+  .lab-rail .lab-box>summary{cursor:default;padding:12px 0 6px}
+  .lab-rail .lab-box>summary::after,.lab-rail .lab-box[open]>summary::after{content:none}
+  .lab-rail .in{padding:0 0 8px}
+  .lab-rail .lab-side .in{display:block}
+}
+@media (max-width:640px){.lab .qa .qb{padding-left:0}.lab .code pre{font-size:12px}.lab .labs a{grid-template-columns:1fr}.lab .labs .ln{grid-row:auto}}
+/* openBIM series index: same margins and cards as the course pages */
+.wrap.lab.lab-ix{max-width:var(--w)}
+.lab-ix>.crumbs{margin-top:44px}
+.lab-ix .ob-h h1{line-height:1.1;margin:8px 0 14px}
+.lab-ix .ob-h h1 .lr{padding-bottom:.22em;margin-bottom:-.22em}
+.lab-ix .ob-h .lede{margin:16px 0 0;max-width:none;font-size:18px;line-height:1.6}
+.lab-ix .ob-meta{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.lab-ix .ob-tot{font-size:13px;color:var(--mut)}
+.lab-ix .ob-flow{margin:0 0 40px}
+.lab-ix .ob-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.lab-ix .ob-flow li{position:relative;border:1px solid var(--line);border-radius:var(--r,10px);padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.lab-ix .ob-flow li+li::before{content:'\2192';position:absolute;left:-27px;top:50%;transform:translateY(-50%);font:400 20px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-flow .ob-k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut)}
+.lab-ix .ob-flow b{font-size:17px;line-height:1.3}
+.lab-ix .ob-flow li span:last-child{font-size:14px;color:var(--mut)}
+.lab-ix .ob-flow figcaption{display:flex;gap:8px;align-items:baseline;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.lab-ix .ob-flow figcaption::before{content:'\21BA';font:400 16px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lab-ix .ob-rd{margin-top:auto;padding-top:8px}
+.lab-ix .ob-tile.read .ob-st{color:var(--fg);font-weight:600}
+.lab-ix .ob-tile.read .bar i{width:100%}
+.lab-ix #how{margin-top:10px}
+@media (max-width:760px){
+  .lab-ix .ob-flow ol{grid-template-columns:minmax(0,1fr);gap:30px}
+  .lab-ix .ob-flow li+li::before{content:'\2193';left:50%;top:-25px;transform:translateX(-50%)}
+  .lab-ix>.crumbs{margin-top:34px}
+}
+</style>
+<style>
+/* worked examples: a filled-in document, part by part, with notes */
+.wx .wx-ill{border:1.5px dashed var(--fg);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.55}
+.wx .wx-ill>b{display:block;font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.wx .wx-ill p{margin:0}
+.wx .wx-tog{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 26px}
+.wx .wx-tog .small{color:var(--mut)}
+.wx .wx-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 22px;padding:0;list-style:none}
+.wx .wx-cast li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.wx .wx-cast li b{display:block;font:600 13px/1.4 var(--mono)}
+.wx .wx-cast li span{color:var(--mut)}
+.wx .wx-part{margin:0 0 34px;scroll-margin-top:96px}
+.wx .wx-part>h3{margin:0 0 10px;font-size:18px;line-height:1.35}
+.wx .wx-n{display:block;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:2px}
+.wx .wx-doc{border:1px solid var(--line2);border-radius:10px;background:var(--paper);overflow:hidden;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}
+.wx .wx-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:7px 14px;background:var(--soft);border-bottom:1px solid var(--line);font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.wx .wx-strip span:last-child{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.wx .wx-sheet{padding:14px 16px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.wx .wx-sheet>:first-child{margin-top:0}.wx .wx-sheet>:last-child{margin-bottom:0}
+.wx .wx-sheet h4{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;color:var(--fg)}
+.wx .wx-sheet p{margin:0 0 8px}
+.wx .wx-sheet ul,.wx .wx-sheet ol{margin:0 0 8px;padding-left:20px}
+.wx .wx-sheet li{margin:0 0 4px}
+.wx .wx-kv{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:4px 14px;margin:0 0 8px;font-size:14px}
+.wx .wx-kv dt{font:500 12px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-kv dd{margin:0}
+.wx .wx-code{font:600 14px/1.4 var(--mono);letter-spacing:.02em;overflow-wrap:anywhere}
+.wx .wx-name{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;font:600 14px/1 var(--mono)}
+.wx .wx-name span{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:6px;padding:7px 8px 6px;min-width:44px}
+.wx .wx-name span small{font:500 9.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-name i{font-style:normal;align-self:flex-start;padding-top:7px;color:var(--mut)}
+.wx .wx-note{border-left:3px solid var(--fg);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.55}
+.wx .wx-note dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+.wx .wx-note dt{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-note dd{margin:0}
+.wx .wx-cl{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+.wx .wx-cl b{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-right:8px}
+.wx.wx-off .wx-note{display:none}
+.wx.wx-off .wx-doc{margin-bottom:0}
+.wx.wx-off .wx-part{margin-bottom:14px}
+.wx .wx-t table{font-size:13.5px}
+.wx .wx-t th[scope=row]{font:600 13px/1.45 var(--sans);text-transform:none;letter-spacing:0;color:var(--fg)}
+.wx .wx-t td{overflow-wrap:anywhere}
+.wx .wx-t caption{caption-side:top;text-align:left;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:0 0 6px}
+.wx .wx-t .mono,.wx .wx-t code{font:12.5px/1.45 var(--mono);word-break:normal;overflow-wrap:anywhere}
+.wx .wx-pill{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.wx .wx-pill.on{border-color:var(--fg);font-weight:700}
+.wx .wx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 12px}
+.wx .wx-stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wx .wx-stats b{display:block;font:600 24px/1.1 var(--sans)}
+.wx .wx-stats span{font-size:13px;color:var(--mut)}
+.wx .wx-fig{margin:6px 0 10px;color:var(--fg)}
+.wx .wx-fig svg{display:block;width:100%;height:auto}
+.wx .wx-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+.wx .wx-eq{font-family:var(--serif);font-size:22px;margin:4px 0 8px;overflow-wrap:anywhere}
+.wx .wx-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 28px}
+.wx .wx-tiles a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.wx .wx-tiles a:hover{border-color:var(--fg)}
+.wx .wx-tiles .k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.wx .wx-tiles b{font-size:18px;line-height:1.3}
+.wx .wx-tiles span:last-child{font-size:14px;color:var(--mut)}
+.wx .wx-chain{list-style:none;margin:8px 0 22px;padding:0;display:grid;gap:8px;counter-reset:wc}
+.wx .wx-chain li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:14.5px}
+.wx .wx-chain li::before{counter-increment:wc;content:counter(wc);grid-row:span 2;font:500 13px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-chain b{font-size:15.5px}.wx .wx-chain span{color:var(--mut)}
+@media (max-width:640px){
+.wx .wx-note dl,.wx .wx-kv{grid-template-columns:1fr}
+.wx .wx-note dd{margin-bottom:6px}
+.wx .wx-kv dd{margin-bottom:6px}
+.wx .wx-t{overflow:visible}
+.wx .wx-t thead{display:none}
+.wx .wx-t table,.wx .wx-t tbody,.wx .wx-t tr,.wx .wx-t th,.wx .wx-t td,.wx .wx-t caption{display:block;width:auto}
+.wx .wx-t tr{border-bottom:1px solid var(--line);padding:10px 0}
+.wx .wx-t th[scope=row]{border:0;padding:0 0 4px}
+.wx .wx-t td{border:0;padding:3px 0}
+.wx .wx-t td::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-sheet{padding:12px 13px}
+.wx .wx-strip{padding:7px 13px}
+}
+</style>
+<style>
+.tp .tp-l{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.tp .tp-l li{border:1px solid var(--line);border-radius:var(--r,10px);padding:10px 14px}
+.tp .tp-l li a{display:block;text-decoration:none;color:inherit}
+.tp .tp-l li a:hover b,.tp .tp-l li a:focus-visible b{text-decoration:underline}
+.tp .tp-l .k{display:block;font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:2px}
+.tp .tp-l b{display:block;font-weight:600;line-height:1.35}
+.tp .tp-l .w{display:block;color:var(--mut);font-size:14px;margin-top:3px;line-height:1.45}
+.tp ol.tp-l{counter-reset:tps}
+.tp ol.tp-l>li{counter-increment:tps;position:relative;padding-left:44px}
+.tp ol.tp-l>li::before{content:counter(tps);position:absolute;left:14px;top:10px;font-family:var(--mono);font-size:13px;color:var(--mut)}
+.tp .tp-sub{font-size:15px;margin:22px 0 4px}
+.tp .tp-none{color:var(--mut)}
+.tp .tp-hub{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin:12px 0}
+@media (min-width:600px){.tp .tp-hub{grid-template-columns:repeat(2,minmax(0,1fr))}.tp .tp-hub>a:last-child:nth-child(odd){grid-column:1 / -1}}
+.tp .tp-hub a{display:block;border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;text-decoration:none;color:inherit}
+.tp .tp-hub a:hover b,.tp .tp-hub a:focus-visible b{text-decoration:underline}
+.tp .tp-hub .k{display:block;font:500 11px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.tp .tp-hub b{display:block;margin:4px 0}
+.tp .tp-hub span:last-child{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.tp sup.rf{line-height:0}
+.tp .rfs{white-space:nowrap}
+.tp .refs a{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:520px){.tp ol.tp-l>li{padding-left:36px}.tp ol.tp-l>li::before{left:11px}}
+</style>
+<style>
+/* BIM: where to start: a count inside a tile label stays in the line */
+.tp .tp-hub .k span{display:inline;color:inherit;font-size:inherit;line-height:inherit}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../learn/" data-g="learn" aria-current="true">Learn</a><a href="../map/" data-g="maps">Maps</a><a href="../roles/" data-g="roles">Roles</a><a href="../tools/" data-g="tools">Tools</a><a href="../about/" data-g="more">More</a></nav>
+<div class="tools">
+<a class="ibtn soc-i" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn soc-i" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a>
+<button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
+<button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
+<a class="acct" href="../signin/" data-acct aria-label="Sign in" title="Sign in">Sign in</a>
+<button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap lab tp"><div class="lab-grid"><div class="lab-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="../learn/bim/">BIM</a><span class="sep">/</span><span>Where to start</span></nav><span class="eyebrow">BIM on bimdocs</span><h1>BIM: where to start</h1><p class="lede">bimdocs explains BIM in several places, and each one is made for a different need. This page tells you which one to open first, and when to move on to the next.</p></div><aside class="lab-rail" aria-label="On this page"><details class="lab-box lab-toc" open data-lab="bim-guide"><summary>On this page</summary><div class="in"><ol><li><span class="gap"></span><a href="#choose"><span class="n">01</span><span>Choose by what you need</span></a></li><li><span class="gap"></span><a href="#each"><span class="n">02</span><span>What each one is</span></a></li><li><span class="gap"></span><a href="#overlap"><span class="n">03</span><span>Where they overlap</span></a></li><li><span class="gap"></span><a href="#route"><span class="n">04</span><span>A first route</span></a></li></ol></div></details></aside><div class="lab-body"><section id="choose"><h2><span class="no">01</span> Choose by what you need</h2><p>Find the line that sounds like you. Each box opens the right place.</p><div class="tp-hub"><a href="../learn/bim/"><span class="k">Course · <span data-count="course-bim">120</span> cards and <span data-count="bim-book-sections">72</span> book sections</span><b>BIM course</b><span>Use it when you want to learn BIM from the start, in order, and keep track of what you have learned.</span></a><a href="../bim/"><span class="k">Book · <span data-count="bim-chapters">19</span> chapters</span><b>The BIM book</b><span>Use it when you want to read the ideas of BIM and ISO 19650 straight through, like a textbook.</span></a><a href="../learn/bimmodel/"><span class="k">Course · <span data-count="course-bimmodel">66</span> cards</span><b>BIM model and coordination</b><span>Use it when you work in a model and want to know how it is built, coordinated, linked to time and cost, and shared.</span></a><a href="../topic/"><span class="k">Topic pages</span><b>BIM topics</b><span>Use them when you need one subject now: the BEP, the CDE, coordinates, clash coordination or handover.</span></a><a href="../openbim/"><span class="k">Reading pages · <span data-count="openbim-pages">4</span> pages</span><b>openBIM explained</b><span>Use them when a project asks for IFC, IDS or BCF and you want to know what those files are and why they matter.</span></a><a href="../delivery/"><span class="k">Book · <span data-count="delivery-chapters">25</span> chapters</span><b>Project delivery: how the project is run</b><span>Use it when you want to see BIM as one part of running a project, next to Lean, programme, cost and contracts.</span></a><a href="../delivery-map/"><span class="k">Interactive map · <span data-count="delivery-map-steps">40</span> steps</span><b>ISO 19650 delivery map</b><span>Use it when you need to know which step of the ISO 19650 process comes next, and which party does it.</span></a><a href="../start/#path-bim"><span class="k">Learning path · <span data-count="path-bim-stops">13</span> stops</span><b>BIM modeller or coordinator path</b><span>Use it when you want a short, fixed route through the BIM coordinator's subjects in project order.</span></a><a href="../roles/"><span class="k">Role maps · coordinator and modeller</span><b>BIM role maps</b><span>Use them when you want to see the job itself: each step from joining a project to handover, and what it needs.</span></a></div></section><section id="each"><h2><span class="no">02</span> What each one is</h2><p>Each one twice: first in simple terms, then in the words of standards, tenders and job descriptions.</p><h3><a href="../learn/bim/">BIM course</a></h3><p><b>In simple terms.</b> Everything bimdocs has on BIM, put in one list in a sensible order, with a tick for each part you have read.</p><p><b>Technically.</b> A course of phases built from the BIM book's chapters, the BIM cards from the architecture, units and calculations courses, the BIM model series and the clash workflow lesson, ending with research methods. It holds <span data-count="course-bim">120</span> cards and <span data-count="bim-book-sections">72</span> book sections, and your progress stays on this device.</p><h3><a href="../bim/">The BIM book</a></h3><p><b>In simple terms.</b> A book that explains what BIM is, how a BIM project is set up and run, and where BIM is going, one chapter at a time.</p><p><b>Technically.</b> <span data-count="bim-chapters">19</span> chapters: what BIM is made of (model kinds, data, exchange formats, VDC, digital twins); the client's and the team's side of ISO 19650 (information requirements, the BEP, project set-up, the CDE and information security, handover and COBie); liability, ownership and insurance; off-site, automation, reality capture and heritage; and roadmaps and careers.</p><h3><a href="../learn/bimmodel/">BIM model and coordination</a></h3><p><b>In simple terms.</b> How the model itself works: what it is made of, how a team shares it, how clashes are found and fixed, and how the model is tied to the programme and the cost.</p><p><b>Technically.</b> <span data-count="course-bimmodel">66</span> cards on model structure (categories, families, types, parameters), content standards, worksharing and model health, the clash coordination process, 4D and 5D, automation, a CDE platform as an example, MEP and structural authoring, and digital fabrication. It explains why each part matters, not which buttons to press.</p><h3><a href="../topic/">BIM topics</a></h3><p><b>In simple terms.</b> One starting page for each of the subjects people ask about most. Each page tells you what to read first and what to read next.</p><p><b>Technically.</b> Hub pages for the BIM execution plan, the common data environment, coordinates, clash coordination and handover (PIM to AIM). Each one has the same five steps: understand it, see the process, see an example, go deeper, and calculate and check. They link to the chapters, cards and maps that own each idea; they do not repeat them.</p><h3><a href="../openbim/">openBIM explained</a></h3><p><b>In simple terms.</b> Different firms use different software. openBIM is the set of open file formats that lets their work move from one program to another. These pages show what is inside those files, using one real sample house.</p><p><b>Technically.</b> <span data-count="openbim-pages">4</span> pages on the buildingSMART standards: what an IFC file holds, GUIDs, classes and properties, IDS (information delivery specification) for machine-checkable requirements, and BCF (BIM collaboration format) for issues. Nothing to install.</p><h3><a href="../delivery/">Project delivery: how the project is run</a></h3><p><b>In simple terms.</b> A book about how a whole project is run, in which BIM is one tool among several. It shows who does what at each stage.</p><p><b>Technically.</b> <span data-count="delivery-chapters">25</span> chapters: information management under ISO 19650 (parties, information requirements, the BEP, responsibility matrix, TIDP and MIDP, the CDE, openBIM exchange, PIM to AIM), Lean construction (the Last Planner System, takt, target value design), project management and 4D, quantity surveying and 5D, procurement and contracts, the nD labels, and the RIBA stages mapped to ISO 19650.</p><h3><a href="../delivery-map/">ISO 19650 delivery map</a></h3><p><b>In simple terms.</b> The whole ISO 19650 process drawn as one map, from the client's first question to the archived model. Tap any step to see why it exists and what to check.</p><p><b>Technically.</b> The information management process of ISO 19650-2, clause 5, as <span data-count="delivery-map-stages">8</span> stages and <span data-count="delivery-map-steps">40</span> numbered steps, laid out in lanes for the appointing party, the lead appointed party and the appointed parties.</p><h3><a href="../start/#path-bim">BIM modeller or coordinator path</a> and the <a href="../roles/">role maps</a></h3><p><b>In simple terms.</b> The path is a reading list in a fixed order, with a tick for each stop. The role maps show the job, step by step, as it happens on a project.</p><p><b>Technically.</b> The path has <span data-count="path-bim-stops">13</span> stops, about <span data-count="path-bim-time">2&nbsp;h</span> of reading, drawn from the BIM model series, the project delivery chapters on ISO 19650, the clash workflow lesson and the FM handover series. The <a href="../roles/bim-coordinator/">BIM Coordinator</a> role map has <span data-count="role-steps-bim-coordinator">23</span> steps and the <a href="../roles/bim-modeller/">BIM Modeller</a> role map <span data-count="role-steps-bim-modeller">20</span>, each with what goes in, what comes out, who it goes to and what to check.</p></section><section id="overlap"><h2><span class="no">03</span> Where they overlap</h2><ul><li><b>BIM course or BIM book?</b> The course contains the book's chapters, plus cards from other courses, and tracks what you have read. Read the book when you want the chapters alone; follow the course when you want everything in one order.</li><li><b>BIM book or project delivery?</b> Both explain ISO 19650. The BIM book stays with BIM and the information it carries. Project delivery places that information next to Lean, programme, cost and contracts, so it fits a project manager's view.</li><li><b>Topic pages or books?</b> A topic page is a signpost, not a lesson. Open one when you need a single subject quickly; it sends you to the right chapters and cards.</li><li><b>Delivery map or role maps?</b> The delivery map follows the standard: what must happen and which party does it. A role map follows one person's job through the same project.</li></ul></section><section id="route"><h2><span class="no">04</span> A first route</h2><p>New to BIM? This order works for most readers.</p><ol><li><b>Start with the idea.</b> Read the first two chapters of <a href="../bim/">the BIM book</a>: what BIM is, and the technology around it.</li><li><b>Learn the language of files.</b> Read <a href="../openbim/">openBIM explained</a>, so IFC, IDS and BCF are familiar before they appear elsewhere.</li><li><b>See the process.</b> Open the <a href="../delivery-map/">ISO 19650 delivery map</a> and read Part 2 of <a href="../delivery/">project delivery</a> alongside it.</li><li><b>Work through the subjects.</b> Use the <a href="../topic/">BIM topics</a> pages, or follow the <a href="../start/#path-bim">BIM modeller or coordinator path</a> if you want the order chosen for you.</li><li><b>Go deep.</b> Continue in the <a href="../learn/bim/">BIM course</a>, and use the <a href="../roles/">role maps</a> to see how the work is shared on a real project.</li></ol></section><nav class="labnav" aria-label="BIM: where to start"><span></span><a href="../learn/bim/" style="text-align:right"><small>Start the</small>BIM course</a></nav></div></div></main>
+<footer class="foot"><div class="wrap foot-in">
+<div class="fb"><a class="wm" href="../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
+<nav class="fl" aria-label="Footer"><a href="../start/">Start here</a><a href="../about/">About</a><a href="../pricing/">Pricing</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a><a href="../refunds/">Refunds</a><a href="../about/#mistakes">Report a mistake</a></nav>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div>
+</div><div class="wrap"><p class="note">Study notes. Values marked <span class="chk">Check</span> change with code edition, city and project, so confirm them before real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Find a page or search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Simple terms or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the courses</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/js/site.js?v=276f2ebe" defer></script>
+<script src="../assets/js/motion.js?v=276f2ebe" defer></script>
+<script src="../assets/js/adjust.js?v=276f2ebe" defer></script>
+<script src="../assets/js/nav.js?v=276f2ebe" defer></script>
+<script src="../assets/js/calc.js?v=83d278de" defer></script>
+<script src="../assets/js/acct.js?v=276f2ebe" defer></script>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script>
+</body>
+</html>

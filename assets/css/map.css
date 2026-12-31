@@ -1,0 +1,556 @@
+/* bimdocs AEC map. Black and white, transform and opacity only, every move 0.3 s or less. */
+.mappage .foot{display:none}
+.mappage .cpill,.mappage .rp,.mappage .srail{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mapmain{position:relative}
+.mapshell{position:relative;height:calc(100svh - 61px);overflow:hidden;background:var(--bg);touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+html.has-bbar .mapshell{height:calc(100svh - 61px - 60px - env(safe-area-inset-bottom))}
+html.mapfocus .top{display:none}
+html.mapfocus .mapshell{height:100svh}
+html.mapfocus.has-bbar .mapshell{height:calc(100svh - 60px - env(safe-area-inset-bottom))}
+.mapshell:fullscreen{height:100vh}
+.mvp{position:absolute;inset:0;cursor:grab}
+.mvp.drag{cursor:grabbing}
+.mw{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mw.glide{transition:transform .28s cubic-bezier(.2,.75,.15,1)}
+html.mo-off .mw.glide{transition:none}
+.msvg{position:absolute;left:0;top:0;overflow:visible;color:var(--fg)}
+.mbg{fill:var(--bg)}
+.mcol{fill:var(--bg)}.mcol.alt{fill:var(--soft)}
+.mzl{stroke:var(--fg);stroke-width:1.5}.mzl.sub{stroke:var(--line2);stroke-width:1;stroke-dasharray:6 6}
+.me{fill:none;stroke:var(--mut2);stroke-width:1.4;transition:opacity .2s}
+.me.x{stroke-dasharray:5 5}
+.me.key{stroke:var(--fg);stroke-width:2.6}
+.mah{fill:var(--mut2)}.mahk{fill:var(--fg)}
+.mlab{transition:opacity .2s}
+.mlab rect{fill:var(--bg);stroke:var(--line2)}
+.mlab.key rect{stroke:var(--fg);stroke-width:1.6}
+.mlab text{font:500 11px var(--sans);fill:var(--mut)}
+.mlab.key text{fill:var(--fg);font-weight:600}
+.mkn{fill:var(--fg)}.mlab text.mknt,.mlab.key text.mknt{font:700 10px var(--mono);fill:var(--bg);text-anchor:middle}
+.mjp{fill:none;stroke:var(--fg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
+.mw.journey .mjp{opacity:1;transition:stroke-dashoffset .3s ease-out,opacity .2s}
+/* stage header */
+.msh{position:absolute;top:0;height:96px;padding:16px 18px 0;border-left:1px solid var(--line);box-sizing:border-box;transition:opacity .2s}
+.msh span{display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.msh b{display:block;font:400 25px/1.05 var(--serif);margin:5px 0 4px}
+.msh i{display:block;font-style:normal;font-size:12px;line-height:1.35;color:var(--mut)}
+/* zone labels */
+.mzn{position:absolute;left:0;width:236px;box-sizing:border-box;padding:12px 18px;transition:opacity .2s}
+.mzn b{font:400 30px/1 var(--serif);letter-spacing:-.01em}
+.mzn.sub{padding-left:52px}.mzn.sub b{font:600 14px var(--sans);letter-spacing:0}
+.mrun{position:absolute;left:0;width:40px;border-right:1px solid var(--fg);box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.mrun span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 22px var(--serif);white-space:nowrap}
+.mzbig{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.mzbig span{font:400 150px/1 var(--serif);letter-spacing:-.02em;color:var(--fg);background:color-mix(in srgb,var(--bg) 82%,transparent);padding:0 40px;border-radius:30px}
+/* boxes */
+.mb{position:absolute;width:266px;height:90px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:12px;background:var(--bg);color:var(--fg);padding:9px 12px 8px;text-decoration:none;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:opacity .2s,box-shadow .15s,transform .15s}
+.mb:hover{text-decoration:none;box-shadow:0 10px 26px -12px rgb(0 0 0 / .45)}
+.mb:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.mb .mk{display:flex;gap:6px;align-items:center;font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--mut);text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.mb .mk span{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;background:var(--fg);color:var(--bg);font-weight:700;font-size:10px}
+.mb b{font:600 15px/1.22 var(--sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mb .md{font-size:11.5px;line-height:1.3;color:var(--mut);display:none;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mb .md em{font-style:normal;font:500 10px var(--mono);color:var(--fg)}
+.mb .mt{position:absolute;right:9px;top:9px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2);display:none}
+.mw.ticks .mb .mt{display:block}
+.mb.part .mt{background:conic-gradient(var(--fg) calc(var(--p,0) * 1%),transparent 0);border-color:var(--fg)}
+.mb.done .mt{background:var(--fg);border-color:var(--fg)}
+.mb.done .mt::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mb.cull{visibility:hidden}
+.mb.hit{animation:mhit .3s ease-out 2}
+@keyframes mhit{50%{transform:scale(1.05)}}
+.mb.sel{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--fg)}
+/* semantic zoom */
+.mw[data-zl=near] .mb .md,.mw[data-zl=close] .mb .md{display:-webkit-box}
+.mw[data-zl=near] .mb b,.mw[data-zl=close] .mb b{-webkit-line-clamp:1}
+.mw[data-zl=far] .mb{border-width:3px}
+.mw[data-zl=far] .mb b{font-size:32px;line-height:1.1}
+.mw[data-zl=far] .mb .mk,.mw[data-zl=far] .mlab,.mw[data-zl=far] .msh i{opacity:0}
+.mw[data-zl=far] .mzbig{opacity:1}
+.mw[data-zl=far] .msh b{font-size:40px}
+.mw[data-zl=far] .mzn.sub b{font-size:26px}
+.mw.big .mb b{font-size:17px}.mw.big .mb .md{font-size:13px}.mw.big .mlab text{font-size:13px}
+.mw.std .mb[data-std] .md{display:-webkit-box}
+/* country view: the box carries the country code, and its standards line shows that country's document */
+.mb .mcty{display:none;position:absolute;right:31px;top:8px;font:600 9.5px/16px var(--mono);letter-spacing:.06em;padding:0 5px;border:1px solid var(--fg);border-radius:4px;background:var(--bg);color:var(--fg)}
+.mw:not(.ticks) .mb .mcty{right:9px}
+.mw[data-cty] .mb.cty .mcty{display:block}
+.mw[data-zl=far] .mb .mcty{opacity:0}
+.mw.std[data-cty] .mb.cty .md{display:-webkit-box}
+.mw.std[data-cty]:not([data-zl=near]):not([data-zl=close]) .mb[data-std]:not(.cty) .md{display:none}
+.mprev .sdc a{font:500 12px var(--sans);text-decoration:underline}
+.pop .mcty-n{margin:0;font-size:13px;line-height:1.45}
+/* dimming by journey, role or stage */
+.mw.dim .mb:not(.on){opacity:.68}
+.mw.dim .me:not(.on),.mw.dim .mlab:not(.on){opacity:.12}
+.mw.dim .msh:not(.on){opacity:.35}
+.mw.nokeys .me.key,.mw.nokeys .mlab.key{display:none}
+.mw.noflow .me:not(.key),.mw.noflow .mlab:not(.key){display:none}
+/* bars */
+.mbar{position:absolute;z-index:6;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.mbar>*{pointer-events:auto}
+.mtop{top:12px;left:12px;right:12px;flex-wrap:wrap}
+.mfind{position:relative;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:0 14px;height:40px;min-width:min(320px,100%);box-shadow:0 6px 18px rgb(0 0 0 / .08)}
+.mfind svg{width:16px;height:16px;color:var(--mut);flex:none}
+.mfind input{border:0;background:none;outline:none;font:15px var(--sans);color:var(--fg);flex:1;min-width:0;height:38px}
+.mres{position:absolute;left:0;right:0;top:46px;background:var(--bg);border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 14px 36px -14px rgb(0 0 0 / .35);max-height:320px;overflow:auto}
+.mres button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:9px;font:14px var(--sans);color:var(--fg);cursor:pointer}
+.mres button small{display:block;color:var(--mut);font-size:12px}
+.mres button.sel,.mres button:hover{background:var(--soft)}
+.mgrp{display:flex;gap:6px;flex-wrap:wrap}
+.mpop{position:relative}
+.mpop summary{list-style:none;cursor:pointer;height:40px;display:flex;align-items:center;padding:0 15px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);font:500 14px var(--sans);box-shadow:0 6px 18px rgb(0 0 0 / .08)}
+.mpop summary::-webkit-details-marker{display:none}
+.mpop[open] summary,.mpop.act summary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mpop .pop{position:absolute;top:46px;left:0;width:min(340px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:14px;box-shadow:0 18px 40px -16px rgb(0 0 0 / .4);display:flex;flex-direction:column;gap:8px;max-height:min(70svh,560px);overflow:auto}
+.mpop.mright .pop{left:auto;right:0}
+.pop p{margin:0}
+.mopt{display:block;text-align:left;border:1px solid var(--line2);background:var(--bg);color:var(--fg);border-radius:12px;padding:10px 12px;cursor:pointer;font:14px var(--sans)}
+.mopt b{display:block;margin-bottom:2px}.mopt span{font-size:12.5px;color:var(--mut)}
+.mopt:hover,.mopt[aria-pressed=true]{border-color:var(--fg)}
+.mopt.ghost{border-style:dashed;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line2);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 11px;font:13px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mtog{display:flex;gap:9px;align-items:center;font-size:14px;cursor:pointer}
+.mtog input{width:17px;height:17px;accent-color:var(--fg)}
+.mkey{border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.mkey ol{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:6px}
+.mkey li{display:flex;gap:8px;line-height:1.35}
+.mkn2{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 10px var(--mono)}
+.pop .seg{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:3px}
+.pop .seg button{flex:1;border:0;border-radius:999px;background:none;padding:7px;font:500 14px var(--sans);color:var(--mut);cursor:pointer}
+.pop .seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pop .btn{justify-content:flex-start}
+.mzoom{position:absolute;z-index:6;right:12px;bottom:12px;display:flex;gap:4px;align-items:center;background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:4px;box-shadow:0 6px 18px rgb(0 0 0 / .1)}
+.mzoom .ibtn{width:36px;height:36px}
+.mpct,.mtxt{border:0;background:none;font:600 13px var(--mono);color:var(--fg);height:36px;padding:0 8px;border-radius:999px;cursor:pointer;min-width:52px}
+.mpct:hover,.mtxt:hover{background:var(--soft)}
+.mmini{position:absolute;z-index:5;left:12px;bottom:12px;width:200px;height:200px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgb(0 0 0 / .1);cursor:pointer}
+.mmini canvas{width:100%;height:100%;display:block}
+.mmini i{position:absolute;border:2px solid var(--fg);border-radius:3px;background:color-mix(in srgb,var(--fg) 8%,transparent);pointer-events:none}
+.mprev{position:absolute;z-index:7;width:min(360px,calc(100% - 24px));background:var(--bg);border:1.5px solid var(--fg);border-radius:16px;padding:14px 16px;box-shadow:0 20px 44px -18px rgb(0 0 0 / .5);opacity:0;transform:translate3d(0,6px,0);transition:opacity .15s,transform .2s cubic-bezier(.2,.75,.15,1);pointer-events:none}
+.mprev.on{opacity:1;transform:none;pointer-events:auto}
+.mprev .k{font:500 11px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.mprev h2{font:400 26px/1.08 var(--serif);margin:4px 0 8px}
+.mprev p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.mprev .sd{font:500 12px var(--mono);color:var(--fg);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.mprev .ro{font-size:12.5px;color:var(--mut)}
+.mprev .row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.mprev .x{position:absolute;right:8px;top:8px}
+.mjbar{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:64px;display:flex;align-items:center;gap:6px;background:var(--fg);color:var(--bg);border-radius:18px;padding:8px;width:min(560px,calc(100% - 24px));box-shadow:0 18px 40px -16px rgb(0 0 0 / .5)}
+.mjbar .ibtn{color:var(--bg);font-size:22px;width:38px;height:38px;flex:none}
+.mjbar .ibtn:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+.mjtxt{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
+.mjtxt span:first-child{display:block;font:500 11px var(--mono);opacity:.7;text-transform:uppercase}
+.mjtxt b{display:block;font-size:15px}
+.mhint{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);margin:0;font-size:12.5px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap;transition:opacity .3s;pointer-events:none}
+.mhint.gone{opacity:0}
+.mlist{border:0;padding:0;border-radius:18px;width:min(760px,calc(100vw - 24px));max-height:86svh;background:var(--bg);color:var(--fg)}
+.mlist::backdrop{background:rgb(0 0 0 / .45)}
+.mlist-in{padding:18px 22px 24px}
+.mlist-h{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:var(--bg);padding:6px 0}
+.mlist h2{font:400 30px var(--serif);margin:0}
+.mlist h3{font:600 15px var(--sans);margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}
+.mlist ul{margin:0;padding-left:18px;line-height:1.7}
+/* phones */
+@media (max-width:760px){
+  .mmini{display:none}
+  .mtop{left:8px;right:8px;top:8px;gap:6px}
+  .mfind{min-width:0;flex:1 1 100%;height:38px}
+  .mgrp{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .mpop summary{height:34px;padding:0 12px;font-size:13px;white-space:nowrap}
+  .mpop{position:static}
+  .mpop .pop{position:fixed;left:8px;right:8px;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;max-height:60svh}
+  html.has-bbar .mpop .pop{bottom:calc(128px + env(safe-area-inset-bottom))}
+  .mzoom{right:8px;bottom:8px}
+  .mzoom [data-mfs]{display:none}
+  .mprev{left:8px!important;right:8px;top:auto!important;bottom:64px;width:auto}
+  .mjbar{bottom:60px}
+  .mhint{bottom:66px;white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 24px)}
+}
+/* round 1 fixes after the live check */
+.mjbar[hidden],.mprev[hidden],.mres[hidden]{display:none!important}
+/* round 2: the map is its own full-screen page with one top bar */
+.mappage .top,.mappage .bbar{display:none!important}
+.mappage .mapshell{position:fixed;inset:0;height:auto!important;z-index:30}
+.mzbig{display:none}
+.mw[data-zl=far] .mzn b{font-size:44px}
+.mhead{position:absolute;z-index:8;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line2)}
+.mclose{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border:1px solid var(--fg);border-radius:999px;background:var(--fg);color:var(--bg);font:600 14px var(--sans);cursor:pointer;flex:none}
+.mclose:hover{opacity:.88}
+.mclose svg{width:17px;height:17px}
+.mbrand{font:400 26px/1 var(--serif);color:var(--fg);text-decoration:none;margin-left:6px;flex:none}
+.mbrand:hover{text-decoration:none}
+.mtitle{font:500 14px var(--sans);color:var(--mut);padding-left:12px;border-left:1px solid var(--line2);margin-right:6px;flex:none}
+.mhead .mfind{flex:0 1 320px;min-width:180px;box-shadow:none}
+.mhead .mpop summary{box-shadow:none}
+.mhead .mgrp{flex:none}
+.mh-r{display:flex;gap:4px;margin-left:auto;flex:none}
+.mh-r .ibtn{width:40px;height:40px;font:600 15px var(--serif)}
+.mh-r .ibtn svg{width:18px;height:18px}
+.mmini{bottom:12px}
+@media (max-width:1180px){
+  .mhead .mgrp{order:9;flex:1 1 100%}
+  .mhead .mfind{flex:1 1 240px}
+}
+@media (max-width:760px){
+  .mhead{padding:8px;gap:8px}
+  .mclose span,.mbrand,.mtitle{display:none}
+  .mclose{width:40px;padding:0;justify-content:center}
+  .mhead .mfind{flex:1 1 0;min-width:0}
+  .mh-r .ibtn{width:38px}
+  html.has-bbar .mpop .pop,.mpop .pop{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media print{.mhead{display:none!important}.mappage .mapshell{position:static}}
+
+.mh-r [data-mmenu] .x-i{display:none}.mh-r [data-mmenu][aria-expanded=true] .x-i{display:block}.mh-r [data-mmenu][aria-expanded=true] svg:not(.x-i){display:none}
+/* QA: at Fit zoom the hidden kicker still took room, so two line titles were cut in half */
+.mw[data-zl=far] .mb{justify-content:center}
+.mw[data-zl=far] .mb .mk{display:none}
+.mw[data-zl=far] .mb b{font-size:29px;line-height:1.08}
+/* round 2: taller stage heads so two line names clear the band line */
+.msh{height:120px}
+/* the minimap moves to the right, above the zoom bar, so it no longer covers the row names */
+.mmini{left:auto;right:12px;bottom:68px;width:180px;height:180px}
+.mapshell .toast{bottom:72px}
+/* calculator pins */
+.mb .mk .mc{display:inline-grid;place-items:center;width:17px;height:17px;border:1.5px solid var(--fg);border-radius:4px;margin-left:2px;flex:none}
+.mb .mk .mc svg{width:11px;height:11px;color:var(--fg)}
+.mw.nocalc .mb .mk .mc{display:none}
+.mpc{font-size:13px;margin-top:6px}
+.mpc a{font-weight:600}
+/* my reading trail */
+.mtrail{fill:none;stroke:var(--fg);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.7}
+.mtdot circle{fill:var(--fg)}
+.mtdot text{fill:var(--bg);font:700 12px var(--mono);text-anchor:middle;dominant-baseline:central}
+.mw.trail .mb.seen{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--fg)}
+.mw[data-zl=far] .mtdot circle{r:30px}.mw[data-zl=far] .mtdot text{font-size:30px}.mw[data-zl=far] .mtrail{stroke-width:8;stroke-dasharray:4 22}
+/* stage slider */
+.mslide{display:flex;flex-direction:column;gap:6px;font:500 13px var(--sans)}
+.mslide input{width:100%;accent-color:var(--fg)}
+/* tidy: journeys as one line each, stages as a two-column list */
+.mopt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 12px}
+.mopt b{margin:0;font-weight:600}.mopt span{white-space:nowrap}
+.chips.stg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips.stg .chip{text-align:left;white-space:normal;line-height:1.25;border-radius:10px;padding:6px 10px}
+.mkey ol li{line-height:1.35}
+/* reading trail numbers sit on top of the boxes */
+.mtnum{position:absolute;z-index:6;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--bg);color:var(--fg);border:2px solid var(--fg);box-sizing:border-box;font:600 12px/20px var(--sans);text-align:center;pointer-events:none}
+.mw[data-zl=far] .mtnum{transform:scale(2.6)}.mw[data-zl=mid] .mtnum{transform:scale(1.5)}
+/* FM lens: one map, two views. Delivery hides every FM box, arrow and label; FM hides every Delivery one.
+   Stage heads and lane names stay in both. Opacity only, 0.25 s, none when motion is off. */
+.mw .mb,.mw .me,.mw .mlab{transition:opacity .25s,visibility 0s linear 0s,box-shadow .15s,transform .15s}
+.mw:not(.fm) [data-l=fm],.mw.fm .mb:not([data-l=fm]),.mw.fm .me:not([data-l=fm]),.mw.fm .mlab:not([data-l=fm]){opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s linear .25s}
+html.mo-off .mw .mb,html.mo-off .mw .me,html.mo-off .mw .mlab{transition:none!important}
+@media (prefers-reduced-motion:reduce){.mw .mb,.mw .me,.mw .mlab{transition:none!important}}
+.mapshell:not(.fmv) .fmonly,.mapshell.fmv .donly{display:none!important}
+.mview{display:flex;height:40px;box-sizing:border-box;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;background:var(--bg);flex:none}
+.mview button{border:0;border-radius:999px;background:none;padding:0 14px;font:500 14px var(--sans);color:var(--mut);cursor:pointer;white-space:nowrap}
+.mview button:hover{color:var(--fg)}
+.mview button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.mview button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mjh{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:4px 0 0!important}
+.mtbl{position:absolute;z-index:5;left:12px;bottom:12px;font:500 13px var(--sans);color:var(--fg);background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 6px 18px rgb(0 0 0 / .1)}
+.mtbl:hover{text-decoration:underline}
+.mtbl:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mlist .mlnote{margin:8px 0 0;font-size:14px;line-height:1.5}
+.mlist h3.mlg{font:400 24px var(--serif);border-top:1.5px solid var(--fg);margin-top:22px}
+@media (max-width:760px){
+  .mview{height:34px;padding:2px}
+  .mview button{padding:0 12px;font-size:13px}
+  .mtbl{left:8px;bottom:8px;padding:7px 12px;font-size:12.5px}
+}
+@media print{.mtbl{display:none!important}}
+@media (max-width:440px){.mtbl-x{display:none}}
+
+/* boxes with no one-line summary keep a two line title when zoomed in */
+.mw[data-zl=near] .mb:has(.md:empty) b,.mw[data-zl=close] .mb:has(.md:empty) b{-webkit-line-clamp:2}
+.mb .md:empty{display:none!important}
+
+/* first screen: three ways into the map, three featured journeys, and continue where you stopped */
+.mstart{position:absolute;z-index:7;left:0;right:0;bottom:0;top:64px;display:flex;align-items:flex-start;justify-content:center;padding:20px;box-sizing:border-box;overflow:auto;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
+.mstart.on{opacity:1}
+.mstart[hidden]{display:none!important}
+.mst-in{position:relative;width:min(860px,100%);margin:clamp(12px,6vh,72px) auto auto;background:var(--bg);color:var(--fg);border:1.5px solid var(--fg);border-radius:22px;padding:26px 28px 24px;box-sizing:border-box;box-shadow:0 30px 70px -30px rgb(0 0 0 / .45);transform:translate3d(0,8px,0);transition:transform .2s}
+.mstart.on .mst-in{transform:none}
+.mst-x{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 16px;border:1px solid var(--mst-b);border-radius:999px;background:var(--bg);color:var(--fg);font:500 14px var(--sans);cursor:pointer}
+.mst-x:hover{border-color:var(--fg)}
+#mst-h:focus{outline:none}
+.mstart{--mst-b:color-mix(in srgb,var(--fg) 45%,var(--bg))}
+.mst-k{margin:0 96px 6px 0;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.mst-in h2{margin:0 96px 18px 0;font:400 38px/1.05 var(--serif);letter-spacing:-.01em}
+.mst-cont{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 16px;padding:14px 18px;border:1.5px solid var(--fg);border-radius:14px;background:var(--fg);color:var(--bg);text-align:left;cursor:pointer;font:15px var(--sans)}
+.mst-cont[hidden]{display:none}
+.mst-cont-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mst-cont b{font-weight:600;font-size:16px}
+.mst-cont-t span{font-size:14px;opacity:.82;overflow-wrap:anywhere}
+.mst-cont svg{flex:none}
+.mst-cont:hover{opacity:.9}
+.mst-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mst-c{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:1.5px solid var(--mst-b);border-radius:14px;background:var(--bg);color:var(--fg);cursor:pointer;font:14px var(--sans);transition:border-color .15s}
+.mst-c b{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:600}
+.mst-c span{font-size:13.5px;line-height:1.4;color:var(--mut)}
+.mst-c:hover{border-color:var(--fg)}
+.mst-c[aria-pressed=true]{border-color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
+.mst-c[aria-pressed=true] b::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--fg);margin-left:2px}
+.mst-pane{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mst-pane[hidden]{display:none}
+.mst-l{margin:0 0 10px;font:600 14px var(--sans)}
+.mst-js{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mst-j{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px 16px;border:1px solid var(--mst-b);border-radius:14px;background:var(--bg);color:var(--fg);cursor:pointer;font:14px var(--sans);transition:border-color .15s}
+.mst-j i{font:500 12px var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.mst-j b{font:400 21px/1.12 var(--serif)}
+.mst-j span{font-size:13.5px;line-height:1.45;color:var(--mut)}
+.mst-j:hover{border-color:var(--fg)}
+.mst-more{margin-top:6px;min-height:44px;padding:0;border:0;background:none;color:var(--fg);font:500 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mst-rs{display:flex;flex-wrap:wrap;gap:8px}
+.mst-r{min-height:44px;padding:8px 16px;border:1.5px solid var(--mst-b);border-radius:999px;background:var(--bg);color:var(--fg);font:500 14.5px var(--sans);cursor:pointer}
+.mst-r:hover{border-color:var(--fg)}
+.mst-c:focus-visible,.mst-j:focus-visible,.mst-r:focus-visible,.mst-more:focus-visible,.mst-cont:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mst-cont:focus-visible,.mst-c:focus-visible,.mst-x:focus-visible{outline-offset:3px}
+.mst-x:focus-visible{outline:2px solid var(--fg)}
+@media (max-width:1000px){
+  .mst-js{grid-template-columns:1fr}
+  .mst-j{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:4px}
+  .mst-j b{grid-column:1;grid-row:1;font-size:19px}
+  .mst-j i{grid-column:2;grid-row:1;align-self:center;white-space:nowrap}
+  .mst-j span{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .mstart{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .mst-in{padding:18px 16px 16px;border-radius:18px;margin:auto 0 0}
+  .mst-x{top:10px;right:10px;padding:0 12px 0 14px}
+  .mst-k{margin-right:88px}
+  .mst-in h2{font-size:28px;margin:0 0 14px}
+  .mst-ch{grid-template-columns:1fr;gap:8px}
+  .mst-c{padding:11px 14px}
+  .mst-c b{font-size:16px}
+  .mst-c span{font-size:13px}
+  .mst-pane{margin-top:14px;padding-top:12px}
+  .mst-j{padding:11px 14px}
+  .mst-j b{font-size:18px}
+  .mst-j span{display:none}
+  .mst-r{padding:8px 14px;font-size:14px}
+}
+/* phones held sideways: the three ways in sit side by side so all show at once */
+@media (max-height:500px) and (min-width:560px){
+  .mstart{padding:6px 8px}
+  .mst-in{margin:0 auto auto;padding:14px 16px}
+  .mst-in h2{font-size:24px;margin-bottom:10px}
+  .mst-ch{grid-template-columns:repeat(3,1fr)}
+  .mst-c span{display:none}
+  .mst-c{padding:10px 12px}
+}
+@media print{.mstart{display:none!important}}
+.mo-off .mstart,.mo-off .mst-in{transition:none}
+
+/* three zoom levels. Far: stage and discipline blocks with topic counts. Middle: box titles only. Close: full boxes and arrows. */
+.mcells{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s}
+.mcell{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2px * var(--ik,1));border:calc(1.5px * var(--ik,1)) solid var(--fg);border-radius:calc(12px * var(--ik,1));background:var(--bg);color:var(--fg);text-align:center;cursor:zoom-in;transition:background .15s}
+.mcell b{font:600 calc(22px * var(--ik,1))/1 var(--sans);letter-spacing:-.01em}
+.mcell span{font:500 calc(12px * var(--ik,1))/1.2 var(--sans);color:var(--mut)}
+.mcell.tiny{flex-direction:row;gap:calc(4px * var(--ik,1))}
+.mcell.tiny b{font-size:calc(15px * var(--ik,1))}
+.mcell.zero{opacity:.55;border-style:dashed}
+.mcell:hover{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
+.mapshell[data-zl=far] .mcells{opacity:1;pointer-events:auto}
+.mw[data-zl=far] .mb,.mw[data-zl=far] .me,.mw[data-zl=far] .mlab,.mw[data-zl=far] .mtnum{opacity:0!important;pointer-events:none}
+.mw[data-zl=far] .mb:focus-visible{opacity:1!important}
+.mw[data-zl=far] .msh,.mw[data-zl=mid] .msh,.mw[data-zl=far] .mzn,.mw[data-zl=mid] .mzn,.mw[data-zl=far] .mrun,.mw[data-zl=mid] .mrun{opacity:0}
+/* middle: titles only, sized to stay readable on screen */
+.mw[data-zl=mid] .mb{justify-content:center}
+.mw[data-zl=mid] .mb .mk,.mw[data-zl=mid] .mb .md,.mw[data-zl=mid] .mb .mcty{display:none!important}
+.mw[data-zl=mid] .mb{padding:6px 10px}
+.mw[data-zl=mid] .mb b{font-size:clamp(15px,calc(12.5px * var(--ik,1)),33px);line-height:1.08;-webkit-line-clamp:2}
+.mw[data-zl=mid] .mlab{opacity:0}
+.mw[data-zl=mid] .me{opacity:.55}
+.mw.dim[data-zl=mid] .me:not(.on){opacity:.08}
+/* stage names along the top and discipline names down the side, in screen size */
+.mstrip,.mrail{position:absolute;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s}
+.mstrip.on,.mrail.on{opacity:1}
+.mstrip{height:64px;background:var(--bg);border-bottom:1px solid var(--line2);overflow:hidden}
+.mst-s{position:absolute;top:0;height:64px;box-sizing:border-box;padding:6px 8px 0;border-left:1px solid var(--line2);background:var(--bg);overflow:hidden}
+.mst-s span{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.mst-s b,.mst-s em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:600 12px/1.15 var(--sans);font-style:normal;overflow:hidden;hyphens:manual}
+.mst-s em,.mstrip.short .mst-s b{display:none}
+.mstrip.short .mst-s em{display:-webkit-box}
+.mstrip.short .mst-s{padding:6px 4px 0 5px}
+.mstrip.short .mst-s em{font-size:11px;letter-spacing:-.01em}
+.mstrip.short .mst-s span{font-size:11px;letter-spacing:0}
+.mstrip.short .mst-s i{left:5px;font-size:11px}
+.mst-s i{position:absolute;left:8px;bottom:5px;font:500 11.5px/1.2 var(--sans);font-style:normal;color:var(--mut);white-space:nowrap}
+.mrail{top:0;bottom:0}
+.mrl{position:absolute;left:0;right:0;box-sizing:border-box;padding:8px 10px;border-top:1px solid var(--line2);border-right:1px solid var(--line2);background:var(--bg);overflow:hidden}
+.mrl b{display:block;font:400 19px/1.05 var(--serif)}
+.mrl.sub b{font:600 13px/1.15 var(--sans)}
+.mrl i{display:block;margin-top:3px;font:500 11.5px/1.2 var(--sans);font-style:normal;color:var(--mut)}
+@media (max-width:760px){
+  .mst-s{padding:5px 5px 0}
+  .mst-s b{font-size:11.5px}
+  .mrl{padding:6px 7px}
+  .mrl b{font-size:15px}
+  .mrl.sub b{font-size:12px}
+}
+@media print{.mstrip,.mrail,.mcells{display:none!important}}
+
+/* one Filters menu for Stage, Country, Layers and View, with a count of what is on and a Clear button */
+.mfilt .pop{width:min(380px,calc(100vw - 24px));max-height:calc(100svh - 140px);overflow:auto;gap:0}
+.mfn{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:7px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:var(--fg);color:var(--bg);font:600 12px/1 var(--sans)}
+.mfn[hidden],.mfclear[hidden],.mfon [data-fclear][hidden]{display:none!important}
+.mpop.act .mfn{background:var(--bg);color:var(--fg)}
+.mfon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 12px}
+.mfon p{margin:0;font-size:13px;line-height:1.4}
+.mfs{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.mfs h3{margin:0;font:600 13px var(--sans);letter-spacing:.02em}
+.mfs .btn{align-self:flex-start}
+.mfclear{flex:none;height:36px;padding:0 12px;border:1px dashed var(--fg);border-radius:999px;background:var(--bg);color:var(--fg);font:500 13.5px var(--sans);cursor:pointer;margin-left:6px}
+.mfclear:hover{border-style:solid}
+.mfclear:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mhead .mgrp{display:flex;align-items:center}
+
+/* a chosen role or journey: its boxes stand out, the rest stay faint but readable */
+.mw.dim .mb.on{box-shadow:0 0 0 2px var(--fg)}
+.mw.dim .mb:not(.on) b{color:var(--fg)}
+
+/* the preview's close button has its own corner: the kicker and title keep clear of it */
+.mprev{padding-top:12px}
+.mprev .k{margin-right:44px;min-height:20px;display:flex;align-items:center}
+.mprev h2{margin-right:44px}
+.mprev .x{top:8px;right:8px;width:36px;height:36px}
+
+/* short rows in the rail: the name first, the count only where it fits */
+.mrl.short{padding:4px 8px}
+.mrl.short i{display:none}
+.mrl.short b{font-size:15px}
+.mrl.short.sub b,.mrl.tiny b{font-size:12px;line-height:1.1}
+.mrl.tiny{padding:2px 8px}
+/* the table link moves clear of the rail while the rail shows */
+
+/* the social links leave the map's top bar on narrower screens, so the toolbar stays on one row */
+@media (max-width:1500px){.mhead .mh-r .soc-i{display:none}}
+/* phones and small tablets: Filters opens as a sheet like the other menus */
+@media (max-width:760px){
+  .mhead .mfilt .pop,.mhead .mpop.mright .pop{position:fixed;left:8px;right:8px;top:auto;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;max-height:60svh}
+  html.has-bbar .mhead .mfilt .pop,html.has-bbar .mhead .mpop .pop{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+
+/* phones: the map opens as a list grouped by stage, with the map one tap away */
+.mlv{position:absolute;z-index:6;left:0;right:0;bottom:0;top:104px;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--fg);padding:14px 14px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box}
+.mlv[hidden],.mlvb[hidden]{display:none!important}
+.mapshell.listv .mzoom,.mapshell.listv .mtbl,.mapshell.listv .mhint,.mapshell.listv .mmini,.mapshell.listv .mstrip,.mapshell.listv .mrail{display:none!important}
+.mlv-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.mlv-h h2{margin:0 0 4px;font:400 26px/1.08 var(--serif)}
+.mlv-h p{margin:0;font-size:13.5px;line-height:1.45}
+.mlv-h .btn{flex:none;min-height:44px}
+.mlv-s{padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.mlv-s h3{margin:0 0 6px;font:400 22px/1.1 var(--serif)}
+.mlv-s h3 span{display:block;margin-bottom:3px;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.mlv-s h4{margin:12px 0 4px;font:600 13px var(--sans);letter-spacing:.02em;color:var(--mut)}
+.mlv-s ul{list-style:none;margin:0;padding:0}
+.mlv-s li a{display:flex;flex-direction:column;gap:2px;min-height:44px;justify-content:center;padding:8px 10px;margin:0 -10px;border-radius:10px;color:var(--fg);text-decoration:none}
+.mlv-s li a:hover,.mlv-s li a:focus-visible{background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
+.mlv-s li a:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.mlv-s li b{font:600 15px/1.3 var(--sans)}
+.mlv-s li .small{font-size:12px}
+.mlv-d{font-size:13px;line-height:1.4;color:var(--mut)}
+.mlv-s li.faint{opacity:.68}
+.mlv-f{margin:16px 0 0;font-size:14px}
+.mlvb{position:absolute;z-index:6;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);color:var(--fg);font:600 14px var(--sans);box-shadow:0 6px 18px rgb(0 0 0 / .1);cursor:pointer}
+.mlvb:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+@media (max-width:760px){
+  .mtbl{display:none!important}  /* on phones the table link lives at the foot of the list */
+  .mhead .mh-r .thb{display:none}  /* light and dark stays under Aa, so the search box has room */
+  .mapshell[data-zl=far] .mlvb,.mapshell[data-zl=mid] .mlvb{left:104px}
+}
+@media print{.mlv,.mlvb{display:none!important}}
+
+/* a journey step that has a lesson links to it from the journey bar */
+.mjl{display:flex;width:fit-content;align-items:center;min-height:32px;margin-top:2px;font:600 13.5px var(--sans);color:var(--bg);text-decoration:underline;text-underline-offset:3px}
+.mjl[hidden]{display:none}
+.mjl::after{content:"\00a0\2192"}
+.mjl:focus-visible{outline:2px solid var(--bg);outline-offset:2px;border-radius:4px}
+
+/* round 3 of the size checks */
+html:has(body.mappage){scrollbar-gutter:auto}  /* the map uses the full window width */
+.mtbl{left:auto;right:256px}  /* beside the zoom bar, clear of the row names and the rail */
+.mapshell.mapfocus .mtbl{right:256px}
+@media (max-height:500px){
+  .mmini{display:none}
+  .mprev{max-height:calc(100% - 80px);overflow:auto}
+}
+@media (max-width:760px){
+  .mhead .mgrp .mpop summary,.mhead .mview button{padding-left:10px;padding-right:10px}
+  .mfclear{display:none!important}  /* phones: Clear lives inside Filters */
+}
+
+/* six fixes, Dec 30 */
+/* 1. stage and discipline names at every zoom level: the map's own row names give way to the rail, which slides each name along its row */
+@media screen{.mw .mzn{opacity:0!important}}
+.mrl>*{transform:translateY(var(--sy,0px))}
+.mst-s>*{transform:translateX(var(--sx,0px))}
+.mrail.slim .mrl{padding:8px 0;display:flex;justify-content:center;align-items:flex-start}
+.mrail.slim .mrl b{writing-mode:vertical-rl;transform:translateY(var(--sy,0px)) rotate(180deg);font:600 12px/1.1 var(--sans);white-space:nowrap}
+.mrail.slim .mrl i{display:none}
+/* 5. a taller stage strip: the count sits under the name, never on it */
+.mstrip,.mst-s{height:72px}
+.mst-s{display:flex;flex-direction:column;padding:6px 8px 7px}
+.mst-s b,.mst-s em{margin-top:1px;flex:none}
+.mst-s i,.mstrip.short .mst-s i{position:static;left:auto;bottom:auto;margin-top:auto;padding-top:4px}
+@media (max-width:760px){.mst-s{padding:5px 5px 6px}}
+/* 4. the count view: one row height, a slim line for a row with no topics */
+.mcbg{position:absolute;background:var(--bg)}
+.mccol{position:absolute;box-sizing:border-box;border-left:1px solid var(--line)}
+.mccol.alt{background:var(--soft)}
+.mcrow{position:absolute;box-sizing:border-box;border-top:1.5px solid var(--fg)}
+.mcrow.empty{display:flex;align-items:center;padding-left:12px;font:500 12.5px/1 var(--sans);color:var(--mut);background:var(--bg);white-space:nowrap;overflow:hidden}
+.mapshell[data-zl=far] .mcells .mcell{cursor:zoom-in}
+/* 2. a two-ended stage range */
+.mrange{position:relative;height:28px}
+.mrt{position:absolute;left:9px;right:9px;top:12px;height:4px;border-radius:2px;background:var(--fg)}
+.mrange input{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.mrange input::-webkit-slider-runnable-track{background:none;height:28px;border:0}
+.mrange input::-moz-range-track{background:none;border:0}
+.mrange input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;margin-top:4px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--fg);cursor:grab}
+.mrange input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--fg);cursor:grab}
+.mrange input:focus-visible{outline:none}
+.mrange input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--fg),0 0 0 5px color-mix(in srgb,var(--fg) 25%,transparent)}
+.mrange input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--fg),0 0 0 5px color-mix(in srgb,var(--fg) 25%,transparent)}
+.mrn{display:flex;justify-content:space-between;padding:0 5px;font:500 11px var(--mono);color:var(--mut)}
+/* 3. the buttons name what is chosen */
+.mpop .msl{display:inline-block;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){.mpop .msl{max-width:150px}}
+/* 3. the current journey step: filled, with a ring, and its number above it */
+.mw.journey .mb.sel{background:var(--fg);color:var(--bg);border-color:var(--fg);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--fg),0 16px 32px -12px rgb(0 0 0 / .5);opacity:1!important;z-index:3}
+.mw.journey .mb.sel *{color:var(--bg)!important;border-color:var(--bg)}
+.mjstep{position:absolute;z-index:4;box-sizing:border-box;min-width:max(26px,calc(26px * var(--ik,1)));height:max(26px,calc(26px * var(--ik,1)));padding:0 max(5px,calc(5px * var(--ik,1)));transform:translate(calc(-100% - max(8px, calc(8px * var(--ik,1)))),-50%);display:grid;place-items:center;background:var(--fg);color:var(--bg);font:700 max(13px,calc(13px * var(--ik,1)))/1 var(--sans);border-radius:999px;pointer-events:none;box-shadow:0 0 0 max(3px,calc(3px * var(--ik,1))) var(--bg)}  /* the step number, in the gap to the left of the box, so it covers no other box */
+.mw:not(.journey) .mjstep,.mw[data-zl=far] .mjstep{display:none}
+/* 6. the minimap folds away from the zoom bar; the hint is for the first visit only */
+.mapshell.nomini .mmini{display:none}
+.mminib[aria-pressed=true]{background:var(--soft)}
+.mhint[hidden]{display:none}
+@media (max-width:760px){.mzoom .mminib{display:none}.mapshell[data-zl=near] .mlvb,.mapshell[data-zl=close] .mlvb{left:38px}}
+@media (max-height:500px){.mzoom .mminib{display:none}}
+.mcrow.sub{border-top:1px dashed var(--line2)}
+.mtbl,.mapshell.mapfocus .mtbl{right:300px}  /* beside the zoom bar, which now has the overview button */
+@media (min-width:761px){.mhint{left:12px;transform:none;max-width:calc(100% - 560px);white-space:normal;text-align:left;border-radius:14px}}  /* left, clear of the table link and the zoom bar */
+.mcorner{position:absolute;z-index:4;display:none;background:var(--bg);border-bottom:1px solid var(--line2);box-sizing:border-box;pointer-events:none}
+.mcorner.on{display:block}
+.mapshell.listv .mcorner{display:none!important}
+@media print{.mcorner{display:none!important}}
+
+/* last three fixes, Dec 30 */
+/* 1. messages: a row just below the toolbar for 4 seconds */
+.mnote{display:none;flex:1 1 100%;order:99;margin:0 -12px -10px;padding:8px 12px;border-top:1px solid var(--line2);background:var(--fg);color:var(--bg);font:500 13.5px/1.35 var(--sans)}
+.mnote.on{display:block}
+@media (max-width:760px){.mnote{margin:0 -8px -8px;padding:8px}}
+@media print{.mnote{display:none!important}}
+/* 2. the table link lives in Filters, under View */
+.mftbl{text-decoration:none}
+/* 3. a stage name keeps to the part of its column on screen and wraps to two lines */
+.mst-s>*{max-width:calc(var(--vw,999px) - 14px);box-sizing:border-box}
+.mst-s b{white-space:normal}
+.mst-s.sh b{display:none}
+.mst-s.sh em{display:-webkit-box}
+.mst-s.gone>*,.mrl.gone>*{visibility:hidden}

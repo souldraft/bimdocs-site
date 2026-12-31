@@ -1,0 +1,131 @@
+/* bimdocs workflow lessons. Extends site.css and uses only its tokens, plus one accent (--wl-hot)
+   for "two things want the same space". Every class here starts wl-; section anchors start l-. */
+html{--wl-hot:#c8461f;--wl-hotbg:#c8461f22}
+html[data-theme=dark]{--wl-hot:#ff8a52;--wl-hotbg:#ff8a5230}
+
+/* simple terms and technical, side by side */
+.wl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.wl-two>div{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:15px;line-height:1.6;min-width:0}
+.wl-two>div>b:first-child{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+
+/* the figure: drawing, controls directly under it, result in words */
+.wl-fig{border:1px solid var(--line2);border-radius:14px;margin:0 0 18px;overflow:hidden;background:var(--paper);color:var(--fg)}
+.wl-fig .wl-cap{padding:12px 16px 0;margin:0;font-weight:600;font-size:16px;line-height:1.45}
+.wl-fig .wl-svg{display:block;width:100%;height:auto;touch-action:pan-y;margin-top:8px}
+.wl-fig .wl-svg text{font-family:var(--sans)}
+.wl-fig .wl-nojs{margin:0;padding:12px 16px;font-size:14.5px;color:var(--mut);border-top:1px solid var(--line)}
+.wl-fig .wl-ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.wl-fig .wl-ctl:empty{display:none}
+.wl-fig .wl-ctl button{min-height:44px;border:1px solid var(--line2);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 16px;font-size:14px;line-height:1.3;cursor:pointer;text-align:left}
+.wl-fig .wl-ctl button:hover{border-color:var(--fg)}
+.wl-fig .wl-ctl button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wl-fig .wl-res{padding:14px 16px;border-top:1px solid var(--line);background:var(--soft);font-size:15px;line-height:1.55;min-height:78px}
+.wl-fig .wl-res b{display:block}
+.wl-fig .wl-res.wl-bad b{color:var(--wl-hot)}
+.wl-fig .wl-res[hidden]{display:none}
+
+/* sliders */
+.wl-fig .wl-rng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;padding:14px 16px;border-top:1px solid var(--line)}
+.wl-fig .wl-rng label{display:block;font-size:14px;line-height:1.4;min-width:0}
+.wl-fig .wl-rng .wl-rl{display:block}
+.wl-fig .wl-rng .wl-out{display:block;font:500 15px/1.5 var(--mono)}
+.wl-fig .wl-rng input[type=range]{display:block;width:100%;height:44px;accent-color:var(--fg);margin:0;cursor:pointer}
+
+/* pass / fail rows */
+.wl-fig .wl-chks{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.wl-fig .wl-chk{padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45;min-width:0}
+.wl-fig .wl-chk:nth-child(odd){border-right:1px solid var(--line)}
+.wl-fig .wl-chk b{display:block;font-size:14.5px}
+.wl-fig .wl-chk.wl-no b{color:var(--wl-hot)}
+
+/* the issue record: changed fields carry a word, not only a shade */
+.wl-fig .wl-rec{display:grid;grid-template-columns:140px minmax(0,1fr);margin:0;font-size:15px;border-top:1px solid var(--line)}
+.wl-fig .wl-rec>*{padding:9px 16px;border-bottom:1px solid var(--line);margin:0;min-width:0}
+.wl-fig .wl-rec dt{font:500 12.5px/1.7 var(--mono);color:var(--mut);padding-right:0}
+.wl-fig .wl-rec .wl-new{background:var(--soft2)}
+.wl-fig .wl-rec dt.wl-new{color:var(--fg)}
+.wl-fig .wl-rec dd.wl-new{font-weight:600}
+.wl-chg{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid var(--fg);border-radius:999px;font:500 10.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);vertical-align:1px;white-space:nowrap}
+
+/* formula line, symbol table, options table */
+.wl-lesson .wl-fx{font-family:var(--serif);font-size:28px;line-height:1.25;margin:6px 0 10px;overflow-wrap:anywhere}
+.wl-lesson table.wl-symt,.wl-lesson table.wl-opt{width:100%;border-collapse:collapse;font-size:14.5px}
+.wl-lesson table.wl-opt{margin:0 0 18px}
+.wl-lesson :is(.wl-symt,.wl-opt) th{text-align:left;font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:8px 10px 8px 0;border-bottom:1px solid var(--line2)}
+.wl-lesson :is(.wl-symt,.wl-opt) td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.wl-lesson :is(.wl-symt,.wl-opt) :is(td,th):last-child{padding-right:0}
+.wl-lesson .wl-symt td:nth-child(n+3){white-space:nowrap}
+
+/* go deeper links */
+.wl-lesson .wl-deep{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:14.5px;margin:0 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.wl-lesson .wl-deep>span{color:var(--mut)}
+
+/* weak and strong versions of the same issue */
+.wl-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.wl-vs>div{border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;font-size:15px;min-width:0}
+.wl-vs>.wl-strong{border:2px solid var(--fg)}
+.wl-vs h3{margin:0 0 8px;font-size:16px}
+.wl-vs p{margin:0 0 8px}
+
+/* paid lesson: title and intro, then this panel */
+.wl-locked{border:1px solid var(--line2);border-radius:var(--r);background:var(--soft);padding:18px 20px;margin:0 0 24px}
+.wl-locked>:last-child{margin-bottom:0}
+
+/* side list: number and title, the section being read in bold */
+.wl-side .wl-toc li a{display:flex;gap:10px}
+.wl-side .wl-toc li a i{font:500 12px/1.9 var(--mono);font-style:normal;flex:none}
+.wl-side .wl-toc li a.wl-on{font-weight:600;color:var(--fg)}
+
+@media(max-width:640px){
+ .wl-two,.wl-vs{grid-template-columns:1fr}
+ .wl-fig .wl-rng{grid-template-columns:1fr;gap:8px}
+ .wl-lesson .wl-fx{font-size:24px}
+}
+@media(max-width:560px){
+ .wl-fig .wl-chks{grid-template-columns:1fr}
+ .wl-fig .wl-chk:nth-child(odd){border-right:0}
+ .wl-lesson table.wl-opt thead{display:none}
+ .wl-lesson table.wl-opt,.wl-lesson table.wl-opt tbody{display:block}
+ .wl-lesson table.wl-opt tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+ .wl-lesson table.wl-opt td{display:block;border:0;padding:2px 0}
+ .wl-lesson table.wl-opt td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}
+}
+@media(max-width:480px){
+ .wl-fig .wl-rec{grid-template-columns:104px minmax(0,1fr)}
+ .wl-fig .wl-rec>*{padding:9px 12px}
+ .wl-lesson :is(.wl-symt,.wl-opt) :is(td,th){padding-right:7px;font-size:13.5px}
+ .wl-lesson :is(.wl-symt,.wl-opt) th{font-size:10.5px}
+}
+@media print{
+ .wl-fig .wl-ctl,.wl-fig .wl-rng{display:none}
+ .wl-fig{break-inside:avoid;background:none}
+}
+
+/* ---------- the lessons list (lessons/) and the building lifecycle (lifecycle/) ---------- */
+.wl-hub{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.wl-hub a{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.wl-hub a:hover{border-color:var(--fg)}
+.wl-hub .wl-hk{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.wl-hub b{font-size:18px;line-height:1.35}
+.wl-hub a>span:last-child{font-size:14.5px;line-height:1.55;color:var(--mut)}
+.wl-phases{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.wl-ph details{border:1px solid var(--line2);border-radius:var(--r);background:var(--paper)}
+.wl-ph details[open]{border-color:var(--fg)}
+.wl-ph summary{display:grid;grid-template-columns:38px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:14px 16px;min-height:44px;cursor:pointer;list-style:none}
+.wl-ph summary::-webkit-details-marker{display:none}
+.wl-ph summary::after{content:'+';font:400 20px/1 var(--mono);color:var(--mut);text-align:center}
+.wl-ph details[open] summary::after{content:'\2212'}
+.wl-ph summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:var(--r)}
+.wl-pn{width:36px;height:36px;border:1px solid var(--fg);border-radius:50%;display:grid;place-items:center;font:500 14px/1 var(--mono)}
+.wl-pt b{display:block;font-size:17px;line-height:1.35}
+.wl-pt small{display:block;font-size:14px;line-height:1.45;color:var(--mut);margin-top:2px}
+.wl-pb{padding:0 16px 16px 68px;font-size:15.5px;line-height:1.6}
+.wl-pb>p{margin:0 0 10px}
+.wl-pb h3{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.wl-pb ol{margin:0;padding-left:20px}.wl-pb ol li{margin:0 0 4px}
+.wl-lc-links{list-style:none;margin:0;padding:0}
+.wl-lc-links li{padding:5px 0;border-bottom:1px solid var(--line)}
+.wl-lc-links li:last-child{border-bottom:0}
+.wl-soon{display:inline-block;font:500 11px/1.7 var(--mono);letter-spacing:.04em;border:1px dashed var(--line2);border-radius:99px;padding:0 8px;color:var(--mut);white-space:nowrap}
+@media(max-width:560px){.wl-pb{padding:0 16px 16px}.wl-ph summary{grid-template-columns:32px minmax(0,1fr) 18px;gap:10px;padding:12px 14px}.wl-pn{width:30px;height:30px;font-size:13px}}
+@media print{.wl-ph details{border:0}.wl-ph summary::after{display:none}}

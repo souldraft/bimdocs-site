@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worked example: a BIM execution plan, filled in and explained · bimdocs</title>
+<meta name="description" content="A realistic, invented BIM execution plan (BEP) for a three-storey library, shown part by part: roles, delivery and federation strategy, responsibility matrix, information standard, methods, software and risks, each with what it is, why it is there and what a reviewer checks.">
+<link rel="canonical" href="https://bimdocs.in/examples/bep/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Worked example: a BIM execution plan, filled in and explained">
+<meta property="og:description" content="A realistic, invented BIM execution plan (BEP) for a three-storey library, shown part by part: roles, delivery and federation strategy, responsibility matrix, information standard, methods, software and risks, each with what it is, why it is there and what a reviewer checks.">
+<meta property="og:url" content="https://bimdocs.in/examples/bep/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/img/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="bimdocs">
+<link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=276f2ebe">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-lib')==='off')d.classList.add('lib-off');var w=+localStorage.getItem('bd-sbw');if(w>=200&&w<=480)d.style.setProperty('--sbw',w+'px');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off'))d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+<link rel="stylesheet" href="../../assets/css/sketch.css?v=sk1">
+<style>
+.lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.lab .asof{color:var(--mut);font-weight:400}
+.lab section{margin:0 0 34px}
+.lab h2 .no{font-family:var(--mono);font-weight:500;color:var(--mut);margin-right:6px}
+.lab h3{font-size:17px;margin:22px 0 8px}
+.lab .pt{border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;margin:0 0 12px}
+.lab .pt>b{display:block;margin-bottom:4px}
+.lab .pt .t{color:var(--mut);font-size:14.5px;margin-top:6px}
+.lab .pt .tl{font-weight:600;color:var(--fg)}
+.lab .rf a{font:500 11px/1 var(--mono);text-decoration:none;margin-left:2px}
+.lab .code{position:relative;margin:8px 0 14px}
+.lab .code pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);overflow-x:auto;font:13px/1.5 var(--mono);white-space:pre}
+.lab .code .cpy{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:12px}
+.lab .code.has-cpy pre{padding-right:74px}
+.lab ol.lab-steps{margin:6px 0 14px;padding:0 0 0 2.2em;list-style:decimal outside;line-height:1.6;overflow:visible}
+.lab ol.lab-steps>li{margin:0 0 12px;padding-left:4px;min-width:0}
+.lab ol.lab-steps>li::marker{font-family:var(--mono);color:var(--mut)}
+.lab :not(pre)>code{overflow-wrap:anywhere}
+.lab .tbl td code{white-space:nowrap;overflow-wrap:normal}
+.lab .pt,.lab .see,.lab .note-box,.lab .formula{overflow-wrap:anywhere}
+.lab .pt,.lab .note-box{scroll-margin-top:96px}
+.lab .see{border-left:3px solid var(--fg);background:var(--soft);padding:10px 14px;margin:8px 0 16px;border-radius:0 8px 8px 0;font-size:15px}
+.lab .see>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
+.lab .note-box .lbl{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box p{margin:0}
+.lab .tbl{overflow-x:auto;margin:6px 0 16px}
+.lab .tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lab .tbl th,.lab .tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.lab .tbl th,.lab .tbl td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.lab .tbl th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.lab .mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+.lab .fn{word-break:normal;white-space:nowrap}
+.lab .lic{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.lab .lic.nd{border-color:var(--fg)}
+.lab .lab-fig{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 24px;color:var(--fg)}
+.lab .lab-fig svg{display:block;width:100%;height:auto}
+.lab .lab-fig figcaption{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+.lab .formula{border:1.5px solid var(--fg);border-radius:8px;padding:12px 14px;margin:8px 0 14px}
+.lab .formula .eq{font-family:var(--serif);font-size:24px;margin:0 0 8px}
+.lab .formula dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px;font-size:14px}
+.lab .formula dt{font-weight:600}.lab .formula dd{margin:0;color:var(--mut)}
+.lab .qa{list-style:none;margin:0;padding:0}
+.lab .qa>li{border-top:1px solid var(--line)}.lab .qa>li:last-child{border-bottom:1px solid var(--line)}
+.lab .qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px 1fr 22px;gap:8px;padding:12px 0;font-weight:600;line-height:1.4}
+.lab .qa summary::-webkit-details-marker{display:none}
+.lab .qa .qn{font:500 13px/1.6 var(--mono);color:var(--mut)}.lab .qa .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.lab .qa details[open] .pm{transform:rotate(45deg)}
+.lab .qa .qb{padding:0 0 14px 42px;font-size:15px;line-height:1.6}
+.lab .refs{padding-left:22px;font-size:14px;line-height:1.55}.lab .refs li{margin:0 0 7px;scroll-margin-top:90px}
+.lab .refs a{word-break:break-all}
+.lab .credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.lab .labnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.lab .labnav a{text-decoration:none}.lab .labnav small{display:block;color:var(--mut);font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lab .labs{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.lab .labs a{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.lab .labs a:hover{border-color:var(--fg)}
+.lab .labs .ln{grid-row:span 3;font:500 13px/1.5 var(--mono);color:var(--mut)}
+.lab .labs b{font-size:18px;line-height:1.35}.lab .labs span{color:var(--mut);font-size:14.5px}
+.lab .labs i{font-style:normal;font:500 12px/1.5 var(--mono);color:var(--mut)}
+.lab-series{counter-reset:none}
+.lab-series li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:4px 0}
+.lab-series .n{font:500 11.5px/1.6 var(--mono);color:var(--mut)}
+.lab-series li.cur span{font-weight:600}.lab-series li.soon{color:var(--mut)}.lab-series i{font-style:normal;font-size:11.5px;font-family:var(--mono)}
+.lab .labs .soon{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mut)}
+.lab .labs .soon .ln{grid-row:span 2}
+.lab .why{border:1.5px solid var(--fg);border-radius:var(--r,10px);padding:14px 16px;margin:4px 0 18px}
+.lab .why>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.lab .why p{margin:0 0 8px}.lab .why p:last-child{margin:0}
+.lab .anno{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:14px 14px 10px;margin:8px 0 6px;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.lab .anno .sg{display:inline;border-bottom:2px solid var(--line);padding:0 1px}
+.lab .anno .sg sup{font:600 10px/1 var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:1px 5px;margin:0 3px 0 1px;vertical-align:4px}
+.lab .anno .sg.hi{border-bottom-color:rgb(var(--glow))}
+.lab .anno .pu{color:var(--mut)}
+.lab .num{display:inline-block;min-width:18px;text-align:center;font:600 10px/16px var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:0 4px}
+.lab .lab-fig.house{background:var(--soft)}
+.lab .lab-fig .ed{stroke:#1a1a1a}
+.lab .tree text{fill:currentColor}.lab .tree .bx{fill:var(--bg);stroke:currentColor;stroke-width:1.2}.lab .tree .bx.hi{stroke:rgb(var(--glow));stroke-width:2.2}
+.lab .tree .ln{stroke:currentColor;stroke-width:1.2;fill:none}.lab .tree .rel{font:500 10.5px ui-monospace,Menlo,monospace;opacity:.7}
+.lab .tree .t1{font:600 13px Inter,system-ui,sans-serif}.lab .tree .t2{font:400 11.5px ui-monospace,Menlo,monospace;opacity:.75}
+/* reading layout: 1 column on phones, contents + reading column from 960px, 3 columns from 1200px */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "rail" "body"}
+.lab-head{grid-area:head;min-width:0}.lab-body{grid-area:body;min-width:0}
+.lab-rail{grid-area:rail;min-width:0}
+.lab-box{border:1px solid var(--line);border-radius:var(--r,10px);margin:0 0 14px;font-size:14px;line-height:1.45}
+.lab-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.lab-box>summary::-webkit-details-marker{display:none}
+.lab-box>summary::after{content:'+';font:400 18px/1 var(--mono)}.lab-box[open]>summary::after{content:'\2212'}
+.lab-box .in{padding:0 14px 12px}
+.lab-box h4{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.lab-box ul,.lab-box ol{list-style:none;margin:0;padding:0}
+.lab-toc ol li{display:flex;align-items:flex-start;gap:6px}
+.lab-toc a{flex:1;display:grid;grid-template-columns:24px 1fr;gap:4px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--mut);border-left:2px solid transparent}
+.lab-toc a:hover{color:var(--fg)}
+.lab-toc a.on{color:var(--fg);border-left-color:var(--fg);background:var(--soft);font-weight:600}
+.lab-toc .n{font:500 11.5px/1.6 var(--mono)}
+.lab-toc .tick{flex:none;display:flex;align-items:center;padding:6px 0 0 2px}
+.lab-toc .tick input{width:16px;height:16px;margin:0;accent-color:var(--fg);cursor:pointer}
+.lab-toc li.done a{color:var(--fg)}.lab-toc li.done a .n::after{content:' \2713'}
+.lab-toc .gap{width:18px;flex:none}
+.lab-prog{margin:0 0 8px;color:var(--mut);font-size:13px}
+.lab-prog b{color:var(--fg)}
+.lab-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 4px}.lab-meta b{font-weight:600}
+.lab-files li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
+.lab-files li:first-child{border-top:0}
+.lab-files a{font:500 13px/1.4 var(--mono);word-break:normal;white-space:nowrap}
+.lab-files .lic{font-size:10.5px}
+.lab-side .small{margin:8px 0 0}
+.lab-tools li,.lab-terms li{padding:3px 0}
+.lab-terms{display:flex;flex-wrap:wrap;gap:6px}.lab-terms li{padding:0}
+.lab-terms a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none;color:var(--fg);font-size:13px}
+.lab-terms a:hover{border-color:var(--fg)}
+/* one right panel, as on card and BIM book pages: this page's sections first, then the series, sample file and key terms */
+@media (min-width:1000px){
+  .lab-grid{grid-template-columns:minmax(0,var(--read,720px)) 280px;justify-content:space-between;column-gap:48px;grid-template-areas:"head rail" "body rail"}
+  .lab-rail{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px;background:var(--bg)}
+  .lab-rail .lab-box{border:0;border-radius:0;margin:0}
+  .lab-rail .lab-side{border-top:1px solid var(--line)}
+  .lab-rail .lab-box>summary{cursor:default;padding:12px 0 6px}
+  .lab-rail .lab-box>summary::after,.lab-rail .lab-box[open]>summary::after{content:none}
+  .lab-rail .in{padding:0 0 8px}
+  .lab-rail .lab-side .in{display:block}
+}
+@media (max-width:640px){.lab .qa .qb{padding-left:0}.lab .code pre{font-size:12px}.lab .labs a{grid-template-columns:1fr}.lab .labs .ln{grid-row:auto}}
+/* openBIM series index: same margins and cards as the course pages */
+.wrap.lab.lab-ix{max-width:var(--w)}
+.lab-ix>.crumbs{margin-top:44px}
+.lab-ix .ob-h h1{line-height:1.1;margin:8px 0 14px}
+.lab-ix .ob-h h1 .lr{padding-bottom:.22em;margin-bottom:-.22em}
+.lab-ix .ob-h .lede{margin:16px 0 0;max-width:none;font-size:18px;line-height:1.6}
+.lab-ix .ob-meta{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.lab-ix .ob-tot{font-size:13px;color:var(--mut)}
+.lab-ix .ob-flow{margin:0 0 40px}
+.lab-ix .ob-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.lab-ix .ob-flow li{position:relative;border:1px solid var(--line);border-radius:var(--r,10px);padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.lab-ix .ob-flow li+li::before{content:'\2192';position:absolute;left:-27px;top:50%;transform:translateY(-50%);font:400 20px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-flow .ob-k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut)}
+.lab-ix .ob-flow b{font-size:17px;line-height:1.3}
+.lab-ix .ob-flow li span:last-child{font-size:14px;color:var(--mut)}
+.lab-ix .ob-flow figcaption{display:flex;gap:8px;align-items:baseline;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.lab-ix .ob-flow figcaption::before{content:'\21BA';font:400 16px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lab-ix .ob-rd{margin-top:auto;padding-top:8px}
+.lab-ix .ob-tile.read .ob-st{color:var(--fg);font-weight:600}
+.lab-ix .ob-tile.read .bar i{width:100%}
+.lab-ix #how{margin-top:10px}
+@media (max-width:760px){
+  .lab-ix .ob-flow ol{grid-template-columns:minmax(0,1fr);gap:30px}
+  .lab-ix .ob-flow li+li::before{content:'\2193';left:50%;top:-25px;transform:translateX(-50%)}
+  .lab-ix>.crumbs{margin-top:34px}
+}
+</style>
+<style>
+/* worked examples: a filled-in document, part by part, with notes */
+.wx .wx-ill{border:1.5px dashed var(--fg);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.55}
+.wx .wx-ill>b{display:block;font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.wx .wx-ill p{margin:0}
+.wx .wx-tog{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 26px}
+.wx .wx-tog .small{color:var(--mut)}
+.wx .wx-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 22px;padding:0;list-style:none}
+.wx .wx-cast li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.wx .wx-cast li b{display:block;font:600 13px/1.4 var(--mono)}
+.wx .wx-cast li span{color:var(--mut)}
+.wx .wx-part{margin:0 0 34px;scroll-margin-top:96px}
+.wx .wx-part>h3{margin:0 0 10px;font-size:18px;line-height:1.35}
+.wx .wx-n{display:block;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:2px}
+.wx .wx-doc{border:1px solid var(--line2);border-radius:10px;background:var(--paper);overflow:hidden;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}
+.wx .wx-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:7px 14px;background:var(--soft);border-bottom:1px solid var(--line);font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.wx .wx-strip span:last-child{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.wx .wx-sheet{padding:14px 16px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.wx .wx-sheet>:first-child{margin-top:0}.wx .wx-sheet>:last-child{margin-bottom:0}
+.wx .wx-sheet h4{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;color:var(--fg)}
+.wx .wx-sheet p{margin:0 0 8px}
+.wx .wx-sheet ul,.wx .wx-sheet ol{margin:0 0 8px;padding-left:20px}
+.wx .wx-sheet li{margin:0 0 4px}
+.wx .wx-kv{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:4px 14px;margin:0 0 8px;font-size:14px}
+.wx .wx-kv dt{font:500 12px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-kv dd{margin:0}
+.wx .wx-code{font:600 14px/1.4 var(--mono);letter-spacing:.02em;overflow-wrap:anywhere}
+.wx .wx-name{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;font:600 14px/1 var(--mono)}
+.wx .wx-name span{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:6px;padding:7px 8px 6px;min-width:44px}
+.wx .wx-name span small{font:500 9.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-name i{font-style:normal;align-self:flex-start;padding-top:7px;color:var(--mut)}
+.wx .wx-note{border-left:3px solid var(--fg);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.55}
+.wx .wx-note dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+.wx .wx-note dt{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-note dd{margin:0}
+.wx .wx-cl{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+.wx .wx-cl b{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-right:8px}
+.wx.wx-off .wx-note{display:none}
+.wx.wx-off .wx-doc{margin-bottom:0}
+.wx.wx-off .wx-part{margin-bottom:14px}
+.wx .wx-t table{font-size:13.5px}
+.wx .wx-t th[scope=row]{font:600 13px/1.45 var(--sans);text-transform:none;letter-spacing:0;color:var(--fg)}
+.wx .wx-t td{overflow-wrap:anywhere}
+.wx .wx-t caption{caption-side:top;text-align:left;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:0 0 6px}
+.wx .wx-t .mono,.wx .wx-t code{font:12.5px/1.45 var(--mono);word-break:normal;overflow-wrap:anywhere}
+.wx .wx-pill{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.wx .wx-pill.on{border-color:var(--fg);font-weight:700}
+.wx .wx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 12px}
+.wx .wx-stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wx .wx-stats b{display:block;font:600 24px/1.1 var(--sans)}
+.wx .wx-stats span{font-size:13px;color:var(--mut)}
+.wx .wx-fig{margin:6px 0 10px;color:var(--fg)}
+.wx .wx-fig svg{display:block;width:100%;height:auto}
+.wx .wx-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+.wx .wx-eq{font-family:var(--serif);font-size:22px;margin:4px 0 8px;overflow-wrap:anywhere}
+.wx .wx-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 28px}
+.wx .wx-tiles a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.wx .wx-tiles a:hover{border-color:var(--fg)}
+.wx .wx-tiles .k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.wx .wx-tiles b{font-size:18px;line-height:1.3}
+.wx .wx-tiles span:last-child{font-size:14px;color:var(--mut)}
+.wx .wx-chain{list-style:none;margin:8px 0 22px;padding:0;display:grid;gap:8px;counter-reset:wc}
+.wx .wx-chain li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:14.5px}
+.wx .wx-chain li::before{counter-increment:wc;content:counter(wc);grid-row:span 2;font:500 13px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-chain b{font-size:15.5px}.wx .wx-chain span{color:var(--mut)}
+@media (max-width:640px){
+.wx .wx-note dl,.wx .wx-kv{grid-template-columns:1fr}
+.wx .wx-note dd{margin-bottom:6px}
+.wx .wx-kv dd{margin-bottom:6px}
+.wx .wx-t{overflow:visible}
+.wx .wx-t thead{display:none}
+.wx .wx-t table,.wx .wx-t tbody,.wx .wx-t tr,.wx .wx-t th,.wx .wx-t td,.wx .wx-t caption{display:block;width:auto}
+.wx .wx-t tr{border-bottom:1px solid var(--line);padding:10px 0}
+.wx .wx-t th[scope=row]{border:0;padding:0 0 4px}
+.wx .wx-t td{border:0;padding:3px 0}
+.wx .wx-t td::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-sheet{padding:12px 13px}
+.wx .wx-strip{padding:7px 13px}
+}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../../learn/" data-g="learn" aria-current="true">Learn</a><a href="../../map/" data-g="maps">Maps</a><a href="../../roles/" data-g="roles">Roles</a><a href="../../tools/" data-g="tools">Tools</a><a href="../../about/" data-g="more">More</a></nav>
+<div class="tools">
+<a class="ibtn soc-i" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn soc-i" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a>
+<button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
+<button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
+<a class="acct" href="../../signin/" data-acct aria-label="Sign in" title="Sign in">Sign in</a>
+<button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap lab wx"><div class="lab-grid"><div class="lab-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../learn/">Learn</a><span class="sep">/</span><a href="../">Worked examples</a><span class="sep">/</span><span>BIM execution plan</span></nav><span class="eyebrow">Worked example 1 of 3 · Lotus Lane Library (invented)</span><h1>Worked example: a BIM execution plan, filled in and explained</h1><div class="kit-h"><span class="asof">Last checked 29 Dec 2026</span><span class="mut small">About 16 min · 6 short sections</span></div><p class="lede">A BIM execution plan is the delivery team's written answer to the client's information requirements: who manages information, how the models are split, which rules everyone follows and with which tools. Here is one filled in for an invented project, one part at a time, with the reason for every part.</p><!-- bim-topic --><p class="small mut tp-back">Start of this topic: <a href="../../topic/bep/">BIM execution plan (BEP)</a>. One main page with what to read first, the process, an example and the calculations.</p><!-- bim-topic --></div><aside class="lab-rail" aria-label="On this page"><details class="lab-box lab-toc" open data-lab="ex-bep"><summary>On this page</summary><div class="in"><ol><li><span class="gap"></span><a href="#read"><span class="n">00</span><span>How to read this example</span></a></li><li><span class="gap"></span><a href="#parts"><span class="n">01</span><span>The plan, part by part</span></a></li><li><span class="gap"></span><a href="#fit"><span class="n">02</span><span>How this plan connects to the others</span></a></li><li><span class="gap"></span><a href="#mistakes"><span class="n">03</span><span>Common mistakes</span></a></li><li><span class="gap"></span><a href="#selfcheck"><span class="n">04</span><span>Check yourself</span></a></li><li><span class="gap"></span><a href="#check"><span class="n">05</span><span>Check before you use it</span></a></li><li><span class="gap"></span><a href="#references"><span class="n">06</span><span>References</span></a></li></ol></div></details><details class="lab-box lab-side" open><summary>Examples and related pages</summary><div class="in"><div><h4>Worked examples</h4><ol class="lab-series"><li><span class="n">0</span><a href="../../examples/">All worked examples</a></li><li class="cur"><span class="n">1</span><span aria-current="page">BIM execution plan</span></li><li><span class="n">2</span><a href="../../examples/midp/">Master information delivery plan</a></li><li><span class="n">3</span><a href="../../examples/clash-report/">Clash report</a></li></ol><p class="small mut" style="margin:6px 0 0">One invented project, Lotus Lane Library, runs through all three.</p><h4>Learn the idea first</h4><ul class="lab-tools"><li><a href="../../delivery/05-planning-delivery-bep-responsibility-matrix-tidp/">Delivery ch. 5: BEP, matrix, TIDP, MIDP</a></li><li><a href="../../bim/08-the-team-s-side-bep/">BIM book ch. 8: the team's side, BEP</a></li><li><a href="../../learn/architecture/80/80-3/">ARCH 80.3: BEP and delivery plans</a></li><li><a href="../../delivery/06-the-common-data-environment-cde/">Delivery ch. 6: the CDE</a></li></ul></div></div></details></aside><div class="lab-body"><section id="read"><h2><span class="no">00</span> How to read this example</h2><div class="wx-ill" role="note"><b>Illustrative example</b><p>Lotus Lane Library, its client, its firms, its people, its codes and its dates are invented for teaching. Any likeness to a real project, company or person is chance. The document is shortened: a real one is longer, and its exact contents come from the client's requirements and the appointment, not from this page.</p></div><div class="wx-tog"><button type="button" class="btn ghost sm" data-wx-toggle aria-pressed="false">Hide the notes, read the document alone</button><span class="small">Each part shows the filled-in document first, then three notes: what it is, why it is there and what a reviewer checks.</span></div>
+<p>Read each part twice: first the document, as a project team would receive it, then the notes under it. The notes say what the part is, why it is in the plan and what a reviewer (the client's information manager, or the lead appointed party checking its own plan) looks for before accepting it.</p><div class="pt" id="term-bep"><b>In simple terms</b><div>Before a team builds anything in a model, it agrees how it will work: who looks after the information, how the model is split into files, what every file is called and which software is used. That agreement is the BIM execution plan, the BEP.</div><div class="t"><span class="tl">Technical.</span> ISO 19650-2 asks the delivery team to establish a pre-appointment BEP with its tender response (clause 5.3.2) and to confirm the delivery team's BEP at appointment (clause 5.4.1)<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-2">[2]</a></sup>. The UK guidance lists what the pre-appointment BEP considers: the people undertaking the information management function, the proposed information delivery strategy, the proposed federation strategy, a high-level responsibility matrix, proposed changes to the project's standards and methods, and the proposed schedule of software, hardware and IT infrastructure; the confirmed BEP updates each of these<sup class="rf"><a href="#ref-3">[3]</a></sup>.</div></div><h3>The cast</h3><p>The project: a three-storey public library and community learning centre of about 4,800 m² gross internal area, with a reinforced concrete frame, a roof plant area and a small car park, in an invented mid-sized Indian city. Project code <span class="wx-code">LLL</span>. The client has written its exchange information requirements (EIR) and appointed a main contractor on a design and build contract. The same project runs through all three worked examples, so the BIM execution plan, the delivery plan and the clash report point at each other.</p><ul class="wx-cast"><li><b>CLB</b><span>City Library Board, the client (appointing party)</span></li><li><b>MCN</b><span>Main contractor on a design and build contract (lead appointed party)</span></li><li><b>ARC</b><span>Architect, novated to the contractor (task team)</span></li><li><b>STR</b><span>Structural engineer (task team)</span></li><li><b>MEP</b><span>Building services engineer: HVAC, electrical, plumbing (task team)</span></li><li><b>FPS</b><span>Fire sprinkler subcontractor, joins at construction (task team)</span></li></ul><p>This example is the <b>confirmed (post-appointment) BEP</b>, issued by the main contractor for the whole delivery team, three weeks after appointment.</p></section><section id="parts"><h2><span class="no">01</span> The plan, part by part</h2><p>Nine parts. In a real plan each is a section of a longer document with appendices (the detailed responsibility matrix, the clash test matrix, the CDE workflow).</p><div class="wx-part" id="p1"><h3><span class="wx-n">Part 1</span> Document control</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>LLL-MCN-ZZ-XX-RP-W-0001 · BIM execution plan</span></div><div class="wx-sheet">
+<dl class="wx-kv"><dt>Document</dt><dd>BIM execution plan (post-appointment), Lotus Lane Library</dd>
+<dt>Container name</dt><dd><span class="wx-code">LLL-MCN-ZZ-XX-RP-W-0001</span></dd>
+<dt>Status · revision</dt><dd><span class="wx-pill on">A1</span> <span class="wx-pill">C02</span> accepted by the client, 3 March 2027</dd>
+<dt>Owner</dt><dd>Information manager, MCN (lead appointed party)</dd>
+<dt>Responds to</dt><dd>Client EIR <span class="wx-code">LLL-CLB-ZZ-XX-RP-K-0003</span>, revision C01</dd>
+<dt>Review cycle</dt><dd>At every information exchange (IE1 to IE5) and whenever a task team joins or leaves</dd></dl>
+<h4>Revision history</h4><div class="tbl wx-t "><table><thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row" data-label="Rev">P01</th><td data-label="Date">20 Jan 2027</td><td data-label="Change">Pre-appointment BEP with the tender</td><td data-label="Status">S3</td></tr><tr><th scope="row" data-label="Rev">C01</th><td data-label="Date">10 Feb 2027</td><td data-label="Change">Confirmed at appointment: named people, detailed matrix added as an appendix</td><td data-label="Status">A1</td></tr><tr><th scope="row" data-label="Rev">C02</th><td data-label="Date">3 Mar 2027</td><td data-label="Change">Sprinkler subcontractor FPS added from IE4; IFC export settings fixed</td><td data-label="Status">A1</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The front page that says which plan this is, which version is current, who owns it and which client document it answers.</dd><dt>Why it is there</dt><dd>A BEP changes during the project. Without a revision history nobody can tell whether a model was produced under the plan in force at the time, and the plan cannot be traced back to the EIR it answers.</dd><dt>What a reviewer checks</dt><dd>The EIR it names is the current one. The status and revision follow the project's own codes (here A1 for accepted, C for a contractual revision, P for a preliminary one)<sup class="rf"><a href="#ref-4">[4]</a></sup>. A plan that was never re-issued after a team changed is out of date.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.3.2 and 5.4.1<sup class="rf"><a href="#ref-1">[1]</a></sup></p></div></div><div class="wx-part" id="p2"><h3><span class="wx-n">Part 2</span> Project information and the purpose of this plan</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 1 · Project and purpose</span></div><div class="wx-sheet">
+<dl class="wx-kv"><dt>Asset</dt><dd>Public library and community learning centre, ground + 2 floors + roof plant, about 4,800 m² GIA</dd>
+<dt>Contract</dt><dd>Design and build; architect, structural and services engineers novated to MCN</dd>
+<dt>Appointment</dt><dd>10 Feb 2027 · practical completion planned for 30 Jun 2028</dd></dl>
+<h4>What the client asked for, and our answer</h4><div class="tbl wx-t "><table><thead><tr><th scope="col">EIR item (client's words, shortened)</th><th scope="col">How this plan answers it</th><th scope="col">Where</th></tr></thead><tbody><tr><th scope="row" data-label="EIR item (client&#x27;s words, shortened)">Coordinated design before construction drawings are issued</th><td data-label="How this plan answers it">Weekly federation and clash review; zone sign-off before any GFC drawing</td><td data-label="Where">Parts 4 and 7; clash report example</td></tr><tr><th scope="row" data-label="EIR item (client&#x27;s words, shortened)">Asset data for the 380 maintainable items the board will run</th><td data-label="How this plan answers it">Asset data filled in the models from IE3, checked at IE4 and IE5</td><td data-label="Where">Part 5, MIDP rows</td></tr><tr><th scope="row" data-label="EIR item (client&#x27;s words, shortened)">Open formats the board can keep</th><td data-label="How this plan answers it">IFC at every exchange and BCF for issues</td><td data-label="Where">Part 7</td></tr><tr><th scope="row" data-label="EIR item (client&#x27;s words, shortened)">Monthly report on information delivery</th><td data-label="How this plan answers it">MIDP progress and open issue count in the monthly report</td><td data-label="Where">Part 9</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>A short statement of the asset, the contract and, most importantly, a line-by-line answer to the client's requirements.</dd><dt>Why it is there</dt><dd>The BEP exists to meet the EIR. Mapping each requirement to the part of the plan that meets it shows the client at a glance that nothing was missed, and shows the team what it signed up to.</dd><dt>What a reviewer checks</dt><dd>Every EIR item has a row and a "where". A BEP that describes general good practice but never names the client's requirements has not answered them.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.2.1 (EIR) and 5.3.2<sup class="rf"><a href="#ref-1">[1]</a></sup></p></div></div><div class="wx-part" id="p3"><h3><span class="wx-n">Part 3</span> Information management roles and people</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 2 · Who manages information</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Role</th><th scope="col">Person (organisation)</th><th scope="col">Responsible for</th></tr></thead><tbody><tr><th scope="row" data-label="Role">Information manager, delivery team</th><td data-label="Person (organisation)">A.K. (MCN)</td><td data-label="Responsible for">This BEP, the MIDP, the CDE set-up, acceptance checks before any exchange</td></tr><tr><th scope="row" data-label="Role">BIM coordinator</th><td data-label="Person (organisation)">S.V. (MCN)</td><td data-label="Responsible for">Weekly federation, clash tests, issue log, zone sign-off records</td></tr><tr><th scope="row" data-label="Role">Task information manager, architecture</th><td data-label="Person (organisation)">R.D. (ARC)</td><td data-label="Responsible for">ARC TIDP, ARC model quality checks before sharing</td></tr><tr><th scope="row" data-label="Role">Task information manager, structure</th><td data-label="Person (organisation)">P.N. (STR)</td><td data-label="Responsible for">STR TIDP, STR model quality checks before sharing</td></tr><tr><th scope="row" data-label="Role">Task information manager, services</th><td data-label="Person (organisation)">M.J. (MEP)</td><td data-label="Responsible for">MEP TIDP, three services models, asset data for equipment</td></tr><tr><th scope="row" data-label="Role">Client information lead</th><td data-label="Person (organisation)">L.T. (CLB)</td><td data-label="Responsible for">Reviews and accepts information at each exchange</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>Named people for the information management function, on the contractor's side and in each task team, plus the client's contact.</dd><dt>Why it is there</dt><dd>Information problems need an owner. When the structural model arrives with the wrong origin, someone has to be accountable for fixing it today, not "the BIM team".</dd><dt>What a reviewer checks</dt><dd>Every task team has a named lead, nobody is listed for a role they lack time for, and the client knows who accepts information. The tender BEP may show proposed names; the confirmed BEP shows the people actually appointed.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.3.1 and 5.3.2; UK guidance Part 2, Figure 2<sup class="rf"><a href="#ref-3">[3]</a></sup></p></div></div><div class="wx-part" id="p4"><h3><span class="wx-n">Part 4</span> Information delivery strategy and federation strategy</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 3 · How the information model is split</span></div><div class="wx-sheet">
+<p>One building, one volume (<span class="wx-code">ZZ</span>). Each discipline models in its own file; the BIM coordinator combines them into one federated model every Thursday. No discipline models another's elements.</p><div class="tbl wx-t "><table><thead><tr><th scope="col">Container</th><th scope="col">Content</th><th scope="col">Author</th><th scope="col">From</th></tr></thead><tbody><tr><th scope="row" data-label="Container"><code>LLL-ARC-ZZ-ZZ-M3-A-0001</code></th><td data-label="Content">Architecture: walls, doors, floor finishes, ceilings, rooms, grids and levels (the master grid)</td><td data-label="Author">ARC</td><td data-label="From">IE1</td></tr><tr><th scope="row" data-label="Container"><code>LLL-STR-ZZ-ZZ-M3-S-0001</code></th><td data-label="Content">Structure: foundations, columns, beams, slabs, stairs, openings approved by STR</td><td data-label="Author">STR</td><td data-label="From">IE1</td></tr><tr><th scope="row" data-label="Container"><code>LLL-MEP-ZZ-ZZ-M3-M-0001</code></th><td data-label="Content">HVAC: plant, ductwork, chilled water pipework</td><td data-label="Author">MEP</td><td data-label="From">IE1</td></tr><tr><th scope="row" data-label="Container"><code>LLL-MEP-ZZ-ZZ-M3-E-0001</code></th><td data-label="Content">Electrical: panels, containment, lighting, small power</td><td data-label="Author">MEP</td><td data-label="From">IE1</td></tr><tr><th scope="row" data-label="Container"><code>LLL-MEP-ZZ-ZZ-M3-P-0001</code></th><td data-label="Content">Public health: drainage, water, rainwater</td><td data-label="Author">MEP</td><td data-label="From">IE1</td></tr><tr><th scope="row" data-label="Container"><code>LLL-FPS-ZZ-ZZ-M3-X-0001</code></th><td data-label="Content">Sprinklers to fabrication detail</td><td data-label="Author">FPS</td><td data-label="From">IE4</td></tr><tr><th scope="row" data-label="Container"><code>LLL-MCN-ZZ-ZZ-M3-W-0001</code></th><td data-label="Content">Federated coordination model (links only, no elements of its own)</td><td data-label="Author">MCN</td><td data-label="From">IE1</td></tr></tbody></table></div>
+<h4>Rules</h4><ul><li>Builder's-work openings: MEP models provisional openings; STR turns approved ones into real openings in its own model.</li>
+<li>Each model is exported to IFC for every exchange, alongside the native file.</li>
+<li>Files over 300 MB are split by level, with the split agreed with the BIM coordinator first.</li></ul></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>How the whole information model is divided into separate containers, who authors each one, and how they are put back together.</dd><dt>Why it is there</dt><dd>The split decides who owns every element, how big each file gets, how the clash tests are set up and how the team can work in parallel. A client's EIR may ask the BEP to list every native, IFC and federated model to be produced<sup class="rf"><a href="#ref-5">[5]</a></sup>.</dd><dt>What a reviewer checks</dt><dd>Every discipline in the responsibility matrix has a container; nothing has two authors; the federated model holds no elements of its own; the shared-element rules (openings, grids, levels) are written down.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.3.2 (federation strategy)<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-3">[3]</a></sup></p></div></div><div class="wx-part" id="p5"><h3><span class="wx-n">Part 5</span> High-level responsibility matrix</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 4 · Who delivers what (high level; the detailed matrix is Appendix B)</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Information deliverable</th><th scope="col">CLB</th><th scope="col">MCN</th><th scope="col">ARC</th><th scope="col">STR</th><th scope="col">MEP</th><th scope="col">FPS</th></tr></thead><tbody><tr><th scope="row" data-label="Information deliverable">Grids, levels and project origin</th><td data-label="CLB">I</td><td data-label="MCN">A</td><td data-label="ARC">R</td><td data-label="STR">C</td><td data-label="MEP">I</td><td data-label="FPS">I</td></tr><tr><th scope="row" data-label="Information deliverable">Architectural model and GA drawings</th><td data-label="CLB">I</td><td data-label="MCN">A</td><td data-label="ARC">R</td><td data-label="STR">C</td><td data-label="MEP">C</td><td data-label="FPS">I</td></tr><tr><th scope="row" data-label="Information deliverable">Structural model, GA and RC detail drawings</th><td data-label="CLB">I</td><td data-label="MCN">A</td><td data-label="ARC">C</td><td data-label="STR">R</td><td data-label="MEP">C</td><td data-label="FPS">I</td></tr><tr><th scope="row" data-label="Information deliverable">Services models and drawings</th><td data-label="CLB">I</td><td data-label="MCN">A</td><td data-label="ARC">C</td><td data-label="STR">C</td><td data-label="MEP">R</td><td data-label="FPS">C</td></tr><tr><th scope="row" data-label="Information deliverable">Sprinkler fabrication model</th><td data-label="CLB">I</td><td data-label="MCN">A</td><td data-label="ARC">I</td><td data-label="STR">C</td><td data-label="MEP">C</td><td data-label="FPS">R</td></tr><tr><th scope="row" data-label="Information deliverable">Federated model and clash reports</th><td data-label="CLB">I</td><td data-label="MCN">R/A</td><td data-label="ARC">C</td><td data-label="STR">C</td><td data-label="MEP">C</td><td data-label="FPS">C</td></tr><tr><th scope="row" data-label="Information deliverable">Asset data for maintainable items</th><td data-label="CLB">C</td><td data-label="MCN">A</td><td data-label="ARC">R</td><td data-label="STR">R</td><td data-label="MEP">R</td><td data-label="FPS">R</td></tr></tbody></table></div><p class="small">R responsible (produces it) · A accountable (signs it off) · C consulted · I informed.</p></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>A grid of the main information deliverables against the parties, showing who produces each one and who signs it off.</dd><dt>Why it is there</dt><dd>It settles ownership before the arguments start: who models the openings, who owns the grids, who fills in the asset data. The detailed matrix at appointment then breaks each line into individual containers and dates, "what information is to be produced, when and by whom"<sup class="rf"><a href="#ref-3">[3]</a></sup>.</dd><dt>What a reviewer checks</dt><dd>Each line has exactly one A and at least one R. Every deliverable in the EIR appears. The detailed matrix agrees with this one and with the TIDPs.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.3.2 (high level) and 5.4.2 (detailed)<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-2">[2]</a></sup></p></div></div><div class="wx-part" id="p6"><h3><span class="wx-n">Part 6</span> The project information standard</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 5 · Naming, status, units and coordinates</span></div><div class="wx-sheet">
+<h4>Container names</h4><p>Seven fields, separated by hyphens. Example:</p>
+<div class="wx-name" aria-label="LLL-STR-ZZ-02-DR-S-0104 split into its seven fields"><span>LLL<small>Project</small></span><i>-</i><span>STR<small>Originator</small></span><i>-</i><span>ZZ<small>Volume</small></span><i>-</i><span>02<small>Level</small></span><i>-</i><span>DR<small>Type</small></span><i>-</i><span>S<small>Role</small></span><i>-</i><span>0104<small>Number</small></span></div>
+<p>Level 02 general arrangement drawing number 0104, by the structural engineer.</p><div class="tbl wx-t "><table><thead><tr><th scope="col">Field</th><th scope="col">Codes used on this project</th></tr></thead><tbody><tr><th scope="row" data-label="Field">Volume or system</th><td data-label="Codes used on this project">ZZ all volumes (one building)</td></tr><tr><th scope="row" data-label="Field">Level or location</th><td data-label="Codes used on this project">00, 01, 02, RF roof; ZZ several levels; XX no level</td></tr><tr><th scope="row" data-label="Field">Type</th><td data-label="Codes used on this project">M3 model, DR drawing, RP report, SH schedule, SP specification, CA calculation</td></tr><tr><th scope="row" data-label="Field">Role</th><td data-label="Codes used on this project">A architect, S structural, M mechanical, E electrical, P public health, W contractor, X subcontractor, K client</td></tr><tr><th scope="row" data-label="Field">Number</th><td data-label="Codes used on this project">Four digits, from a register kept by each originator</td></tr></tbody></table></div>
+<h4>Status and revision</h4><p>Kept as metadata in the CDE, never in the file name. S0 work in progress; S1 suitable for coordination; S2 for information; S3 for review and comment; S4 for stage approval; A1, A2... accepted; B1... partially accepted with comments; CR as constructed record. P01, P02... preliminary revisions; C01, C02... contractual revisions.</p>
+<h4>Units, origin and classification</h4><ul><li>Millimetres; levels in metres above the project datum (+0.000 = finished ground floor = 512.350 m above mean sea level).</li>
+<li>Project base point at the intersection of grids A and 1; survey point tied to the city survey grid. Every model is checked against the shared coordinates before it is shared.</li>
+<li>Classification: Uniclass 2015 tables, as the EIR asks.</li></ul></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The project's own rulebook for information: how containers are named, which status and revision codes are used, the units, the origin and the classification system.</dd><dt>Why it is there</dt><dd>Thousands of files are only findable and trustworthy if they follow one pattern. A name that decodes into project, author, location, type and role tells a reader what a file is before opening it<sup class="rf"><a href="#ref-6">[6]</a></sup>.</dd><dt>What a reviewer checks</dt><dd>The field order and codes match the client's information standard. Type codes follow the national annex in use (M3, DR, RP, SH, CA and SP are common)<sup class="rf"><a href="#ref-7">[7]</a></sup>. Status codes follow the agreed list<sup class="rf"><a href="#ref-4">[4]</a></sup>. The origin is tied to a real survey point. The classification system is the one the EIR names<sup class="rf"><a href="#ref-8">[8]</a></sup>.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.1.4 and 5.3.2 (proposed changes to the information standard)<sup class="rf"><a href="#ref-1">[1]</a></sup></p></div></div><div class="wx-part" id="p7"><h3><span class="wx-n">Part 7</span> Information production methods and procedures</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 6 · How information is produced, checked and shared</span></div><div class="wx-sheet">
+<ol><li><b>Check before sharing.</b> Each task team checks its container against the information standard (name, status, revision, origin, file size, no unused views or links) and records the check.</li>
+<li><b>Review and approve for sharing.</b> The task team lead reviews the content and changes status from S0 to S1 in the CDE.</li>
+<li><b>Federate and review.</b> Every Thursday the BIM coordinator federates the S1 models, runs the clash tests in the test matrix (Appendix D) and issues the weekly clash report by Friday noon.</li>
+<li><b>Issues.</b> Each grouped issue is a BCF topic with a title, priority, owner and due date, exchanged with task teams in BCF, not by screenshots in email.</li>
+<li><b>Exchanges.</b> At each information exchange, native files plus IFC (IFC4, Reference View) are submitted with a delivery note and the model check report.</li></ol></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The agreed way information is produced and checked, from the modeller's desk to an exchange with the client.</dd><dt>Why it is there</dt><dd>Most information problems are caught cheaply if every container is checked before anyone else sees it. A set routine also makes weekly clash counts comparable.</dd><dt>What a reviewer checks</dt><dd>The steps follow the ISO 19650-2 order: quality assurance check of the container against the information standard (5.6.3), review and approval for sharing (5.6.4) and the information model review across the team (5.6.5)<sup class="rf"><a href="#ref-3">[3]</a></sup>. The IFC version and model view are the ones the EIR names<sup class="rf"><a href="#ref-9">[9]</a></sup>; the issue format is BCF<sup class="rf"><a href="#ref-10">[10]</a></sup>. The client may ask for the federation frequency to be stated<sup class="rf"><a href="#ref-5">[5]</a></sup>.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.1.5 and 5.6.3 to 5.6.5<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-2">[2]</a></sup></p></div></div><div class="wx-part" id="p8"><h3><span class="wx-n">Part 8</span> Schedule of software, hardware and IT</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 7 · Tools and versions</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Use</th><th scope="col">Tool and version</th><th scope="col">Who</th></tr></thead><tbody><tr><th scope="row" data-label="Use">Model authoring</th><td data-label="Tool and version">Revit 2026 (all task teams, same version until IE5)</td><td data-label="Who">ARC, STR, MEP, FPS</td></tr><tr><th scope="row" data-label="Use">Federation and clash tests</th><td data-label="Tool and version">Navisworks Manage 2026</td><td data-label="Who">MCN</td></tr><tr><th scope="row" data-label="Use">Common data environment</th><td data-label="Tool and version">One cloud CDE with ISO 19650 status workflow, hosted by MCN</td><td data-label="Who">All</td></tr><tr><th scope="row" data-label="Use">Open exchange</th><td data-label="Tool and version">IFC4 Reference View export; BCF 3.0 for issues</td><td data-label="Who">All</td></tr><tr><th scope="row" data-label="Use">Hardware</th><td data-label="Tool and version">Workstations with 32 GB RAM minimum for federated models</td><td data-label="Who">MCN</td></tr></tbody></table></div><p class="small">Software is named only to make the example concrete. ISO 19650 does not prescribe any product.</p></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The tools each team will use, with their versions, and the minimum hardware.</dd><dt>Why it is there</dt><dd>A model saved in a newer version cannot be opened by a team on an older one. Fixing the version for the whole job avoids a forced, mid-project upgrade.</dd><dt>What a reviewer checks</dt><dd>Every team can actually run the listed versions; the open formats (IFC, BCF) are named; nothing in the list contradicts the EIR. In the tender BEP this is a proposal; in the confirmed BEP it is the agreed schedule<sup class="rf"><a href="#ref-3">[3]</a></sup>.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.3.2 and 5.4.1<sup class="rf"><a href="#ref-1">[1]</a></sup></p></div></div><div class="wx-part" id="p9"><h3><span class="wx-n">Part 9</span> Information delivery risks and mobilisation</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 8 · Risks and how we start</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Risk</th><th scope="col">Effect</th><th scope="col">What we do</th><th scope="col">Owner</th></tr></thead><tbody><tr><th scope="row" data-label="Risk">Services design starts late</th><td data-label="Effect">IE2 coordination incomplete; GFC drawings delayed</td><td data-label="What we do">MEP models main routes first; STR leaves provisional openings</td><td data-label="Owner">MCN</td></tr><tr><th scope="row" data-label="Risk">Sprinkler subcontractor not yet appointed</th><td data-label="Effect">No fabrication model until IE4</td><td data-label="What we do">MEP models sprinkler mains to IE3; FPS takes over at IE4</td><td data-label="Owner">MCN</td></tr><tr><th scope="row" data-label="Risk">Team member unfamiliar with the CDE workflow</th><td data-label="Effect">Files shared with wrong status</td><td data-label="What we do">Two-hour induction for every new member; status checked at upload</td><td data-label="Owner">A.K.</td></tr></tbody></table></div><p><b>Mobilisation:</b> CDE set up and tested with one sample container from each team before the first real exchange (see mobilisation plan <span class="wx-code">LLL-MCN-ZZ-XX-RP-W-0004</span>).</p></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The known risks to delivering information on time and to standard, and how the team gets its tools and people ready.</dd><dt>Why it is there</dt><dd>A plan that lists no risks has not looked at the programme. Naming them early lets the client see the realistic plan and lets the team agree the fallback before it is needed.</dd><dt>What a reviewer checks</dt><dd>Each risk has an owner and an action. The mobilisation plan tests the CDE, the naming and the federation with real files before the first exchange.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.3.5 and 5.3.6 (mobilisation plan and risk register) and 5.5 (mobilisation)<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-2">[2]</a></sup></p></div></div></section><section id="fit"><h2><span class="no">02</span> How this plan connects to the others</h2>
+<p>The BEP does not stand alone. It sits between what the client asked for and the schedules and reports that prove delivery.</p>
+<ol class="wx-chain"><li><b>EIR, the client</b><span>What information is needed, when and in what form.</span></li>
+<li><b>BEP, this document</b><span>How the delivery team will meet it: roles, split, rules, tools.</span></li>
+<li><b>Detailed responsibility matrix</b><span>Each deliverable broken into containers, with an author.</span></li>
+<li><b>TIDPs, then the MIDP</b><span>When each container is produced: see the <a href="../midp/">MIDP worked example</a>.</span></li>
+<li><b>Weekly clash report</b><span>Proof the federation and review routine in Part 7 is working: see the <a href="../clash-report/">clash report worked example</a>.</span></li></ol></section><section id="mistakes"><h2><span class="no">03</span> Common mistakes</h2><ul>
+<li>Reusing the last project's BEP, so it answers requirements this client never wrote and ignores the ones it did.</li>
+<li>Writing the tender BEP and never confirming or updating it after appointment, so new task teams work to an old plan.</li>
+<li>A federation strategy that leaves shared elements (openings, grids, sleeves) without one named author.</li>
+<li>Listing software without versions, then finding mid-project that two teams cannot open each other's files.</li>
+<li>Putting status or revision inside the file name, so every status change makes a new file name and breaks links.</li></ul></section><section id="selfcheck"><h2><span class="no">04</span> Check yourself</h2><p><button type="button" class="btn ghost sm" data-openall>Show all answers</button></p><ol class="qa"><li><details><summary><span class="qn">Q1</span><span>What is the difference between the pre-appointment BEP and the BEP confirmed at appointment?</span><span class="pm">+</span></summary><div class="qb">The pre-appointment BEP goes with the tender and shows the proposed approach, people and tools (ISO 19650-2, 5.3.2). The confirmed BEP is agreed at appointment with the people actually appointed, the updated strategies and the confirmed software schedule (5.4.1), and is then kept up to date.</div></details></li><li><details><summary><span class="qn">Q2</span><span>Decode <code>LLL-MEP-ZZ-ZZ-M3-E-0001</code>.</span><span class="pm">+</span></summary><div class="qb">Project LLL, originator MEP (the services engineer), volume ZZ (all), level ZZ (several levels), type M3 (3D model), role E (electrical), number 0001: the electrical model.</div></details></li><li><details><summary><span class="qn">Q3</span><span>In Part 5, the federated model line shows MCN as R/A. Why is that acceptable when every other line has a separate A?</span><span class="pm">+</span></summary><div class="qb">A party can both produce and sign off a deliverable it owns entirely. The rule is one accountable party per line, not that R and A must be different parties.</div></details></li><li><details><summary><span class="qn">Q4</span><span>Why is the BEP's answer to the EIR shown as a table with a "where" column?</span><span class="pm">+</span></summary><div class="qb">So the reviewer can trace every client requirement to the part of the plan that meets it, and spot any requirement with no answer.</div></details></li><li><details><summary><span class="qn">Q5</span><span>Which ISO 19650-2 steps does Part 7 follow, in order?</span><span class="pm">+</span></summary><div class="qb">Quality assurance check of the container (5.6.3), review and approval for sharing (5.6.4), then the information model review across the delivery team (5.6.5).</div></details></li></ol></section><section id="check"><h2><span class="no">05</span> Check before you use it</h2>
+<p>This page is an illustration. Before you write a real BEP:</p><ul>
+<li><span class="chk">Check</span> The contents your client requires: read its EIR and any BEP template it issues. Clients add their own sections.</li>
+<li><span class="chk">Check</span> The naming fields, role codes and type codes in your national annex or client information standard. The codes on this page are this example's own list.</li>
+<li><span class="chk">Check</span> The IFC version and model view the EIR names, and whether your tools export it reliably.</li>
+<li><span class="chk">Check</span> Clause numbers against the edition of ISO 19650-2 your appointment cites.</li></ul></section><figure class="sk" id="sketch" aria-labelledby="sk-t"><div class="sk-p"><p class="sk-t" id="sk-t">The BEP answers the EIR</p><p class="sk-s">The client says what it needs. The BEP says how this team will deliver it, and who is in charge of what.</p><ol class="sk-flow"><li class="sk-b"><b>Who</b><span>Roles and named people</span></li><li class="sk-b"><b>How split</b><span>Federation and volume strategy</span></li><li class="sk-b"><b>Which rules</b><span>Naming, status, units, coordinates</span></li><li class="sk-b"><b>Which tools</b><span>Software, versions, IFC, BCF</span></li></ol><div class="sk-two"><p class="sk-box"><b>In plain words</b>A plan everyone signs up to before modelling starts, kept up to date while the job runs.</p><p class="sk-box"><b>In technical terms</b>Pre-appointment BEP at tender (ISO 19650-2, 5.3.2), confirmed at appointment (5.4.1), with the high-level responsibility matrix and the information standard.</p></div><p class="sk-bub"><b>Common mistake</b>Copying last project's BEP, so it answers an EIR that this client never wrote.</p><p class="sk-src">Sources: ISO 19650-2:2018 · UK BIM Framework Guidance Part 2 · DfE EIR 2026</p></div><figcaption>Sketchnote: the BIM execution plan on one page.</figcaption></figure><section id="references"><h2><span class="no">06</span> References</h2><p class="small mut">Last checked 29 Dec 2026. Every source links to its own page: a free copy where one exists, otherwise the publisher or the official catalogue page of a paid standard. Use the current edition of every standard.</p><ol class="refs"><li id="ref-1">ISO 19650-2:2018, Part 2: Delivery phase of the assets. Clauses 5.3 (tender response), 5.4 (appointment), 5.6 (collaborative production of information). Paid standard. <a href="https://www.iso.org/standard/68080.html" target="_blank" rel="noopener">ISO catalogue</a></li><li id="ref-2">ISO 19650-2:2018, free preview pages with the table of contents, which gives the clause titles quoted on this page (5.3.2, 5.4.1, 5.4.2, 5.4.4, 5.4.5, 5.6.3, 5.6.4, 5.6.5). <a href="https://webstore.ansi.org/preview-pages/ISO/preview_ISO+19650-2-2018.pdf" target="_blank" rel="noopener">webstore.ansi.org preview (PDF)</a></li><li id="ref-3">UK BIM Framework, Information management according to BS EN ISO 19650, Guidance Part 2: Processes for Project Delivery, Edition 4, April 2020. Free. Tables 7 to 12 and Figure 2: who produces the BEP, the detailed responsibility matrix, the TIDPs and the MIDP, and the quality checks before sharing. <a href="https://ukbimframework.org/wp-content/uploads/2020/05/ISO19650-2Edition4.pdf" target="_blank" rel="noopener">ukbimframework.org (PDF)</a></li><li id="ref-4">Forma Data Management (formerly Autodesk Docs) help, Status codes: S0 to S7, A and B codes and CR, with preliminary and contractual revisions. <a href="https://help.autodesk.com/cloudhelp/ENU/Docs-Files/files/file-naming-standard/Status_Codes.html" target="_blank" rel="noopener">help.autodesk.com</a></li><li id="ref-5">Department for Education (UK), Exchange Information Requirements, revision C01, January 2026. A public client EIR: what it asks for in the pre-appointment and appointment BEP, the MIDP as the plan for what and when, and coordination reports. <a href="https://assets.publishing.service.gov.uk/media/697206e4a1311bdcfa0ed8a5/ER-DFE-XX-XX-T-X-0001-Exchange_Information_Requirements-A-C01.pdf" target="_blank" rel="noopener">assets.publishing.service.gov.uk (PDF)</a></li><li id="ref-6">Forma Data Management help, ISO 19650 naming standard template: the field order Project, Originator, Volume/System, Level/Location, Type, Role, Number, with status and revision kept as attributes. <a href="https://help.autodesk.com/cloudhelp/ENG/Docs-Files/files/files-naming-standard/ns-set-up/ns-import/Naming_Standard_Template.html" target="_blank" rel="noopener">help.autodesk.com</a></li><li id="ref-7">HSE Ireland (Health Service Executive), NEIS file naming convention, aligned with the Irish National Annex to IS EN ISO 19650-2. Information type codes such as M3, DR, RP, SH, CA and SP. <a href="https://www.hse.ie/eng/about/who/healthbusinessservices/estates/neis-file-naming-convention.pdf" target="_blank" rel="noopener">hse.ie (PDF)</a></li><li id="ref-8">NBS, Uniclass: a unified classification system for the construction industry, made up of a set of tables. <a href="https://www.thenbs.com/our-tools/uniclass" target="_blank" rel="noopener">thenbs.com</a></li><li id="ref-9">ISO 16739-1:2024, Industry Foundation Classes (IFC) for data sharing in the construction and facility management industries, Part 1: Data schema. Paid standard; the schema is also published free by buildingSMART. <a href="https://www.iso.org/standard/84123.html" target="_blank" rel="noopener">ISO catalogue</a></li><li id="ref-10">buildingSMART International, BIM Collaboration Format (BCF) 3.0 technical documentation: the Topic fields (Title, TopicType, TopicStatus, Priority, Labels, AssignedTo, DueDate, Stage), comments, viewpoints and snapshots. <a href="https://github.com/buildingSMART/BCF-XML/blob/bc48611d0d7a1587f028a2b69677a1aafd5cd0a8/Documentation/README.md" target="_blank" rel="noopener">github.com/buildingSMART</a></li></ol></section><nav class="labnav" aria-label="Worked examples"><span></span><a href="../midp/" style="text-align:right"><small>Next</small>Master information delivery plan</a></nav></div></div></main>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script>
+<script>(function(){var b=document.querySelector('[data-wx-toggle]'),m=document.querySelector('main.wx');if(!b||!m)return;
+var K='bd-wx-notes';function set(off){m.classList.toggle('wx-off',off);b.setAttribute('aria-pressed',off?'true':'false');b.textContent=off?'Show the notes':'Hide the notes, read the document alone'}
+var off=false;try{off=localStorage.getItem(K)==='off'}catch(x){}set(off);
+b.addEventListener('click',function(){off=!m.classList.contains('wx-off');set(off);try{localStorage.setItem(K,off?'off':'on')}catch(x){}})})();</script>
+<footer class="foot"><div class="wrap foot-in">
+<div class="fb"><a class="wm" href="../../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
+<nav class="fl" aria-label="Footer"><a href="../../start/">Start here</a><a href="../../about/">About</a><a href="../../pricing/">Pricing</a><a href="../../contact/">Contact</a><a href="../../terms/">Terms</a><a href="../../privacy/">Privacy</a><a href="../../refunds/">Refunds</a><a href="../../about/#mistakes">Report a mistake</a></nav>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div>
+</div><div class="wrap"><p class="note">Study notes. Values marked <span class="chk">Check</span> change with code edition, city and project, so confirm them before real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Find a page or search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Simple terms or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the courses</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../assets/js/site.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/motion.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/adjust.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/nav.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/calc.js?v=83d278de" defer></script>
+<script src="../../assets/js/acct.js?v=276f2ebe" defer></script>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script><script>(function(){var K='bd-read',P='openbim:';function R(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(x){return {}}}
+var toc=document.querySelector('.lab-toc[data-lab]'),end=document.querySelector('.lab .labnav');
+if(toc&&end&&'IntersectionObserver' in window){var t0=Date.now(),id=P+toc.getAttribute('data-lab'),io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting&&Date.now()-t0>90000){var r=R();if(!r[id]){r[id]=Date.now();try{localStorage.setItem(K,JSON.stringify(r))}catch(x){}}io.disconnect()}})});io.observe(end)}
+var tiles=[].slice.call(document.querySelectorAll('.ob-tile[data-ob]'));if(!tiles.length)return;
+function paint(){var r=R(),first=null;tiles.forEach(function(a,i){var on=!!r[P+a.getAttribute('data-ob')];a.classList.toggle('read',on);
+a.querySelector('.ob-st').textContent=on?'Read':'Not read yet';if(!on&&!first)first={a:a,n:i+1}});
+var b=document.querySelector('[data-ob-start]');if(!b)return;var any=tiles.some(function(a){return a.classList.contains('read')});
+if(any&&first){b.href=first.a.getAttribute('href');b.textContent='Continue with page '+first.n}else if(any){b.textContent='Read page 1 again'}else{b.textContent='Start with page 1'}}
+paint();addEventListener('pageshow',paint);addEventListener('storage',paint)})();</script>
+</body>
+</html>

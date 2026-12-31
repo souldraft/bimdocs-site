@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worked example: a weekly clash report, filled in and explained · bimdocs</title>
+<meta name="description" content="A realistic, invented weekly clash and coordination report for a three-storey library, shown part by part: models tested, summary numbers, test matrix, results by level, the BCF issue log, one issue worked through with numbers, approved results and zone sign-off.">
+<link rel="canonical" href="https://bimdocs.in/examples/clash-report/">
+<meta property="og:site_name" content="bimdocs">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Worked example: a weekly clash report, filled in and explained">
+<meta property="og:description" content="A realistic, invented weekly clash and coordination report for a three-storey library, shown part by part: models tested, summary numbers, test matrix, results by level, the BCF issue log, one issue worked through with numbers, approved results and zone sign-off.">
+<meta property="og:url" content="https://bimdocs.in/examples/clash-report/">
+<meta property="og:image" content="https://bimdocs.in/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/img/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="bimdocs">
+<link rel="preload" href="../../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=276f2ebe">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bd-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('bd-read')||'{}');d.dataset.fs=a.fs||'m';d.dataset.lw=a.lw||'n';d.dataset.lh=a.lh||'n';var m=localStorage.getItem('bd-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('mo-off');if(localStorage.getItem('bd-focus')==='1')d.classList.add('focus');if(localStorage.getItem('bd-lib')==='off')d.classList.add('lib-off');var w=+localStorage.getItem('bd-sbw');if(w>=200&&w<=480)d.style.setProperty('--sbw',w+'px');if(localStorage.getItem('bd-auth-v2'))d.classList.add('acct-on');if(!('onpagereveal' in window)&&!d.classList.contains('mo-off'))d.classList.add('pd')}catch(e){}['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){if(e.viewTransition&&document.documentElement.classList.contains('mo-off'))e.viewTransition.skipTransition()})})</script>
+<link rel="stylesheet" href="../../assets/css/sketch.css?v=sk1">
+<style>
+.lab .kit-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 22px}
+.lab .asof{color:var(--mut);font-weight:400}
+.lab section{margin:0 0 34px}
+.lab h2 .no{font-family:var(--mono);font-weight:500;color:var(--mut);margin-right:6px}
+.lab h3{font-size:17px;margin:22px 0 8px}
+.lab .pt{border:1px solid var(--line);border-radius:var(--r,10px);padding:14px 16px;margin:0 0 12px}
+.lab .pt>b{display:block;margin-bottom:4px}
+.lab .pt .t{color:var(--mut);font-size:14.5px;margin-top:6px}
+.lab .pt .tl{font-weight:600;color:var(--fg)}
+.lab .rf a{font:500 11px/1 var(--mono);text-decoration:none;margin-left:2px}
+.lab .code{position:relative;margin:8px 0 14px}
+.lab .code pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);overflow-x:auto;font:13px/1.5 var(--mono);white-space:pre}
+.lab .code .cpy{position:absolute;top:6px;right:6px;padding:2px 10px;font-size:12px}
+.lab .code.has-cpy pre{padding-right:74px}
+.lab ol.lab-steps{margin:6px 0 14px;padding:0 0 0 2.2em;list-style:decimal outside;line-height:1.6;overflow:visible}
+.lab ol.lab-steps>li{margin:0 0 12px;padding-left:4px;min-width:0}
+.lab ol.lab-steps>li::marker{font-family:var(--mono);color:var(--mut)}
+.lab :not(pre)>code{overflow-wrap:anywhere}
+.lab .tbl td code{white-space:nowrap;overflow-wrap:normal}
+.lab .pt,.lab .see,.lab .note-box,.lab .formula{overflow-wrap:anywhere}
+.lab .pt,.lab .note-box{scroll-margin-top:96px}
+.lab .see{border-left:3px solid var(--fg);background:var(--soft);padding:10px 14px;margin:8px 0 16px;border-radius:0 8px 8px 0;font-size:15px}
+.lab .see>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
+.lab .note-box .lbl{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+.lab .note-box p{margin:0}
+.lab .tbl{overflow-x:auto;margin:6px 0 16px}
+.lab .tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.lab .tbl th,.lab .tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.lab .tbl th,.lab .tbl td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.lab .tbl th{font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.lab .mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+.lab .fn{word-break:normal;white-space:nowrap}
+.lab .lic{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.lab .lic.nd{border-color:var(--fg)}
+.lab .lab-fig{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 24px;color:var(--fg)}
+.lab .lab-fig svg{display:block;width:100%;height:auto}
+.lab .lab-fig figcaption{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+.lab .formula{border:1.5px solid var(--fg);border-radius:8px;padding:12px 14px;margin:8px 0 14px}
+.lab .formula .eq{font-family:var(--serif);font-size:24px;margin:0 0 8px}
+.lab .formula dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px;font-size:14px}
+.lab .formula dt{font-weight:600}.lab .formula dd{margin:0;color:var(--mut)}
+.lab .qa{list-style:none;margin:0;padding:0}
+.lab .qa>li{border-top:1px solid var(--line)}.lab .qa>li:last-child{border-bottom:1px solid var(--line)}
+.lab .qa summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px 1fr 22px;gap:8px;padding:12px 0;font-weight:600;line-height:1.4}
+.lab .qa summary::-webkit-details-marker{display:none}
+.lab .qa .qn{font:500 13px/1.6 var(--mono);color:var(--mut)}.lab .qa .pm{font:400 20px/1 var(--mono);color:var(--mut);text-align:right}
+.lab .qa details[open] .pm{transform:rotate(45deg)}
+.lab .qa .qb{padding:0 0 14px 42px;font-size:15px;line-height:1.6}
+.lab .refs{padding-left:22px;font-size:14px;line-height:1.55}.lab .refs li{margin:0 0 7px;scroll-margin-top:90px}
+.lab .refs a{word-break:break-all}
+.lab .credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.lab .labnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.lab .labnav a{text-decoration:none}.lab .labnav small{display:block;color:var(--mut);font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lab .labs{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px}
+.lab .labs a{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.lab .labs a:hover{border-color:var(--fg)}
+.lab .labs .ln{grid-row:span 3;font:500 13px/1.5 var(--mono);color:var(--mut)}
+.lab .labs b{font-size:18px;line-height:1.35}.lab .labs span{color:var(--mut);font-size:14.5px}
+.lab .labs i{font-style:normal;font:500 12px/1.5 var(--mono);color:var(--mut)}
+.lab-series{counter-reset:none}
+.lab-series li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:4px 0}
+.lab-series .n{font:500 11.5px/1.6 var(--mono);color:var(--mut)}
+.lab-series li.cur span{font-weight:600}.lab-series li.soon{color:var(--mut)}.lab-series i{font-style:normal;font-size:11.5px;font-family:var(--mono)}
+.lab .labs .soon{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;color:var(--mut)}
+.lab .labs .soon .ln{grid-row:span 2}
+.lab .why{border:1.5px solid var(--fg);border-radius:var(--r,10px);padding:14px 16px;margin:4px 0 18px}
+.lab .why>b:first-child{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.lab .why p{margin:0 0 8px}.lab .why p:last-child{margin:0}
+.lab .anno{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:14px 14px 10px;margin:8px 0 6px;font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.lab .anno .sg{display:inline;border-bottom:2px solid var(--line);padding:0 1px}
+.lab .anno .sg sup{font:600 10px/1 var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:1px 5px;margin:0 3px 0 1px;vertical-align:4px}
+.lab .anno .sg.hi{border-bottom-color:rgb(var(--glow))}
+.lab .anno .pu{color:var(--mut)}
+.lab .num{display:inline-block;min-width:18px;text-align:center;font:600 10px/16px var(--sans,system-ui);color:var(--bg);background:var(--fg);border-radius:99px;padding:0 4px}
+.lab .lab-fig.house{background:var(--soft)}
+.lab .lab-fig .ed{stroke:#1a1a1a}
+.lab .tree text{fill:currentColor}.lab .tree .bx{fill:var(--bg);stroke:currentColor;stroke-width:1.2}.lab .tree .bx.hi{stroke:rgb(var(--glow));stroke-width:2.2}
+.lab .tree .ln{stroke:currentColor;stroke-width:1.2;fill:none}.lab .tree .rel{font:500 10.5px ui-monospace,Menlo,monospace;opacity:.7}
+.lab .tree .t1{font:600 13px Inter,system-ui,sans-serif}.lab .tree .t2{font:400 11.5px ui-monospace,Menlo,monospace;opacity:.75}
+/* reading layout: 1 column on phones, contents + reading column from 960px, 3 columns from 1200px */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "rail" "body"}
+.lab-head{grid-area:head;min-width:0}.lab-body{grid-area:body;min-width:0}
+.lab-rail{grid-area:rail;min-width:0}
+.lab-box{border:1px solid var(--line);border-radius:var(--r,10px);margin:0 0 14px;font-size:14px;line-height:1.45}
+.lab-box>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.lab-box>summary::-webkit-details-marker{display:none}
+.lab-box>summary::after{content:'+';font:400 18px/1 var(--mono)}.lab-box[open]>summary::after{content:'\2212'}
+.lab-box .in{padding:0 14px 12px}
+.lab-box h4{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.lab-box ul,.lab-box ol{list-style:none;margin:0;padding:0}
+.lab-toc ol li{display:flex;align-items:flex-start;gap:6px}
+.lab-toc a{flex:1;display:grid;grid-template-columns:24px 1fr;gap:4px;padding:5px 6px;border-radius:6px;text-decoration:none;color:var(--mut);border-left:2px solid transparent}
+.lab-toc a:hover{color:var(--fg)}
+.lab-toc a.on{color:var(--fg);border-left-color:var(--fg);background:var(--soft);font-weight:600}
+.lab-toc .n{font:500 11.5px/1.6 var(--mono)}
+.lab-toc .tick{flex:none;display:flex;align-items:center;padding:6px 0 0 2px}
+.lab-toc .tick input{width:16px;height:16px;margin:0;accent-color:var(--fg);cursor:pointer}
+.lab-toc li.done a{color:var(--fg)}.lab-toc li.done a .n::after{content:' \2713'}
+.lab-toc .gap{width:18px;flex:none}
+.lab-prog{margin:0 0 8px;color:var(--mut);font-size:13px}
+.lab-prog b{color:var(--fg)}
+.lab-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 4px}.lab-meta b{font-weight:600}
+.lab-files li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:6px 0;border-top:1px solid var(--line)}
+.lab-files li:first-child{border-top:0}
+.lab-files a{font:500 13px/1.4 var(--mono);word-break:normal;white-space:nowrap}
+.lab-files .lic{font-size:10.5px}
+.lab-side .small{margin:8px 0 0}
+.lab-tools li,.lab-terms li{padding:3px 0}
+.lab-terms{display:flex;flex-wrap:wrap;gap:6px}.lab-terms li{padding:0}
+.lab-terms a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none;color:var(--fg);font-size:13px}
+.lab-terms a:hover{border-color:var(--fg)}
+/* one right panel, as on card and BIM book pages: this page's sections first, then the series, sample file and key terms */
+@media (min-width:1000px){
+  .lab-grid{grid-template-columns:minmax(0,var(--read,720px)) 280px;justify-content:space-between;column-gap:48px;grid-template-areas:"head rail" "body rail"}
+  .lab-rail{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px;background:var(--bg)}
+  .lab-rail .lab-box{border:0;border-radius:0;margin:0}
+  .lab-rail .lab-side{border-top:1px solid var(--line)}
+  .lab-rail .lab-box>summary{cursor:default;padding:12px 0 6px}
+  .lab-rail .lab-box>summary::after,.lab-rail .lab-box[open]>summary::after{content:none}
+  .lab-rail .in{padding:0 0 8px}
+  .lab-rail .lab-side .in{display:block}
+}
+@media (max-width:640px){.lab .qa .qb{padding-left:0}.lab .code pre{font-size:12px}.lab .labs a{grid-template-columns:1fr}.lab .labs .ln{grid-row:auto}}
+/* openBIM series index: same margins and cards as the course pages */
+.wrap.lab.lab-ix{max-width:var(--w)}
+.lab-ix>.crumbs{margin-top:44px}
+.lab-ix .ob-h h1{line-height:1.1;margin:8px 0 14px}
+.lab-ix .ob-h h1 .lr{padding-bottom:.22em;margin-bottom:-.22em}
+.lab-ix .ob-h .lede{margin:16px 0 0;max-width:none;font-size:18px;line-height:1.6}
+.lab-ix .ob-meta{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.lab-ix .ob-tot{font-size:13px;color:var(--mut)}
+.lab-ix .ob-flow{margin:0 0 40px}
+.lab-ix .ob-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.lab-ix .ob-flow li{position:relative;border:1px solid var(--line);border-radius:var(--r,10px);padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.lab-ix .ob-flow li+li::before{content:'\2192';position:absolute;left:-27px;top:50%;transform:translateY(-50%);font:400 20px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-flow .ob-k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut)}
+.lab-ix .ob-flow b{font-size:17px;line-height:1.3}
+.lab-ix .ob-flow li span:last-child{font-size:14px;color:var(--mut)}
+.lab-ix .ob-flow figcaption{display:flex;gap:8px;align-items:baseline;margin-top:12px;font-size:13.5px;color:var(--mut)}
+.lab-ix .ob-flow figcaption::before{content:'\21BA';font:400 16px/1 var(--mono);color:var(--fg)}
+.lab-ix .ob-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lab-ix .ob-rd{margin-top:auto;padding-top:8px}
+.lab-ix .ob-tile.read .ob-st{color:var(--fg);font-weight:600}
+.lab-ix .ob-tile.read .bar i{width:100%}
+.lab-ix #how{margin-top:10px}
+@media (max-width:760px){
+  .lab-ix .ob-flow ol{grid-template-columns:minmax(0,1fr);gap:30px}
+  .lab-ix .ob-flow li+li::before{content:'\2193';left:50%;top:-25px;transform:translateX(-50%)}
+  .lab-ix>.crumbs{margin-top:34px}
+}
+</style>
+<style>
+/* worked examples: a filled-in document, part by part, with notes */
+.wx .wx-ill{border:1.5px dashed var(--fg);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14.5px;line-height:1.55}
+.wx .wx-ill>b{display:block;font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.wx .wx-ill p{margin:0}
+.wx .wx-tog{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 26px}
+.wx .wx-tog .small{color:var(--mut)}
+.wx .wx-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 22px;padding:0;list-style:none}
+.wx .wx-cast li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.wx .wx-cast li b{display:block;font:600 13px/1.4 var(--mono)}
+.wx .wx-cast li span{color:var(--mut)}
+.wx .wx-part{margin:0 0 34px;scroll-margin-top:96px}
+.wx .wx-part>h3{margin:0 0 10px;font-size:18px;line-height:1.35}
+.wx .wx-n{display:block;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:2px}
+.wx .wx-doc{border:1px solid var(--line2);border-radius:10px;background:var(--paper);overflow:hidden;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}
+.wx .wx-strip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:7px 14px;background:var(--soft);border-bottom:1px solid var(--line);font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.wx .wx-strip span:last-child{text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.wx .wx-sheet{padding:14px 16px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.wx .wx-sheet>:first-child{margin-top:0}.wx .wx-sheet>:last-child{margin-bottom:0}
+.wx .wx-sheet h4{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px;color:var(--fg)}
+.wx .wx-sheet p{margin:0 0 8px}
+.wx .wx-sheet ul,.wx .wx-sheet ol{margin:0 0 8px;padding-left:20px}
+.wx .wx-sheet li{margin:0 0 4px}
+.wx .wx-kv{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:4px 14px;margin:0 0 8px;font-size:14px}
+.wx .wx-kv dt{font:500 12px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-kv dd{margin:0}
+.wx .wx-code{font:600 14px/1.4 var(--mono);letter-spacing:.02em;overflow-wrap:anywhere}
+.wx .wx-name{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;font:600 14px/1 var(--mono)}
+.wx .wx-name span{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:6px;padding:7px 8px 6px;min-width:44px}
+.wx .wx-name span small{font:500 9.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-name i{font-style:normal;align-self:flex-start;padding-top:7px;color:var(--mut)}
+.wx .wx-note{border-left:3px solid var(--fg);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.55}
+.wx .wx-note dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0}
+.wx .wx-note dt{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-note dd{margin:0}
+.wx .wx-cl{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+.wx .wx-cl b{font:600 11.5px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-right:8px}
+.wx.wx-off .wx-note{display:none}
+.wx.wx-off .wx-doc{margin-bottom:0}
+.wx.wx-off .wx-part{margin-bottom:14px}
+.wx .wx-t table{font-size:13.5px}
+.wx .wx-t th[scope=row]{font:600 13px/1.45 var(--sans);text-transform:none;letter-spacing:0;color:var(--fg)}
+.wx .wx-t td{overflow-wrap:anywhere}
+.wx .wx-t caption{caption-side:top;text-align:left;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:0 0 6px}
+.wx .wx-t .mono,.wx .wx-t code{font:12.5px/1.45 var(--mono);word-break:normal;overflow-wrap:anywhere}
+.wx .wx-pill{display:inline-block;border:1px solid var(--line2);border-radius:99px;padding:0 8px;font:500 11.5px/1.7 var(--mono);white-space:nowrap}
+.wx .wx-pill.on{border-color:var(--fg);font-weight:700}
+.wx .wx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 12px}
+.wx .wx-stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wx .wx-stats b{display:block;font:600 24px/1.1 var(--sans)}
+.wx .wx-stats span{font-size:13px;color:var(--mut)}
+.wx .wx-fig{margin:6px 0 10px;color:var(--fg)}
+.wx .wx-fig svg{display:block;width:100%;height:auto}
+.wx .wx-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+.wx .wx-eq{font-family:var(--serif);font-size:22px;margin:4px 0 8px;overflow-wrap:anywhere}
+.wx .wx-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 28px}
+.wx .wx-tiles a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg)}
+.wx .wx-tiles a:hover{border-color:var(--fg)}
+.wx .wx-tiles .k{font:500 12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.wx .wx-tiles b{font-size:18px;line-height:1.3}
+.wx .wx-tiles span:last-child{font-size:14px;color:var(--mut)}
+.wx .wx-chain{list-style:none;margin:8px 0 22px;padding:0;display:grid;gap:8px;counter-reset:wc}
+.wx .wx-chain li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:14.5px}
+.wx .wx-chain li::before{counter-increment:wc;content:counter(wc);grid-row:span 2;font:500 13px/1.6 var(--mono);color:var(--mut)}
+.wx .wx-chain b{font-size:15.5px}.wx .wx-chain span{color:var(--mut)}
+@media (max-width:640px){
+.wx .wx-note dl,.wx .wx-kv{grid-template-columns:1fr}
+.wx .wx-note dd{margin-bottom:6px}
+.wx .wx-kv dd{margin-bottom:6px}
+.wx .wx-t{overflow:visible}
+.wx .wx-t thead{display:none}
+.wx .wx-t table,.wx .wx-t tbody,.wx .wx-t tr,.wx .wx-t th,.wx .wx-t td,.wx .wx-t caption{display:block;width:auto}
+.wx .wx-t tr{border-bottom:1px solid var(--line);padding:10px 0}
+.wx .wx-t th[scope=row]{border:0;padding:0 0 4px}
+.wx .wx-t td{border:0;padding:3px 0}
+.wx .wx-t td::before{content:attr(data-label);display:block;font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wx .wx-sheet{padding:12px 13px}
+.wx .wx-strip{padding:7px 13px}
+}
+</style>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="wm" href="../../" aria-label="bimdocs home">bimdocs</a>
+<nav class="nav" aria-label="Main"><a href="../../learn/" data-g="learn" aria-current="true">Learn</a><a href="../../map/" data-g="maps">Maps</a><a href="../../roles/" data-g="roles">Roles</a><a href="../../tools/" data-g="tools">Tools</a><a href="../../about/" data-g="more">More</a></nav>
+<div class="tools">
+<a class="ibtn soc-i" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn soc-i" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a>
+<button class="ibtn thb" type="button" data-themebtn aria-label="Switch to dark mode" title="Light or dark"><span class="th-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="th-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button>
+<button class="ibtn" type="button" data-adjust aria-label="Settings: text, theme and motion" title="Settings"><span class="aa">Aa</span></button>
+<a class="acct" href="../../signin/" data-acct aria-label="Sign in" title="Sign in">Sign in</a>
+<button class="ibtn menu-btn" type="button" data-drawer aria-label="Menu: every page, series and chapter" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div></div></header>
+<main id="main" class="wrap lab wx"><div class="lab-grid"><div class="lab-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../learn/">Learn</a><span class="sep">/</span><a href="../">Worked examples</a><span class="sep">/</span><span>Clash report</span></nav><span class="eyebrow">Worked example 3 of 3 · Lotus Lane Library (invented)</span><h1>Worked example: a weekly clash report, filled in and explained</h1><div class="kit-h"><span class="asof">Last checked 29 Dec 2026</span><span class="mut small">About 15 min · 6 short sections</span></div><p class="lede">A clash report is the delivery team's weekly record of where the combined models do not fit together, what is being done about it and which parts of the building are ready to build. Here is one filled in for the same invented library, part by part, with the reason for every part.</p><!-- bim-topic --><p class="small mut tp-back">Start of this topic: <a href="../../topic/clash/">Clash coordination</a>. One main page with what to read first, the process, an example and the calculations.</p><!-- bim-topic --><!-- wl-lesson-clash-issue --><div class="note-box noprint"><span class="lbl">Workflow lesson</span><p><a href="../../lessons/clash-issue/">One duct, one ceiling: an issue from found to closed</a>. Follow one real-looking problem through a whole week of coordination. You will see why each model looks right alone, why some tests miss the clash, and why sliding the duct up or down can never fix it.</p></div><!-- /wl-lesson-clash-issue --></div><aside class="lab-rail" aria-label="On this page"><details class="lab-box lab-toc" open data-lab="ex-clash-report"><summary>On this page</summary><div class="in"><ol><li><span class="gap"></span><a href="#read"><span class="n">00</span><span>How to read this example</span></a></li><li><span class="gap"></span><a href="#parts"><span class="n">01</span><span>The report, part by part</span></a></li><li><span class="gap"></span><a href="#fit"><span class="n">02</span><span>How this report connects to the others</span></a></li><li><span class="gap"></span><a href="#mistakes"><span class="n">03</span><span>Common mistakes</span></a></li><li><span class="gap"></span><a href="#selfcheck"><span class="n">04</span><span>Check yourself</span></a></li><li><span class="gap"></span><a href="#check"><span class="n">05</span><span>Check before you use it</span></a></li><li><span class="gap"></span><a href="#references"><span class="n">06</span><span>References</span></a></li></ol></div></details><details class="lab-box lab-side" open><summary>Examples and related pages</summary><div class="in"><div><h4>Worked examples</h4><ol class="lab-series"><li><span class="n">0</span><a href="../../examples/">All worked examples</a></li><li><span class="n">1</span><a href="../../examples/bep/">BIM execution plan</a></li><li><span class="n">2</span><a href="../../examples/midp/">Master information delivery plan</a></li><li class="cur"><span class="n">3</span><span aria-current="page">Clash report</span></li></ol><p class="small mut" style="margin:6px 0 0">One invented project, Lotus Lane Library, runs through all three.</p><h4>Learn the idea first</h4><ul class="lab-tools"><li><a href="../../learn/bimmodel/04/">Series 4: clash coordination process</a></li><li><a href="../../learn/calculations/11/11-10/">CALC 11.10: clash tracking metrics</a></li><li><a href="../../learn/calculations/11/11-6/">CALC 11.6: hard and clearance clashes</a></li><li><a href="../../openbim/bcf/">openBIM: what BCF is</a></li><li><a href="../../delivery/25-standard-operating-procedures-sops/#pass">SOP 2: weekly clash coordination</a></li><li><a href="../../tools/clash/">Calculator: clash clearance check</a></li></ul></div></div></details></aside><div class="lab-body"><section id="read"><h2><span class="no">00</span> How to read this example</h2><div class="wx-ill" role="note"><b>Illustrative example</b><p>Lotus Lane Library, its client, its firms, its people, its codes and its dates are invented for teaching. Any likeness to a real project, company or person is chance. The document is shortened: a real one is longer, and its exact contents come from the client's requirements and the appointment, not from this page.</p></div><div class="wx-tog"><button type="button" class="btn ghost sm" data-wx-toggle aria-pressed="false">Hide the notes, read the document alone</button><span class="small">Each part shows the filled-in document first, then three notes: what it is, why it is there and what a reviewer checks.</span></div>
+<p>Read each part twice: first the report as the team receives it on Friday, then the notes under it. The example continues from the <a href="../bep/">BIM execution plan</a> (Part 7 sets the weekly routine) and the <a href="../midp/">MIDP</a> (IE2, the coordinated design exchange, is three weeks away).</p><div class="pt" id="term-clash"><b>In simple terms</b><div>Each discipline draws its own part of the building in its own model. Once a week the main contractor puts them together and lets software look for places where two things sit in the same space, or too close to install. The report groups those hits into real problems, gives each one an owner and a date, and says which floors are ready.</div><div class="t"><span class="tl">Technical.</span> The lead appointed party reviews the combined information model so that information across the delivery team stays coordinated (ISO 19650-2, 5.6.5)<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-2">[2]</a></sup>. Issues are exchanged as BCF topics, each with a title, a type and a status, and optionally a priority, labels, an assignee, a due date and a stage<sup class="rf"><a href="#ref-3">[3]</a></sup>. Many detected clashes are not real design problems, and clash avoidance through joint early design beats late detection<sup class="rf"><a href="#ref-4">[4]</a></sup>.</div></div><h3>The cast</h3><p>The project: a three-storey public library and community learning centre of about 4,800 m² gross internal area, with a reinforced concrete frame, a roof plant area and a small car park, in an invented mid-sized Indian city. Project code <span class="wx-code">LLL</span>. The client has written its exchange information requirements (EIR) and appointed a main contractor on a design and build contract. The same project runs through all three worked examples, so the BIM execution plan, the delivery plan and the clash report point at each other.</p><ul class="wx-cast"><li><b>CLB</b><span>City Library Board, the client (appointing party)</span></li><li><b>MCN</b><span>Main contractor on a design and build contract (lead appointed party)</span></li><li><b>ARC</b><span>Architect, novated to the contractor (task team)</span></li><li><b>STR</b><span>Structural engineer (task team)</span></li><li><b>MEP</b><span>Building services engineer: HVAC, electrical, plumbing (task team)</span></li><li><b>FPS</b><span>Fire sprinkler subcontractor, joins at construction (task team)</span></li></ul><p>This example is report number 31, issued on Friday 9 July 2027, three weeks before IE2.</p></section><section id="parts"><h2><span class="no">01</span> The report, part by part</h2><p>Eight parts. A real report adds a snapshot for every issue and the full issue list as a BCF file and a spreadsheet.</p><div class="wx-part" id="p1"><h3><span class="wx-n">Part 1</span> Report header and what was tested</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>LLL-MCN-ZZ-ZZ-RP-W-0031 · Weekly coordination report 31</span></div><div class="wx-sheet">
+<dl class="wx-kv"><dt>Report</dt><dd>Weekly coordination (clash) report 31, Friday 9 July 2027</dd>
+<dt>Status · revision</dt><dd><span class="wx-pill">S2</span> for information, P01</dd>
+<dt>Prepared by</dt><dd>BIM coordinator, MCN · reviewed by the information manager, MCN</dd>
+<dt>Test rules</dt><dd>Clash test matrix, BEP Appendix D, revision C01 (unchanged since report 24)</dd></dl><div class="tbl wx-t "><table><thead><tr><th scope="col">Model federated</th><th scope="col">Revision</th><th scope="col">Status</th><th scope="col">Shared on</th></tr></thead><tbody><tr><th scope="row" data-label="Model federated"><code>LLL-ARC-ZZ-ZZ-M3-A-0001</code></th><td data-label="Revision">P06</td><td data-label="Status">S1</td><td data-label="Shared on">7 Jul 2027</td></tr><tr><th scope="row" data-label="Model federated"><code>LLL-STR-ZZ-ZZ-M3-S-0001</code></th><td data-label="Revision">P03</td><td data-label="Status">S1</td><td data-label="Shared on">7 Jul 2027</td></tr><tr><th scope="row" data-label="Model federated"><code>LLL-MEP-ZZ-ZZ-M3-M-0001</code></th><td data-label="Revision">P05</td><td data-label="Status">S1</td><td data-label="Shared on">8 Jul 2027</td></tr><tr><th scope="row" data-label="Model federated"><code>LLL-MEP-ZZ-ZZ-M3-E-0001</code></th><td data-label="Revision">P05</td><td data-label="Status">S1</td><td data-label="Shared on">8 Jul 2027</td></tr><tr><th scope="row" data-label="Model federated"><code>LLL-MEP-ZZ-ZZ-M3-P-0001</code></th><td data-label="Revision">P04</td><td data-label="Status">S1</td><td data-label="Shared on">6 Jul 2027</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The report's identity, and the exact model revisions and test rules it is based on.</dd><dt>Why it is there</dt><dd>A clash result is only true for the models it was run on. If next week's numbers change, the first question is whether the models or the rules changed. Naming the revisions answers that.</dd><dt>What a reviewer checks</dt><dd>Only models with status S1 (suitable for coordination) are federated. Each revision is the latest shared one. The test rules are the agreed matrix, unchanged, or the change is stated. A client may ask for clash detection results in its stage reports<sup class="rf"><a href="#ref-5">[5]</a></sup>.</dd></dl><p class="wx-cl"><b>Where it comes from</b>ISO 19650-2, 5.6.5<sup class="rf"><a href="#ref-1">[1]</a></sup><sup class="rf"><a href="#ref-6">[6]</a></sup></p></div></div><div class="wx-part" id="p2"><h3><span class="wx-n">Part 2</span> Summary for the week</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 1 · The week in numbers</span></div><div class="wx-sheet">
+<div class="wx-stats"><div><b>47</b><span>open issues (last week 52)</span></div><div><b>9</b><span>new issues</span></div><div><b>14</b><span>issues resolved and re-tested</span></div><div><b>78.0 %</b><span>closure to date (last week 74.6 %)</span></div><div><b>12</b><span>open more than two weeks</span></div><div><b>1,146</b><span>raw results behind the 47 open issues</span></div></div>
+<div class="wx-eq">Closure % = resolved ÷ found × 100 &nbsp;·&nbsp; Open = found − resolved</div><div class="tbl wx-t "><table><caption>Symbols</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody><tr><th scope="row" data-label="Symbol">found</th><td data-label="Meaning">Grouped issues raised since coordination started (not raw results)</td><td data-label="Unit">count</td></tr><tr><th scope="row" data-label="Symbol">resolved</th><td data-label="Meaning">Issues fixed in the model and confirmed by a re-test</td><td data-label="Unit">count</td></tr><tr><th scope="row" data-label="Symbol">Closure %</th><td data-label="Meaning">Share of all issues found that are resolved</td><td data-label="Unit">%</td></tr><tr><th scope="row" data-label="Symbol">Open</th><td data-label="Meaning">Issues still waiting for a fix</td><td data-label="Unit">count</td></tr></tbody></table></div>
+<p>Last week: found 205, resolved 153, so open = 205 − 153 = 52 and closure = 153 ÷ 205 × 100 = 74.6 %.<br>This week: 9 new and 14 resolved, so found = 214 and resolved = 167. Open = 214 − 167 = <b>47</b>; closure = 167 ÷ 214 × 100 = <b>78.0 %</b>.</p></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>A handful of numbers that show whether coordination is keeping up: issues open, new, resolved and ageing.</dd><dt>Why it is there</dt><dd>Managers read this part and nothing else. Issue counts, not raw results, are what they need: one low pipe crossing 40 beams is one decision, not 40. Ageing shows where a decision is stuck.</dd><dt>What a reviewer checks</dt><dd>The counts are of grouped issues; "resolved" means re-tested, not just marked; the arithmetic agrees with the issue log; closure is shown next to the open count and the new count, not alone.</dd></dl><p class="wx-cl"><b>Where it comes from</b>bimdocs card CALC 11.10, clash tracking metrics</p></div></div><div class="wx-part" id="p3"><h3><span class="wx-n">Part 3</span> The test matrix and tolerances</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 2 · Tests run (from BEP Appendix D)</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Test</th><th scope="col">Selection A</th><th scope="col">Selection B</th><th scope="col">Type</th><th scope="col">Tolerance or clearance</th></tr></thead><tbody><tr><th scope="row" data-label="Test">T01</th><td data-label="Selection A">Structure: beams, columns, slabs</td><td data-label="Selection B">HVAC ductwork and plant</td><td data-label="Type">Hard</td><td data-label="Tolerance or clearance">10 mm</td></tr><tr><th scope="row" data-label="Test">T02</th><td data-label="Selection A">Structure</td><td data-label="Selection B">Drainage, gravity pipes</td><td data-label="Type">Hard</td><td data-label="Tolerance or clearance">10 mm</td></tr><tr><th scope="row" data-label="Test">T03</th><td data-label="Selection A">Structure</td><td data-label="Selection B">Electrical containment</td><td data-label="Type">Hard</td><td data-label="Tolerance or clearance">15 mm</td></tr><tr><th scope="row" data-label="Test">T04</th><td data-label="Selection A">HVAC ductwork</td><td data-label="Selection B">Drainage and water pipes</td><td data-label="Type">Hard</td><td data-label="Tolerance or clearance">10 mm</td></tr><tr><th scope="row" data-label="Test">T05</th><td data-label="Selection A">Electrical panels</td><td data-label="Selection B">All services and walls</td><td data-label="Type">Clearance</td><td data-label="Tolerance or clearance">1,000 mm in front of panel doors</td></tr><tr><th scope="row" data-label="Test">T06</th><td data-label="Selection A">AHUs and fan coil units</td><td data-label="Selection B">All</td><td data-label="Type">Clearance</td><td data-label="Tolerance or clearance">600 mm maintenance access zone</td></tr><tr><th scope="row" data-label="Test">T07</th><td data-label="Selection A">Ceilings (ARC)</td><td data-label="Selection B">All services below ceiling level</td><td data-label="Type">Hard</td><td data-label="Tolerance or clearance">0 mm</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The list of model pairs tested against each other, the kind of test and the tolerance for each.</dd><dt>Why it is there</dt><dd>Testing everything against everything gives tens of thousands of meaningless results. A fixed matrix, written in the BEP, makes each week comparable with the last and puts the hardest-to-move elements first.</dd><dt>What a reviewer checks</dt><dd>Structure is tested against every services system; clearance tests cover access and maintenance, not only hard overlaps; tolerances are stated and unchanged from last week; selections are rule-based so new elements are included automatically.</dd></dl><p class="wx-cl"><b>Where it comes from</b>BEP Part 7 in this example; bimdocs cards BIM 4.2 and CALC 11.6</p></div></div><div class="wx-part" id="p4"><h3><span class="wx-n">Part 4</span> Results by test and level</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 3 · Where the problems are</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><caption>Raw results, with grouped open issues in brackets</caption><thead><tr><th scope="col">Test</th><th scope="col">Level 00</th><th scope="col">Level 01</th><th scope="col">Level 02</th><th scope="col">Roof</th><th scope="col">Open issues</th></tr></thead><tbody><tr><th scope="row" data-label="Test">T01 structure / HVAC</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">412 (11)</td><td data-label="Roof">96 (4)</td><td data-label="Open issues">15</td></tr><tr><th scope="row" data-label="Test">T02 structure / drainage</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">188 (5)</td><td data-label="Roof">0</td><td data-label="Open issues">5</td></tr><tr><th scope="row" data-label="Test">T03 structure / containment</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">134 (6)</td><td data-label="Roof">22 (1)</td><td data-label="Open issues">7</td></tr><tr><th scope="row" data-label="Test">T04 HVAC / pipes</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">76 (5)</td><td data-label="Roof">18 (2)</td><td data-label="Open issues">7</td></tr><tr><th scope="row" data-label="Test">T05 panel clearance</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">9 (2)</td><td data-label="Roof">0</td><td data-label="Open issues">2</td></tr><tr><th scope="row" data-label="Test">T06 AHU access</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">0</td><td data-label="Roof">31 (3)</td><td data-label="Open issues">3</td></tr><tr><th scope="row" data-label="Test">T07 ceilings / services</th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">160 (8)</td><td data-label="Roof">—</td><td data-label="Open issues">8</td></tr><tr><th scope="row" data-label="Test"><b>Total</b></th><td data-label="Level 00">0</td><td data-label="Level 01">0</td><td data-label="Level 02">979 (37)</td><td data-label="Roof">167 (10)</td><td data-label="Open issues"><b>47</b></td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The raw results of each test, split by level, with the number of real issues they were grouped into.</dd><dt>Why it is there</dt><dd>It shows where coordination is concentrated. Here everything open is on Level 02 and the roof, which matches the MIDP: Level 02 is waiting for the redesigned structure.</dd><dt>What a reviewer checks</dt><dd>The raw totals add up (979 + 167 = 1,146) and so do the issues (37 + 10 = 47). Levels already signed off show zero. A sudden jump is explained by a model change, not hidden.</dd></dl><p class="wx-cl"><b>Where it comes from</b>bimdocs card BIM 4.3, grouping clashes into real issues</p></div></div><div class="wx-part" id="p5"><h3><span class="wx-n">Part 5</span> The issue log (BCF topics)</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 4 · Open issues, highest priority first (extract of 47)</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Where</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assigned to</th><th scope="col">Due</th></tr></thead><tbody><tr><th scope="row" data-label="ID">LLL-412</th><td data-label="Title">Supply duct SA-02-04 below beam soffit, grids C to E on line 4</td><td data-label="Where">L02</td><td data-label="Priority">High</td><td data-label="Status">Open</td><td data-label="Assigned to">MEP</td><td data-label="Due">16 Jul</td></tr><tr><th scope="row" data-label="ID">LLL-398</th><td data-label="Title">Transfer beam TB-02-01 deeper after redesign; services above corridor no longer fit</td><td data-label="Where">L02</td><td data-label="Priority">High</td><td data-label="Status">In progress</td><td data-label="Assigned to">STR, MEP</td><td data-label="Due">16 Jul</td></tr><tr><th scope="row" data-label="ID">LLL-405</th><td data-label="Title">Rainwater pipe RWP-07 through column C/6</td><td data-label="Where">L02</td><td data-label="Priority">High</td><td data-label="Status">Open</td><td data-label="Assigned to">MEP</td><td data-label="Due">16 Jul</td></tr><tr><th scope="row" data-label="ID">LLL-377</th><td data-label="Title">Cable tray CT-02-11 and chilled water main at same level, grid D/2</td><td data-label="Where">L02</td><td data-label="Priority">Medium</td><td data-label="Status">Open</td><td data-label="Assigned to">MEP</td><td data-label="Due">23 Jul</td></tr><tr><th scope="row" data-label="ID">LLL-361</th><td data-label="Title">AHU-03 access door faces parapet: 350 mm clear, 600 mm needed</td><td data-label="Where">Roof</td><td data-label="Priority">Medium</td><td data-label="Status">In progress</td><td data-label="Assigned to">MEP, ARC</td><td data-label="Due">23 Jul</td></tr></tbody></table></div><p class="small">Each row is one BCF topic with a viewpoint and a snapshot. "Where" uses the level code; grids are in the title.</p></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>The list of grouped issues, each a BCF topic with a title, location, priority, status, owner and due date.</dd><dt>Why it is there</dt><dd>An issue with no owner or date does not get fixed. Exchanging issues in BCF keeps each one tied to the exact elements and camera view in the models, so the owner sees the problem without a meeting<sup class="rf"><a href="#ref-3">[3]</a></sup>.</dd><dt>What a reviewer checks</dt><dd>Titles say what and where in one line; each issue has one owner (or a named pair); priorities follow the programme (Level 02 first, because IE2 needs it); due dates are before the next federation; status values are the project's agreed list.</dd></dl><p class="wx-cl"><b>Where it comes from</b>BCF 3.0 Topic fields<sup class="rf"><a href="#ref-3">[3]</a></sup>; bimdocs card BIM 4.5</p></div></div><div class="wx-part" id="p6"><h3><span class="wx-n">Part 6</span> One issue worked through: LLL-412</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 5 · Issue LLL-412 in detail</span></div><div class="wx-sheet">
+<p><b>Problem.</b> Supply air duct SA-02-04 (750 × 500 mm, 25 mm insulation) runs under beam B2-14 and hits the ceiling between grids C and E. Test T07, 38 raw results.</p>
+<h4>Step 1: how much space is there under the beam?</h4>
+<div class="wx-eq">h<sub>v</sub> = H<sub>ff</sub> − d<sub>b</sub> − f − c − z</div><div class="tbl wx-t "><table><caption>Symbols and values</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody><tr><th scope="row" data-label="Symbol">h<sub>v</sub></th><td data-label="Meaning">Clear void between the beam soffit and the top of the ceiling zone</td><td data-label="Value">result</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">H<sub>ff</sub></th><td data-label="Meaning">Floor-to-floor height, top of slab to top of slab</td><td data-label="Value">4,500</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">d<sub>b</sub></th><td data-label="Meaning">Beam depth, from top of slab to beam soffit</td><td data-label="Value">800</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">f</th><td data-label="Meaning">Floor build-up (screed and finish) on the slab below</td><td data-label="Value">75</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">c</th><td data-label="Meaning">Ceiling height above finished floor</td><td data-label="Value">3,000</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">z</th><td data-label="Meaning">Ceiling system zone (grid and tile)</td><td data-label="Value">50</td><td data-label="Unit">mm</td></tr></tbody></table></div>
+<p>h<sub>v</sub> = 4,500 − 800 − 75 − 3,000 − 50 = <b>575 mm</b>.</p>
+<h4>Step 2: how much space does the duct need?</h4>
+<div class="wx-eq">r = h<sub>d</sub> + 2·t<sub>i</sub> + s</div><div class="tbl wx-t "><table><caption>Symbols and values</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody><tr><th scope="row" data-label="Symbol">r</th><td data-label="Meaning">Depth the duct needs, installed</td><td data-label="Value">result</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">h<sub>d</sub></th><td data-label="Meaning">Duct depth (external)</td><td data-label="Value">500</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">t<sub>i</sub></th><td data-label="Meaning">Insulation thickness, top and bottom</td><td data-label="Value">25</td><td data-label="Unit">mm</td></tr><tr><th scope="row" data-label="Symbol">s</th><td data-label="Meaning">Support and installation allowance (hanger, angle, fixing gap)</td><td data-label="Value">75</td><td data-label="Unit">mm</td></tr></tbody></table></div>
+<p>r = 500 + 2 × 25 + 75 = <b>625 mm</b>, which is more than 575 mm: the duct does not fit by 50 mm.</p>
+<h4>Step 3: options considered</h4><ol>
+<li><b>Lower the ceiling by 50 mm.</b> Rejected by ARC: the reading room ceiling height is in the client brief.</li>
+<li><b>Opening through the beam.</b> Rejected by STR: B2-14 is in the transfer zone and already near full capacity.</li>
+<li><b>Flatten the duct to 1,000 × 375 mm.</b> Same area, 0.375 m², so same airflow speed. r = 375 + 50 + 75 = 500 mm, leaving 75 mm spare. <b>Chosen.</b></li></ol>
+<h4>Step 4: check the airflow speed is unchanged</h4>
+<div class="wx-eq">v = Q ÷ A</div><div class="tbl wx-t "><table><caption>Symbols and values</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody><tr><th scope="row" data-label="Symbol">v</th><td data-label="Meaning">Mean air speed in the duct</td><td data-label="Value">result</td><td data-label="Unit">m/s</td></tr><tr><th scope="row" data-label="Symbol">Q</th><td data-label="Meaning">Design airflow in SA-02-04, from the MEP design</td><td data-label="Value">1.5</td><td data-label="Unit">m³/s</td></tr><tr><th scope="row" data-label="Symbol">A</th><td data-label="Meaning">Inside cross-section area: 0.75 × 0.50 before, 1.00 × 0.375 after</td><td data-label="Value">0.375</td><td data-label="Unit">m²</td></tr></tbody></table></div>
+<p>v = 1.5 ÷ 0.375 = <b>4.0 m/s</b> before and after. A flatter duct has a longer perimeter for the same area, so its friction loss per metre is a little higher; MEP confirms the fan still has enough pressure.</p>
+<p><b>Decision, 8 July coordination meeting:</b> MEP flattens SA-02-04 between grids C and E to 1,000 × 375 mm in revision P06; re-test T07 in report 32. Owner MEP, due 16 July.</p></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>One grouped issue followed from problem to decision, with the sums that prove the fix fits.</dd><dt>Why it is there</dt><dd>Most issues are settled by a small calculation, not by opinion. Writing the numbers down lets every discipline check the fix and stops the same problem coming back when someone changes one dimension.</dd><dt>What a reviewer checks</dt><dd>The heights come from the current models and the client brief, not from memory. Every option asked the owner of the element it affects. The chosen fix is checked for its side-effects (airflow speed and pressure). The issue closes only after the re-test.</dd></dl><p class="wx-cl"><b>Where it comes from</b>bimdocs cards BIM 4.3 and CALC 11.6; calculator: clash clearance check</p></div></div><div class="wx-part" id="p7"><h3><span class="wx-n">Part 7</span> Results approved as not real problems</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 6 · Approved results and the reason for each</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Rule</th><th scope="col">Results</th><th scope="col">Reason recorded</th><th scope="col">Agreed by</th></tr></thead><tbody><tr><th scope="row" data-label="Rule">Insulation touching its own hanger rods</th><td data-label="Results">214</td><td data-label="Reason recorded">Modelling convention: hangers pass through insulation on site</td><td data-label="Agreed by">MEP, MCN, report 12</td></tr><tr><th scope="row" data-label="Rule">Pipes crossing provisional openings in walls</th><td data-label="Results">96</td><td data-label="Reason recorded">Openings approved by STR; real openings follow in STR P04</td><td data-label="Agreed by">STR, MEP, report 27</td></tr><tr><th scope="row" data-label="Rule">Sprinkler heads in ceiling tiles</th><td data-label="Results">0 (test off)</td><td data-label="Reason recorded">Sprinklers coordinated at IE4 with the FPS fabrication model</td><td data-label="Agreed by">BEP Part 4</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>Groups of results the team has agreed are not design problems, each with the reason and who agreed it.</dd><dt>Why it is there</dt><dd>Clash software reports many results that are not real problems<sup class="rf"><a href="#ref-4">[4]</a></sup>. Hiding them without a reason is risky; recording the rule and the reason keeps the report honest and lets anyone question it.</dd><dt>What a reviewer checks</dt><dd>Every approval has a written reason and a name; the rule is narrow (one kind of result), not a blanket filter; approvals are reviewed when the models or the stage change.</dd></dl><p class="wx-cl"><b>Where it comes from</b>bimdocs card BIM 4.3</p></div></div><div class="wx-part" id="p8"><h3><span class="wx-n">Part 8</span> Zone sign-off</h3><div class="wx-doc"><div class="wx-strip"><span>Illustrative example</span><span>Section 7 · Which zones are ready</span></div><div class="wx-sheet"><div class="tbl wx-t "><table><thead><tr><th scope="col">Zone</th><th scope="col">State</th><th scope="col">Signed on</th><th scope="col">Based on</th><th scope="col">Signed by</th></tr></thead><tbody><tr><th scope="row" data-label="Zone">Level 00</th><td data-label="State"><span class="wx-pill on">Signed off</span></td><td data-label="Signed on">18 Jun 2027</td><td data-label="Based on">ARC P05, STR P02, MEP M/E/P P04; tests T01 to T07</td><td data-label="Signed by">ARC, STR, MEP, MCN</td></tr><tr><th scope="row" data-label="Zone">Level 01</th><td data-label="State"><span class="wx-pill on">Signed off</span></td><td data-label="Signed on">2 Jul 2027</td><td data-label="Based on">ARC P06, STR P03, MEP M/E P05, P P04; tests T01 to T07</td><td data-label="Signed by">ARC, STR, MEP, MCN</td></tr><tr><th scope="row" data-label="Zone">Level 02</th><td data-label="State"><span class="wx-pill">Open</span></td><td data-label="Signed on">—</td><td data-label="Based on">37 open issues; target 23 Jul</td><td data-label="Signed by">—</td></tr><tr><th scope="row" data-label="Zone">Roof</th><td data-label="State"><span class="wx-pill">Open</span></td><td data-label="Signed on">—</td><td data-label="Based on">10 open issues; target 23 Jul</td><td data-label="Signed by">—</td></tr></tbody></table></div></div></div><div class="wx-note" data-wx-note><dl><dt>What it is</dt><dd>A record of each zone that every discipline agrees is coordinated, with the model revisions and tests it was based on.</dd><dt>Why it is there</dt><dd>Site and the drawing team need a clear yes: is this floor ready for construction drawings? A falling clash count does not say that. A sign-off does, and records exactly what it was based on in case a problem turns up later.</dd><dt>What a reviewer checks</dt><dd>Sign-off happens zone by zone in the order the site will build. Each record names the model revisions and tests. Construction drawings for a zone are issued only after its sign-off. The sign-off record is kept in the CDE with the federated model.</dd></dl><p class="wx-cl"><b>Where it comes from</b>bimdocs card BIM 4.6; ISO 19650-2, 5.6.5<sup class="rf"><a href="#ref-1">[1]</a></sup></p></div></div></section><section id="fit"><h2><span class="no">02</span> How this report connects to the others</h2>
+<ol class="wx-chain"><li><b>BEP Part 7</b><span>Sets the weekly routine, the test matrix and BCF: see the <a href="../bep/">BEP worked example</a>.</span></li>
+<li><b>MIDP</b><span>Says when each level must be coordinated (IE2): see the <a href="../midp/">MIDP worked example</a>.</span></li>
+<li><b>This report</b><span>Shows, every Friday, whether that will happen.</span></li>
+<li><b>Zone sign-off</b><span>Releases each level for construction drawings at IE3.</span></li></ol></section><section id="mistakes"><h2><span class="no">03</span> Common mistakes</h2><ul>
+<li>Reporting raw clash counts as progress. They jump whenever a new model arrives and fall when a model is simply not updated.</li>
+<li>Assigning every raw result separately, so one person receives 38 tasks for one fix.</li>
+<li>Marking issues resolved before the model is updated and the test re-run.</li>
+<li>Changing tolerances or selections between weeks, so the numbers can no longer be compared.</li>
+<li>Approving results as "not real" without a written reason or a name.</li>
+<li>Not recording which model revisions a sign-off was based on.</li></ul></section><section id="selfcheck"><h2><span class="no">04</span> Check yourself</h2><p><button type="button" class="btn ghost sm" data-openall>Show all answers</button></p><ol class="qa"><li><details><summary><span class="qn">Q1</span><span>Last week 205 issues had been found and 153 resolved. This week 9 are new and 14 are resolved. What are the open count and the closure %?</span><span class="pm">+</span></summary><div class="qb">Found = 214, resolved = 167. Open = 214 − 167 = 47. Closure = 167 ÷ 214 × 100 = 78.0 %.</div></details></li><li><details><summary><span class="qn">Q2</span><span>Why does the report list the model revisions it tested?</span><span class="pm">+</span></summary><div class="qb">A result is only true for those models. If the numbers change, the revisions show whether the models or the rules changed.</div></details></li><li><details><summary><span class="qn">Q3</span><span>In issue LLL-412, the ceiling zone z were 100 mm instead of 50 mm. Would the flattened duct still fit?</span><span class="pm">+</span></summary><div class="qb">h<sub>v</sub> = 4,500 − 800 − 75 − 3,000 − 100 = 525 mm. The flattened duct needs 500 mm, so it still fits, with 25 mm spare.</div></details></li><li><details><summary><span class="qn">Q4</span><span>Why is the flattened duct sized to keep the same cross-section area?</span><span class="pm">+</span></summary><div class="qb">With the same airflow Q and the same area A, the speed v = Q ÷ A stays the same, so noise and the design intent do not change. Only the friction loss changes a little, which MEP checks.</div></details></li><li><details><summary><span class="qn">Q5</span><span>Which ISO 19650-2 clause covers the lead appointed party's review of the combined model?</span><span class="pm">+</span></summary><div class="qb">Clause 5.6.5, information model review.</div></details></li></ol></section><section id="check"><h2><span class="no">05</span> Check before you use it</h2>
+<p>This page is an illustration. Before you set up a real report:</p><ul>
+<li><span class="chk">Check</span> Tolerances and clearance distances: the values here (10 mm, 1,000 mm in front of panels, 600 mm around AHUs) are this example's. Take yours from the BEP, the client's requirements, manufacturers' access needs and the electrical and fire rules that apply.</li>
+<li><span class="chk">Check</span> Insulation thickness and support allowance in the worked issue: take them from the project specification and the support system chosen.</li>
+<li><span class="chk">Check</span> The BCF status and priority values: they are set per project in its extensions, not fixed by the standard.</li>
+<li><span class="chk">Check</span> What your client wants in its coordination reports, and at which stages.</li></ul></section><figure class="sk" id="sketch" aria-labelledby="sk-t"><div class="sk-p"><p class="sk-t" id="sk-t">Results, issues, decisions</p><p class="sk-s">A test finds hundreds of results. The report turns them into a few issues, each with an owner, a fix and a date.</p><ol class="sk-flow"><li class="sk-b"><b>Tested</b><span>Which model versions, which rules</span></li><li class="sk-b"><b>Grouped</b><span>Results into issues by cause</span></li><li class="sk-b"><b>Assigned</b><span>BCF topic: owner, priority, due</span></li><li class="sk-b"><b>Signed off</b><span>Zone ready to build</span></li></ol><div class="sk-two"><p class="sk-box"><b>In plain words</b>Count problems, not hits, and say which floor is ready.</p><p class="sk-box"><b>In technical terms</b>Federated review under ISO 19650-2, 5.6.5; issues as BCF topics; closure % = resolved ÷ found × 100; zone sign-off records model revisions and tests run.</p></div><p class="sk-bub"><b>Common mistake</b>Reporting the raw clash count as progress. It rises whenever a new model arrives.</p><p class="sk-src">Sources: ISO 19650-2:2018 · BCF 3.0 · Akponeware and Adamu 2017</p></div><figcaption>Sketchnote: the weekly clash report on one page.</figcaption></figure><section id="references"><h2><span class="no">06</span> References</h2><p class="small mut">Last checked 29 Dec 2026. Every source links to its own page: a free copy where one exists, otherwise the publisher or the official catalogue page of a paid standard. Use the current edition of every standard.</p><ol class="refs"><li id="ref-1">ISO 19650-2:2018, Part 2: Delivery phase of the assets. Clauses 5.3 (tender response), 5.4 (appointment), 5.6 (collaborative production of information). Paid standard. <a href="https://www.iso.org/standard/68080.html" target="_blank" rel="noopener">ISO catalogue</a></li><li id="ref-2">UK BIM Framework, Information management according to BS EN ISO 19650, Guidance Part 2: Processes for Project Delivery, Edition 4, April 2020. Free. Tables 7 to 12 and Figure 2: who produces the BEP, the detailed responsibility matrix, the TIDPs and the MIDP, and the quality checks before sharing. <a href="https://ukbimframework.org/wp-content/uploads/2020/05/ISO19650-2Edition4.pdf" target="_blank" rel="noopener">ukbimframework.org (PDF)</a></li><li id="ref-3">buildingSMART International, BIM Collaboration Format (BCF) 3.0 technical documentation: the Topic fields (Title, TopicType, TopicStatus, Priority, Labels, AssignedTo, DueDate, Stage), comments, viewpoints and snapshots. <a href="https://github.com/buildingSMART/BCF-XML/blob/bc48611d0d7a1587f028a2b69677a1aafd5cd0a8/Documentation/README.md" target="_blank" rel="noopener">github.com/buildingSMART</a></li><li id="ref-4">Anderson O. Akponeware and Zulfikar A. Adamu, &quot;Clash Detection or Clash Avoidance? An Investigation into Coordination Problems in 3D BIM&quot;, Buildings 7(3):75, 2017. Open access. <a href="https://www.mdpi.com/2075-5309/7/3/75" target="_blank" rel="noopener">mdpi.com</a></li><li id="ref-5">Department for Education (UK), Exchange Information Requirements, revision C01, January 2026. A public client EIR: what it asks for in the pre-appointment and appointment BEP, the MIDP as the plan for what and when, and coordination reports. <a href="https://assets.publishing.service.gov.uk/media/697206e4a1311bdcfa0ed8a5/ER-DFE-XX-XX-T-X-0001-Exchange_Information_Requirements-A-C01.pdf" target="_blank" rel="noopener">assets.publishing.service.gov.uk (PDF)</a></li><li id="ref-6">ISO 19650-2:2018, free preview pages with the table of contents, which gives the clause titles quoted on this page (5.3.2, 5.4.1, 5.4.2, 5.4.4, 5.4.5, 5.6.3, 5.6.4, 5.6.5). <a href="https://webstore.ansi.org/preview-pages/ISO/preview_ISO+19650-2-2018.pdf" target="_blank" rel="noopener">webstore.ansi.org preview (PDF)</a></li></ol></section><nav class="labnav" aria-label="Worked examples"><a href="../midp/"><small>Previous</small>Master information delivery plan</a><span></span></nav></div></div></main>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script>
+<script>(function(){var b=document.querySelector('[data-wx-toggle]'),m=document.querySelector('main.wx');if(!b||!m)return;
+var K='bd-wx-notes';function set(off){m.classList.toggle('wx-off',off);b.setAttribute('aria-pressed',off?'true':'false');b.textContent=off?'Show the notes':'Hide the notes, read the document alone'}
+var off=false;try{off=localStorage.getItem(K)==='off'}catch(x){}set(off);
+b.addEventListener('click',function(){off=!m.classList.contains('wx-off');set(off);try{localStorage.setItem(K,off?'off':'on')}catch(x){}})})();</script>
+<footer class="foot"><div class="wrap foot-in">
+<div class="fb"><a class="wm" href="../../">bimdocs</a><p>Architecture, structure, MEP and BIM, one card at a time.</p></div>
+<nav class="fl" aria-label="Footer"><a href="../../start/">Start here</a><a href="../../about/">About</a><a href="../../pricing/">Pricing</a><a href="../../contact/">Contact</a><a href="../../terms/">Terms</a><a href="../../privacy/">Privacy</a><a href="../../refunds/">Refunds</a><a href="../../about/#mistakes">Report a mistake</a></nav>
+<div class="soc"><a class="ibtn" href="https://github.com/souldraft" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a><a class="ibtn" href="https://uk.linkedin.com/in/shiva-abhishek-8a1826154" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6s2 .9 2 2.4V16"/></svg></a></div>
+</div><div class="wrap"><p class="note">Study notes. Values marked <span class="chk">Check</span> change with code edition, city and project, so confirm them before real work. © 2026 bimdocs.</p></div></footer>
+<div class="modal" id="kmodal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="mbox"><ul class="keys">
+<li><kbd>/</kbd> or <kbd>Ctrl K</kbd></li><li>Find a page or search everything</li>
+<li><kbd>←</kbd> <kbd>→</kbd></li><li>Previous or next card</li>
+<li><kbd>m</kbd></li><li>Mark this card as learned</li>
+
+<li><kbd>c</kbd></li><li>Copy the link to this page</li>
+<li><kbd>t</kbd></li><li>Light or dark</li>
+<li><kbd>f</kbd></li><li>Focus mode: hide the menus</li>
+<li><kbd>p</kbd></li><li>Simple terms or Technical</li>
+<li><kbd>-</kbd> <kbd>+</kbd></li><li>Smaller or larger text</li>
+<li><kbd>g</kbd> then <kbd>h</kbd></li><li>Go home</li>
+<li><kbd>g</kbd> then <kbd>b</kbd></li><li>Go to the courses</li>
+<li><kbd>?</kbd></li><li>This list</li>
+</ul><div class="mfoot"><span><kbd>Esc</kbd> to close</span></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../assets/js/site.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/motion.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/adjust.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/nav.js?v=276f2ebe" defer></script>
+<script src="../../assets/js/calc.js?v=83d278de" defer></script>
+<script src="../../assets/js/acct.js?v=276f2ebe" defer></script>
+<script>(function(){document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');
+function ok(){window.bdToast&&bdToast('Copied.')}try{navigator.clipboard.writeText(t).then(ok,function(){window.bdToast&&bdToast('Copy did not work in this browser.')})}catch(x){window.bdToast&&bdToast('Copy did not work in this browser.')}})});
+var a=document.querySelector('[data-openall]');a&&a.addEventListener('click',function(){var D=[].slice.call(document.querySelectorAll('.qa details')),o=D.some(function(d){return !d.open});D.forEach(function(d){d.open=o});a.textContent=o?'Hide all answers':'Show all answers'})
+var wide=matchMedia('(min-width:960px)');
+document.querySelectorAll('.lab-box').forEach(function(d){if(!wide.matches)d.open=false;
+d.querySelector('summary').addEventListener('click',function(ev){if(wide.matches)ev.preventDefault()})});
+wide.addEventListener&&wide.addEventListener('change',function(){if(wide.matches)document.querySelectorAll('.lab-box').forEach(function(d){d.open=true})});
+var toc=document.querySelector('.lab-toc');if(!toc)return;
+var key='bd-lab:'+toc.getAttribute('data-lab'),done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(x){}
+var boxes=[].slice.call(toc.querySelectorAll('input[data-done]')),prog=toc.querySelector('[data-prog]');
+function paint(){var n=0;boxes.forEach(function(b){var on=done.indexOf(b.getAttribute('data-done'))>-1;b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++});
+if(prog)prog.innerHTML='<b>'+n+' of '+boxes.length+'</b> tasks done on this device'}
+boxes.forEach(function(b){b.addEventListener('change',function(){var id=b.getAttribute('data-done');done=done.filter(function(x){return x!==id});if(b.checked)done.push(id);
+try{localStorage.setItem(key,JSON.stringify(done))}catch(x){}paint()})});paint();
+var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l});
+var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1))}).filter(Boolean);
+function cur(){var y=innerHeight*0.3,best=secs[0];secs.forEach(function(x){if(x.getBoundingClientRect().top<=y)best=x});
+links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var l=best&&map[best.id];if(l){l.classList.add('on');l.setAttribute('aria-current','true')}}
+var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;cur()})}},{passive:true});cur();
+toc.addEventListener('click',function(ev){var l=ev.target.closest('a');if(l&&!wide.matches)toc.open=false})})();</script><script>(function(){var K='bd-read',P='openbim:';function R(){try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(x){return {}}}
+var toc=document.querySelector('.lab-toc[data-lab]'),end=document.querySelector('.lab .labnav');
+if(toc&&end&&'IntersectionObserver' in window){var t0=Date.now(),id=P+toc.getAttribute('data-lab'),io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting&&Date.now()-t0>90000){var r=R();if(!r[id]){r[id]=Date.now();try{localStorage.setItem(K,JSON.stringify(r))}catch(x){}}io.disconnect()}})});io.observe(end)}
+var tiles=[].slice.call(document.querySelectorAll('.ob-tile[data-ob]'));if(!tiles.length)return;
+function paint(){var r=R(),first=null;tiles.forEach(function(a,i){var on=!!r[P+a.getAttribute('data-ob')];a.classList.toggle('read',on);
+a.querySelector('.ob-st').textContent=on?'Read':'Not read yet';if(!on&&!first)first={a:a,n:i+1}});
+var b=document.querySelector('[data-ob-start]');if(!b)return;var any=tiles.some(function(a){return a.classList.contains('read')});
+if(any&&first){b.href=first.a.getAttribute('href');b.textContent='Continue with page '+first.n}else if(any){b.textContent='Read page 1 again'}else{b.textContent='Start with page 1'}}
+paint();addEventListener('pageshow',paint);addEventListener('storage',paint)})();</script>
+</body>
+</html>
