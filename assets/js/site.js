@@ -10,6 +10,18 @@ window.bdToast=toast;
 /* ---------- visit counts: Cloudflare Web Analytics, no cookies, only on the live site (never on a preview or a local copy); described on the Privacy page ---------- */
 if(location.hostname==='bimdocs.in')addEventListener('load',function(){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "42dc1bddf049422e97acde73fb0b5cda"}');d.body.appendChild(s)});
 
+/* ---------- support: the heart in every top bar opens a small box with the UPI code; without script it goes to the Support page ---------- */
+(function(){var dl=null;
+function make(){dl=d.createElement('dialog');dl.className='supd';dl.setAttribute('aria-labelledby','supd-t');
+  dl.innerHTML='<button type="button" class="ibtn supd-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="supd-t">Support bimdocs</h2><img src="'+ROOT+'assets/img/upi-qr.svg" width="220" height="220" alt="UPI QR code to pay Shiva Kaja, who runs bimdocs"><p>Scan with any UPI app and give what you like.</p><button type="button" class="btn" data-supcopy>Copy UPI ID</button><p class="supd-s">Your app will show Shiva Kaja. It\u2019s voluntary: it unlocks nothing and isn\u2019t refundable. Thank you!</p>';
+  d.body.appendChild(dl);
+  dl.addEventListener('keydown',function(e){e.stopPropagation()});
+  dl.addEventListener('click',function(e){if(e.target===dl||e.target.closest('.supd-x')){dl.close();return}
+    var b=e.target.closest('[data-supcopy]');if(!b)return;var say=function(t){b.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){b.textContent='Copy UPI ID'},2200)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('shivaabhi7796-6@okicici').then(function(){say('Copied')},function(){say('Copy did not work')});else say('Copy did not work')})}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.sup-i');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!window.HTMLDialogElement)return;e.preventDefault();if(!dl)make();dl.showModal()});
+})();
+
 /* ---------- copy protection: copying text is turned off (no screenshot cover, no blur) ---------- */
 function editable(t){return t&&(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])'))}
 ['copy','cut','dragstart','selectstart','contextmenu'].forEach(function(ev){

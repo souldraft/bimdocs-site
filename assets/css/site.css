@@ -1621,4 +1621,11 @@ body.mappage .drw-in{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
   .fz-t{flex:1 0 100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
   .fz-h{flex:1 1 0;min-width:0;margin:0;white-space:normal;overflow:visible;text-overflow:clip}
 }
-
+/* support box: opened by the heart in the top bar */
+.supd{position:fixed;inset:0;margin:auto;width:min(320px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 22px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--fg);text-align:center;font:15px/1.5 var(--sans);box-shadow:0 24px 70px rgba(0,0,0,.28);box-sizing:border-box}
+.supd::backdrop{background:rgba(0,0,0,.4)}
+.supd h2{font:400 26px/1.15 var(--serif);margin:0 0 16px}
+.supd img{display:block;width:min(220px,100%);height:auto;margin:0 auto 14px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-sizing:border-box}
+.supd p{margin:0 0 14px}.supd .supd-s{font-size:13px;color:var(--mut);margin:14px 0 0}
+.supd-x{position:absolute;top:10px;right:10px;border-color:transparent}
+@media print{.supd{display:none}}
