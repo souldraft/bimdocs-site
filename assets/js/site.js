@@ -7,6 +7,9 @@ function $(s,e){return (e||d).querySelector(s)}function $$(s,e){return [].slice.
 function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2200)}
 window.bdToast=toast;
 
+/* ---------- visit counts: Cloudflare Web Analytics, no cookies, only on the live site (never on a preview or a local copy); described on the Privacy page ---------- */
+if(location.hostname==='bimdocs.in')addEventListener('load',function(){var s=d.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "42dc1bddf049422e97acde73fb0b5cda"}');d.body.appendChild(s)});
+
 /* ---------- copy protection: copying text is turned off (no screenshot cover, no blur) ---------- */
 function editable(t){return t&&(t.closest&&t.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])'))}
 ['copy','cut','dragstart','selectstart','contextmenu'].forEach(function(ev){
