@@ -191,6 +191,7 @@ html.mo-off .mw.glide{transition:none}
 .mh-r .ibtn{width:40px;height:40px;font:600 15px var(--serif)}
 .mh-r .ibtn svg{width:18px;height:18px}
 .mmini{bottom:12px}
+@media (min-width:1181px) and (max-width:1260px){.mhead .mfind{flex-basis:270px}}  /* keeps the bar on one line now that it has the heart */
 @media (max-width:1180px){
   .mhead .mgrp{order:9;flex:1 1 100%}
   .mhead .mfind{flex:1 1 240px}
