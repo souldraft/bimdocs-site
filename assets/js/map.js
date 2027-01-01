@@ -192,13 +192,11 @@ var prev=$('#mprev'),cur=null,hoverT=0,lastPT='key',hoverHold=0;
 document.addEventListener('pointermove',function(e){if(hoverHold&&(e.movementX||e.movementY))hoverHold=0},true);
 var ZN={};$$('.mzn').forEach(function(z){ZN[z.dataset.z]=z.textContent});
 var RN={arch:'Architect',str:'Structural engineer',mep:'MEP engineer',bim:'BIM coordinator',pm:'Project manager',site:'Site team',client:'Client',fm:'Facilities manager'};
-/* public build: a box whose detail comes with a pass shows this in its preview */
-function lockEl(id){var s=document.createElement('div');s.className='pass-lock mlock';s.setAttribute('data-item','map:box:'+id);s.setAttribute('data-kind','map');s.innerHTML='<svg class="pass-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><div class="pass-b"><p class="pass-k">With a pass</p><p class="pass-t">Passes coming soon</p><p class="pass-w">When passes open, a pass adds the detail of this box and the rules that govern it in India and the UK.</p><p class="pass-a"><a class="btn sm pass-go" href="'+ROOT+'pricing/">Read about the passes</a></p></div>';return s}
 function showPrev(b){loadDetail().then(function(){if(!DET)return;cur=b;lastBox=b.dataset.id;act();var d=DET[b.dataset.id],full=depth()!=='plain';
   prev.innerHTML='';var k=document.createElement('div');k.className='k';k.textContent=ZN[b.dataset.z]+' · Stage '+b.dataset.s+' · '+$('.mk',b).textContent.slice(1);
-  var h=document.createElement('h2');h.textContent=$('b',b).textContent;prev.appendChild(k);prev.appendChild(h);var lk=!d;if(lk){d=['','',''];prev.appendChild(lockEl(b.dataset.id))}else{var p=document.createElement('p');p.textContent=d[0];prev.appendChild(p)}
-  if(full&&!lk){var p2=document.createElement('p');p2.className='mut';p2.textContent=d[1];prev.appendChild(p2)}
-  if(CTY&&CT[CTY]&&!lk){var ce=ctyRow(b.dataset.id),cs=document.createElement('div');cs.className='sd sdc';cs.textContent=(ce?'In '+CTN[CTY]+': '+ce[0]:'In '+CTN[CTY]+': no national document of its own for this step');
+  var h=document.createElement('h2');h.textContent=$('b',b).textContent;var p=document.createElement('p');p.textContent=d[0];prev.appendChild(k);prev.appendChild(h);prev.appendChild(p);
+  if(full){var p2=document.createElement('p');p2.className='mut';p2.textContent=d[1];prev.appendChild(p2)}
+  if(CTY&&CT[CTY]){var ce=ctyRow(b.dataset.id),cs=document.createElement('div');cs.className='sd sdc';cs.textContent=(ce?'In '+CTN[CTY]+': '+ce[0]:'In '+CTN[CTY]+': no national document of its own for this step');
     var ca=document.createElement('a');ca.href=ROOT+CT[CTY].page+(ce?(ce[1].charAt(0)==='#'?ce[1]:'#t-'+ce[1]):'#subjects');ca.textContent=ce?'How this works in '+CTN[CTY]:'The rules in '+CTN[CTY];cs.appendChild(document.createElement('br'));cs.appendChild(ca);prev.appendChild(cs)}
   else if(d[2]){var sd=document.createElement('div');sd.className='sd';sd.textContent='Standards: '+d[2];prev.appendChild(sd)}
   var cl=(D.calc||{})[b.dataset.id];if(cl&&cl.length){var cd=document.createElement('div');cd.className='mpc';cd.appendChild(document.createTextNode('Calculator: '));cl.forEach(function(c,i){if(i)cd.appendChild(document.createTextNode(' · '));var ca=document.createElement('a');ca.href=ROOT+'tools/'+c[0]+'/';ca.textContent=c[1];cd.appendChild(ca)});prev.appendChild(cd)}
@@ -298,9 +296,9 @@ function setCty(c,quiet){c=c==='in'||c==='uk'?c:'';$$('[data-cty]').forEach(func
   loadCty(c).then(function(j){CTY=c;w.dataset.cty=c;var n=0;
     boxes.forEach(function(b){var on=!!j.boxes[b.dataset.id];b.classList.toggle('cty',on);if(on)n++;var k=$('.mcty',b);if(!k){k=document.createElement('span');k.className='mcty';k.setAttribute('aria-hidden','true');b.appendChild(k)}k.textContent=c.toUpperCase()});
     var sc=$('[data-layer="std"]');if(sc){if(stdBefore===null)stdBefore=sc.checked;sc.checked=true;layer('std',true)}
-    if(cn)cn.textContent=j.locked?j.name+': the document that governs each step comes with a pass.':j.name+': '+n+' boxes name a document of their own. '+j.about;
+    if(cn)cn.textContent=j.name+': '+n+' boxes name a document of their own. '+j.about;
     loadDetail().then(paintDetail);if(cur)showPrev(cur);paintLens();
-    if(!quiet)toast(j.locked?j.name+' rules come with a pass':j.name+' view: each box shows the rule for that step')},
+    if(!quiet)toast(j.name+' view: each box shows the rule for that step')},
   function(){toast('The country view could not load. Check your connection and try again.')})}
 $$('[data-cty]').forEach(function(x){x.addEventListener('click',function(){act();setCty(x.dataset.cty)})});
 /* ---- the Filters menu: Stage, Country, Layers and View in one place, with what is on and one Clear */
